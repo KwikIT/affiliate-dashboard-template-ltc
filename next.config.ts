@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 
+// Next.js config for the affiliate dashboard template.
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   // The shared packages are compiled from their TypeScript source, like app code.
