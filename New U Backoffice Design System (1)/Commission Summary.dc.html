@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;800&display=swap" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css" />
+<style>
+  body { margin:0; background:#FFFFFF; font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif; -webkit-font-smoothing:antialiased; }
+  * { box-sizing:border-box; }
+  a { color:#0F60F4; text-decoration:none; }
+  a:hover { color:#0B50DB; }
+  input, button, select { font-family:inherit; }
+  .nul-scroll { overflow-x:auto; }
+  .nul-scroll::-webkit-scrollbar { height:10px; }
+  .nul-scroll::-webkit-scrollbar-thumb { background:#CDD5E0; border-radius:999px; border:3px solid #FFFFFF; }
+</style>
+</helmet>
+
+<div style="display:flex;align-items:stretch;width:100%;min-height:100vh;background:#FFFFFF;color:#111729;">
+
+  <aside style="position:sticky;top:0;flex:0 0 256px;width:256px;height:100vh;background:#F8FAFC;border:1px solid #E3E8EF;display:flex;flex-direction:column;">
+    <div style="height:60px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;">
+      <div style="display:flex;align-items:center;gap:9px;min-width:0;">
+        <img src="assets/newulife-logomark-plain.svg" alt="New U Life" style="display:block;height:26px;width:auto;flex-shrink:0;" />
+        <span style="display:flex;flex-direction:column;gap:1px;min-width:0;">
+          <span style="font-weight:800;font-size:17px;line-height:1;color:#111729;letter-spacing:0.04em;">DASH</span>
+          <span style="font-weight:500;font-size:9px;line-height:1.2;color:#677489;letter-spacing:0.08em;text-transform:uppercase;">New U Life</span>
+        </span>
+      </div>
+      <i class="ph ph-arrow-line-left" style="font-size:16px;color:#677489;line-height:1;cursor:pointer;flex-shrink:0;"></i>
+    </div>
+    <div style="padding:4px 20px;flex-shrink:0;"><div style="height:0;border-top:1px dashed #E3E8EF;"></div></div>
+    <nav style="padding:16px 20px 20px;display:flex;flex-direction:column;gap:32px;flex:1 1 auto;justify-content:space-between;">
+      <div style="display:flex;flex-direction:column;gap:4px;">
+        <div style="height:36px;border-radius:4px;padding:8px;display:flex;align-items:center;gap:8px;cursor:pointer;" style-hover="background:#F1F4F8;"><i class="ph ph-house" style="font-size:18px;color:#364153;line-height:1;"></i><span style="font-weight:600;font-size:14px;line-height:1.4;color:#364153;">Dashboard</span></div>
+        <div style="height:36px;border-radius:4px;background:#F1F4F8;padding:8px;display:flex;align-items:center;gap:8px;cursor:pointer;"><i class="ph ph-money" style="font-size:18px;color:#0F60F4;line-height:1;"></i><span style="font-weight:600;font-size:14px;line-height:1.4;color:#0F60F4;">Commissions</span></div>
+        <div style="height:36px;border-radius:4px;padding:8px;display:flex;align-items:center;gap:8px;cursor:pointer;" style-hover="background:#F1F4F8;"><i class="ph ph-users-three" style="font-size:18px;color:#364153;line-height:1;"></i><span style="font-weight:600;font-size:14px;line-height:1.4;color:#364153;">My team</span><span style="margin-left:auto;display:inline-flex;align-items:center;height:20px;padding:2px 6px;border-radius:999px;background:#EFF6FF;font-weight:600;font-size:11px;line-height:1.3;color:#0F60F4;">14</span></div>
+        <div style="height:36px;border-radius:4px;padding:8px;display:flex;align-items:center;gap:8px;cursor:pointer;" style-hover="background:#F1F4F8;"><i class="ph ph-shuffle-angular" style="font-size:18px;color:#364153;line-height:1;"></i><span style="font-weight:600;font-size:14px;line-height:1.4;color:#364153;">Subscriptions</span></div>
+        <div style="height:36px;border-radius:4px;padding:8px;display:flex;align-items:center;gap:8px;cursor:pointer;" style-hover="background:#F1F4F8;"><i class="ph ph-shopping-bag-open" style="font-size:18px;color:#364153;line-height:1;"></i><span style="font-weight:600;font-size:14px;line-height:1.4;color:#364153;">Orders</span></div>
+        <div style="height:36px;border-radius:4px;padding:8px;display:flex;align-items:center;gap:8px;cursor:pointer;" style-hover="background:#F1F4F8;"><i class="ph ph-gift" style="font-size:18px;color:#364153;line-height:1;"></i><span style="font-weight:600;font-size:14px;line-height:1.4;color:#364153;">New U Rewards</span></div>
+        <div style="height:36px;border-radius:4px;padding:8px;display:flex;align-items:center;gap:8px;cursor:pointer;" style-hover="background:#F1F4F8;"><i class="ph ph-book-open" style="font-size:18px;color:#364153;line-height:1;"></i><span style="font-weight:600;font-size:14px;line-height:1.4;color:#364153;">Resources</span></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:4px;">
+        <div style="height:36px;border-radius:4px;padding:8px;display:flex;align-items:center;gap:8px;cursor:pointer;" style-hover="background:#F1F4F8;"><i class="ph ph-headset" style="font-size:18px;color:#364153;line-height:1;"></i><span style="font-weight:600;font-size:14px;line-height:1.4;color:#364153;">Help &amp; Support</span></div>
+        <div style="height:36px;border-radius:4px;padding:8px;display:flex;align-items:center;gap:8px;cursor:pointer;" style-hover="background:#F1F4F8;"><i class="ph ph-gear-six" style="font-size:18px;color:#364153;line-height:1;"></i><span style="font-weight:600;font-size:14px;line-height:1.4;color:#364153;">Settings</span></div>
+      </div>
+    </nav>
+  </aside>
+
+  <div style="flex:1 1 auto;min-width:0;display:flex;flex-direction:column;">
+    <header style="height:64px;border:1px solid #E3E8EF;padding:12px 40px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-shrink:0;background:#FFFFFF;position:relative;z-index:30;">
+      <div style="width:448px;max-width:52%;">
+        <div style="height:36px;border-radius:4px;background:#F8FAFC;box-shadow:inset 0 0 0 1px #E3E8EF;padding:8px 12px;display:flex;align-items:center;gap:12px;">
+          <i class="ph ph-magnifying-glass" style="font-size:20px;color:#677489;line-height:1;flex-shrink:0;"></i>
+          <input placeholder="Search distributors by name or ID" style="flex:1 1 auto;min-width:0;border:none;outline:none;background:transparent;font-weight:600;font-size:14px;line-height:1.4;color:#111729;" />
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span style="display:inline-flex;align-items:center;gap:8px;height:36px;padding:8px 12px;border-radius:4px;background:#F8FAFC;font-weight:600;font-size:12px;line-height:1.4;color:#364153;white-space:nowrap;"><i class="ph-fill ph-crown" style="font-size:16px;color:#946F00;line-height:1;"></i>Diamond Ambassador</span>
+        <div style="position:relative;width:36px;height:36px;border-radius:4px;background:#F8FAFC;display:flex;align-items:center;justify-content:center;cursor:pointer;"><i class="ph ph-bell-simple" style="font-size:20px;color:#364153;line-height:1;"></i><span style="position:absolute;top:6px;right:7px;width:7px;height:7px;border-radius:999px;background:#F15B50;box-shadow:0 0 0 2px #F8FAFC;"></span></div>
+        <div style="width:36px;height:36px;border-radius:6px;background:#F1F4F8;padding:2px;display:flex;align-items:center;cursor:pointer;"><span style="width:32px;height:32px;border-radius:4px;background:#FFFFFF;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;line-height:1.4;color:#0F60F4;">{{ initials }}</span></div>
+      </div>
+    </header>
+
+    <main style="flex:1 1 auto;padding:32px 40px 48px;display:flex;flex-direction:column;gap:32px;max-width:1264px;width:100%;">
+
+      <sc-if value="{{ isSummary }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;flex-direction:column;gap:24px;">
+
+          <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;">
+            <div style="display:flex;flex-direction:column;gap:6px;min-width:0;">
+              <span style="font-weight:600;font-size:24px;line-height:1.2;color:#111729;">Commission Summary</span>
+              <span style="display:flex;align-items:center;gap:6px;">
+                <i class="ph ph-clock-counter-clockwise" style="font-size:15px;color:#97A3B6;line-height:1;"></i>
+                <span style="font-weight:400;font-size:14px;line-height:1.4;color:#677489;font-variant-numeric:tabular-nums;">Last updated {{ lastUpdated }}</span>
+              </span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div onClick="{{ exportCsv }}" style="height:40px;border-radius:8px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8EF, 0 1px 3px 0 rgba(12,17,28,0.04), 0 1px 2px 0 rgba(12,17,28,0.05);padding:0 12px;display:flex;align-items:center;gap:4px;cursor:pointer;" style-hover="box-shadow:inset 0 0 0 1px #CDD5E0;">
+                <i class="ph ph-download-simple" style="font-size:20px;color:#111729;line-height:1;"></i>
+                <span style="font-weight:500;font-size:14px;line-height:1.4;color:#111729;">Export</span>
+              </div>
+              <div onClick="{{ primaryAction }}" style="height:40px;border-radius:8px;background:#0F60F4;box-shadow:inset 0 0 0 1px #0B50DB, inset 0 1.6px 3.2px rgba(255,255,255,0.3), inset 0 -6.4px 12.8px rgba(255,255,255,0.5);padding:0 12px;display:flex;align-items:center;gap:4px;cursor:pointer;" style-hover="background:#0B50DB;">
+                <span style="font-weight:500;font-size:14px;line-height:1.4;color:#FFFFFF;">{{ primaryLabel }}</span>
+                <i class="ph ph-arrow-up-right" style="font-size:20px;color:#FFFFFF;line-height:1;"></i>
+              </div>
+            </div>
+          </div>
+
+          <div style="border-bottom:1px solid #E3E8EF;display:flex;gap:16px;">
+            <sc-for list="{{ tabRow }}" as="tb" hint-placeholder-count="2">
+              <div onClick="{{ tb.go }}" style="{{ tb.style }}"><span style="{{ tb.labelStyle }}">{{ tb.label }}</span><span style="{{ tb.countStyle }}">{{ tb.count }}</span></div>
+            </sc-for>
+          </div>
+
+          <sc-if value="{{ onCommissions }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;flex-direction:column;gap:20px;">
+
+              <sc-if value="{{ hasCommissions }}" hint-placeholder-val="{{ true }}">
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;">
+                  <sc-for list="{{ metrics }}" as="m" hint-placeholder-count="4">
+                    <div style="border-radius:12px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8EF, 0 1px 3px 0 rgba(12,17,28,0.04), 0 1px 2px 0 rgba(12,17,28,0.05);padding:20px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
+                      <span style="display:flex;flex-direction:column;gap:8px;min-width:0;">
+                        <span style="font-weight:500;font-size:14px;line-height:1.4;color:#364153;">{{ m.label }}</span>
+                        <span style="{{ m.valueStyle }}">{{ m.value }}</span>
+                        <span style="font-weight:500;font-size:12px;line-height:1.4;color:#677489;">{{ m.note }}</span>
+                      </span>
+                      <span style="{{ m.tileStyle }}"><i class="{{ m.iconClass }}" style="{{ m.iconStyle }}"></i></span>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-if>
+
+              <div style="border-radius:12px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8EF, 0 1px 3px 0 rgba(12,17,28,0.04), 0 1px 2px 0 rgba(12,17,28,0.05);overflow:hidden;">
+                <div style="padding:20px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;">
+                  <span style="display:flex;flex-direction:column;gap:4px;min-width:0;">
+                    <span style="font-weight:600;font-size:16px;line-height:1.4;color:#111729;">Commissions Details</span>
+                    <span style="font-weight:400;font-size:12px;line-height:1.4;color:#677489;">{{ commissionSub }}</span>
+                  </span>
+                  <div style="display:flex;align-items:center;gap:12px;">
+                    <select value="{{ period }}" onChange="{{ setPeriod }}" style="height:40px;border-radius:8px;border:none;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8EF;padding:9px 12px;font-weight:500;font-size:14px;line-height:1.4;color:#111729;">
+                      <option>All periods</option>
+                      <option>Last 4 weeks</option>
+                      <option>Quarter to date</option>
+                      <option>Year to date</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="nul-scroll">
+                  <div style="min-width:1080px;">
+                    <div style="height:40px;background:#F8FAFC;border-top:1px solid #E3E8EF;border-bottom:1px solid #E3E8EF;display:grid;grid-template-columns:150px 190px 140px 130px 120px 150px 130px 110px;align-items:center;">
+                      <sc-for list="{{ commissionHead }}" as="h" hint-placeholder-count="8">
+                        <span style="{{ h.style }}">{{ h.label }}</span>
+                      </sc-for>
+                    </div>
+                    <sc-if value="{{ hasCommissions }}" hint-placeholder-val="{{ true }}">
+                      <div>
+                        <sc-for list="{{ commissions }}" as="c" hint-placeholder-count="4">
+                          <div style="height:56px;border-bottom:1px solid #E3E8EF;display:grid;grid-template-columns:150px 190px 140px 130px 120px 150px 130px 110px;align-items:center;cursor:default;" style-hover="background:#F8FAFC;">
+                            <span style="padding:0 16px;display:flex;flex-direction:column;gap:2px;min-width:0;">
+                              <span style="font-weight:600;font-size:12px;line-height:1.4;color:#111729;white-space:nowrap;">{{ c.periodShort }}</span>
+                              <span style="{{ c.badgeStyle }}">{{ c.status }}</span>
+                            </span>
+                            <span style="padding:0 16px;font-weight:600;font-size:12px;line-height:1.4;color:#364153;font-variant-numeric:tabular-nums;white-space:nowrap;">{{ c.qualify }}</span>
+                            <span style="{{ c.totalStyle }}">{{ c.total }}</span>
+                            <span style="{{ c.previousStyle }}">{{ c.previous }}</span>
+                            <span style="{{ c.adjustmentStyle }}">{{ c.adjustment }}</span>
+                            <span style="{{ c.payoutStyle }}">{{ c.payout }}</span>
+                            <span style="{{ c.forwardStyle }}">{{ c.forward }}</span>
+                            <span style="padding:0 16px;display:flex;justify-content:flex-end;">
+                              <span onClick="{{ c.statement }}" style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;font-weight:500;font-size:12px;line-height:1.4;color:#0F60F4;"><i class="ph ph-file-pdf" style="font-size:16px;line-height:1;"></i>PDF</span>
+                            </span>
+                          </div>
+                        </sc-for>
+                      </div>
+                    </sc-if>
+                  </div>
+                </div>
+
+                <sc-if value="{{ commissionsEmpty }}" hint-placeholder-val="{{ false }}">
+                  <div style="padding:48px 24px;display:flex;flex-direction:column;align-items:center;text-align:center;border-bottom:1px solid #E3E8EF;">
+                    <span style="width:48px;height:48px;border-radius:999px;background:#F1F4F8;display:flex;align-items:center;justify-content:center;"><i class="ph ph-receipt" style="font-size:24px;color:#677489;line-height:1;"></i></span>
+                    <span style="margin-top:16px;font-weight:600;font-size:16px;line-height:1.4;color:#111729;">No records to display</span>
+                    <span style="margin-top:8px;font-weight:400;font-size:14px;line-height:1.5;color:#677489;max-width:360px;text-wrap:pretty;">Your first commission will show up here. Share your link to get your journey started.</span>
+                    <div onClick="{{ primaryAction }}" style="margin-top:20px;height:40px;border-radius:8px;background:#0F60F4;box-shadow:inset 0 0 0 1px #0B50DB, inset 0 1.6px 3.2px rgba(255,255,255,0.3), inset 0 -6.4px 12.8px rgba(255,255,255,0.5);padding:0 12px;display:flex;align-items:center;cursor:pointer;">
+                      <span style="font-weight:500;font-size:14px;line-height:1.4;color:#FFFFFF;">View All Commissions</span>
+                    </div>
+                  </div>
+                </sc-if>
+
+                <div style="min-height:56px;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;">
+                  <div style="display:flex;align-items:center;gap:16px;">
+                    <sc-if value="{{ showCommissionPager }}" hint-placeholder-val="{{ false }}">
+                      <div style="display:flex;align-items:center;gap:4px;">
+                        <sc-for list="{{ commissionPager }}" as="p" hint-placeholder-count="4">
+                          <div onClick="{{ p.go }}" style="{{ p.style }}"><span style="{{ p.labelStyle }}">{{ p.label }}</span></div>
+                        </sc-for>
+                      </div>
+                    </sc-if>
+                    <span style="font-weight:400;font-size:12px;line-height:1.4;color:#677489;font-variant-numeric:tabular-nums;">{{ commissionFooter }}</span>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <span style="font-weight:400;font-size:12px;line-height:1.4;color:#677489;">Items per page</span>
+                    <select value="{{ pageSize }}" onChange="{{ setPageSize }}" style="height:32px;border-radius:8px;border:none;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8EF;padding:6px 10px;font-weight:500;font-size:12px;line-height:1.4;color:#111729;">
+                      <option>10</option>
+                      <option>20</option>
+                      <option>40</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ onVolume }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:20px;">
+              <div style="border-radius:12px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8EF, 0 1px 3px 0 rgba(12,17,28,0.04), 0 1px 2px 0 rgba(12,17,28,0.05);overflow:hidden;">
+                <div style="padding:20px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;">
+                  <span style="display:flex;flex-direction:column;gap:4px;min-width:0;">
+                    <span style="font-weight:600;font-size:16px;line-height:1.4;color:#111729;">Volume</span>
+                    <span style="font-weight:400;font-size:12px;line-height:1.4;color:#677489;">Most recent qualification windows and week records</span>
+                  </span>
+                  <span style="font-weight:500;font-size:12px;line-height:1.4;color:#677489;font-variant-numeric:tabular-nums;">{{ volumeCount }}</span>
+                </div>
+                <div class="nul-scroll">
+                  <div style="min-width:1000px;">
+                    <div style="height:40px;background:#F8FAFC;border-top:1px solid #E3E8EF;border-bottom:1px solid #E3E8EF;display:grid;grid-template-columns:minmax(300px,1fr) 120px 120px 210px 110px 100px 100px;align-items:center;">
+                      <sc-for list="{{ volumeHead }}" as="h" hint-placeholder-count="7">
+                        <span style="{{ h.style }}">{{ h.label }}</span>
+                      </sc-for>
+                    </div>
+                    <sc-for list="{{ volume }}" as="v" hint-placeholder-count="5">
+                      <div style="height:56px;border-bottom:1px solid #E3E8EF;display:grid;grid-template-columns:minmax(300px,1fr) 120px 120px 210px 110px 100px 100px;align-items:center;" style-hover="background:#F8FAFC;">
+                        <span style="padding:0 16px;display:flex;align-items:center;gap:10px;min-width:0;">
+                          <span style="{{ v.kindStyle }}">{{ v.kind }}</span>
+                          <span style="font-weight:600;font-size:12px;line-height:1.4;color:#111729;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ v.title }}</span>
+                        </span>
+                        <span style="padding:0 16px;font-weight:600;font-size:12px;line-height:1.4;color:#364153;font-variant-numeric:tabular-nums;">{{ v.start }}</span>
+                        <span style="padding:0 16px;font-weight:600;font-size:12px;line-height:1.4;color:#364153;font-variant-numeric:tabular-nums;">{{ v.end }}</span>
+                        <span style="padding:0 16px;font-weight:400;font-size:12px;line-height:1.4;color:#677489;font-variant-numeric:tabular-nums;white-space:nowrap;">{{ v.updated }}</span>
+                        <span style="{{ v.pvStyle }}">{{ v.pv }}</span>
+                        <span style="{{ v.lvStyle }}">{{ v.lv }}</span>
+                        <span style="{{ v.rvStyle }}">{{ v.rv }}</span>
+                      </div>
+                    </sc-for>
+                  </div>
+                </div>
+                <div style="height:56px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;gap:20px;">
+                  <span style="font-weight:400;font-size:12px;line-height:1.4;color:#677489;">PV is your own volume. LV and RV are the volume banked in your left and right legs for the window shown.</span>
+                  <span onClick="{{ openTotals }}" style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;font-weight:500;font-size:14px;line-height:1.4;color:#0F60F4;white-space:nowrap;">View All Volumes<i class="ph ph-arrow-right" style="font-size:16px;line-height:1;"></i></span>
+                </div>
+              </div>
+            </div>
+          </sc-if>
+
+          <div style="display:flex;flex-direction:column;gap:16px;align-items:flex-end;padding-top:8px;border-top:1px solid #E3E8EF;">
+            <div style="display:flex;align-items:center;gap:12px;padding-top:12px;">
+              <span style="font-weight:600;font-size:14px;line-height:1.4;color:#364153;">Language</span>
+              <select value="{{ language }}" onChange="{{ setLanguage }}" style="height:40px;min-width:200px;border-radius:8px;border:none;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8EF;padding:9px 12px;font-weight:500;font-size:14px;line-height:1.4;color:#111729;">
+                <option>English - US</option>
+                <option>Español - MX</option>
+                <option>繁體中文 - TW</option>
+                <option>日本語 - JP</option>
+              </select>
+            </div>
+            <span style="align-self:center;font-weight:400;font-size:12px;line-height:1.4;color:#97A3B6;font-variant-numeric:tabular-nums;">Version 3.10.647.1659 TOOLS-02 · USA</span>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ isTotals }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;gap:24px;">
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <span onClick="{{ backToSummary }}" style="display:inline-flex;align-self:flex-start;align-items:center;gap:6px;cursor:pointer;font-weight:500;font-size:12px;line-height:1.4;color:#0F60F4;"><i class="ph ph-arrow-left" style="font-size:16px;line-height:1;"></i>Commission Summary</span>
+            <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;">
+              <div style="display:flex;flex-direction:column;gap:6px;">
+                <span style="font-weight:600;font-size:24px;line-height:1.2;color:#111729;">Volume Totals</span>
+                <span style="font-weight:400;font-size:14px;line-height:1.4;color:#677489;font-variant-numeric:tabular-nums;">{{ totalsMeta }}</span>
+              </div>
+              <div onClick="{{ orderDrafts }}" style="height:40px;border-radius:8px;background:#0F60F4;box-shadow:inset 0 0 0 1px #0B50DB, inset 0 1.6px 3.2px rgba(255,255,255,0.3), inset 0 -6.4px 12.8px rgba(255,255,255,0.5);padding:0 12px;display:flex;align-items:center;gap:4px;cursor:pointer;" style-hover="background:#0B50DB;">
+                <i class="ph ph-file-xls" style="font-size:20px;color:#FFFFFF;line-height:1;"></i>
+                <span style="font-weight:500;font-size:14px;line-height:1.4;color:#FFFFFF;">Order Drafts Report</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="border-bottom:1px solid #E3E8EF;display:flex;gap:16px;">
+            <div style="height:50px;padding:14px 16px;display:flex;align-items:center;box-shadow:inset 0 -2px 0 0 #0F60F4;"><span style="font-weight:500;font-size:16px;line-height:1.4;color:#0F60F4;">Volumes Totals</span></div>
+          </div>
+
+          <div style="border-radius:12px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8EF, 0 1px 3px 0 rgba(12,17,28,0.04), 0 1px 2px 0 rgba(12,17,28,0.05);overflow:hidden;">
+            <div style="padding:20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+              <div style="height:40px;min-width:300px;flex:1 1 300px;max-width:420px;border-radius:8px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8EF;padding:9px 12px;display:flex;align-items:center;gap:10px;">
+                <i class="ph ph-magnifying-glass" style="font-size:20px;color:#677489;line-height:1;flex-shrink:0;"></i>
+                <input value="{{ query }}" onChange="{{ setQuery }}" placeholder="Search description or date" style="flex:1 1 auto;min-width:0;border:none;outline:none;background:transparent;font-weight:500;font-size:14px;line-height:1.4;color:#111729;" />
+                <sc-if value="{{ hasQuery }}" hint-placeholder-val="{{ false }}"><i class="ph ph-x" style="font-size:16px;color:#677489;line-height:1;cursor:pointer;flex-shrink:0;" onClick="{{ clearQuery }}"></i></sc-if>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <sc-for list="{{ kindChips }}" as="k" hint-placeholder-count="4">
+                  <div onClick="{{ k.go }}" style="{{ k.style }}"><span style="{{ k.labelStyle }}">{{ k.label }}</span></div>
+                </sc-for>
+              </div>
+            </div>
+
+            <div class="nul-scroll">
+              <div style="min-width:1000px;">
+                <div style="height:40px;background:#F8FAFC;border-top:1px solid #E3E8EF;border-bottom:1px solid #E3E8EF;display:grid;grid-template-columns:minmax(300px,1fr) 120px 130px 210px 110px 100px 100px;align-items:center;">
+                  <sc-for list="{{ totalsHead }}" as="h" hint-placeholder-count="7">
+                    <span onClick="{{ h.go }}" style="{{ h.style }}">{{ h.label }}<i class="{{ h.iconClass }}" style="{{ h.iconStyle }}"></i></span>
+                  </sc-for>
+                </div>
+                <sc-for list="{{ totalsRows }}" as="v" hint-placeholder-count="10">
+                  <div style="height:56px;border-bottom:1px solid #E3E8EF;display:grid;grid-template-columns:minmax(300px,1fr) 120px 130px 210px 110px 100px 100px;align-items:center;" style-hover="background:#F8FAFC;">
+                    <span style="padding:0 16px;display:flex;align-items:center;gap:10px;min-width:0;">
+                      <span style="{{ v.kindStyle }}">{{ v.kind }}</span>
+                      <span style="font-weight:600;font-size:12px;line-height:1.4;color:#111729;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ v.title }}</span>
+                    </span>
+                    <span style="padding:0 16px;font-weight:600;font-size:12px;line-height:1.4;color:#364153;font-variant-numeric:tabular-nums;">{{ v.start }}</span>
+                    <span style="padding:0 16px;font-weight:600;font-size:12px;line-height:1.4;color:#364153;font-variant-numeric:tabular-nums;">{{ v.end }}</span>
+                    <span style="padding:0 16px;font-weight:400;font-size:12px;line-height:1.4;color:#677489;font-variant-numeric:tabular-nums;white-space:nowrap;">{{ v.updated }}</span>
+                    <span style="{{ v.pvStyle }}">{{ v.pv }}</span>
+                    <span style="{{ v.lvStyle }}">{{ v.lv }}</span>
+                    <span style="{{ v.rvStyle }}">{{ v.rv }}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+
+            <sc-if value="{{ totalsEmpty }}" hint-placeholder-val="{{ false }}">
+              <div style="padding:48px 24px;display:flex;flex-direction:column;align-items:center;text-align:center;border-bottom:1px solid #E3E8EF;">
+                <span style="width:48px;height:48px;border-radius:999px;background:#F1F4F8;display:flex;align-items:center;justify-content:center;"><i class="ph ph-magnifying-glass" style="font-size:24px;color:#677489;line-height:1;"></i></span>
+                <span style="margin-top:16px;font-weight:600;font-size:16px;line-height:1.4;color:#111729;">Nothing matches that</span>
+                <span style="margin-top:8px;font-weight:400;font-size:14px;line-height:1.5;color:#677489;max-width:360px;text-wrap:pretty;">Try a week date like 7/25/2026, or clear the filters to see every record.</span>
+              </div>
+            </sc-if>
+
+            <div style="min-height:56px;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;">
+              <div style="display:flex;align-items:center;gap:4px;">
+                <sc-for list="{{ pager }}" as="p" hint-placeholder-count="5">
+                  <div onClick="{{ p.go }}" style="{{ p.style }}"><span style="{{ p.labelStyle }}">{{ p.label }}</span></div>
+                </sc-for>
+              </div>
+              <div style="display:flex;align-items:center;gap:16px;">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span style="font-weight:400;font-size:12px;line-height:1.4;color:#677489;">Items per page</span>
+                  <select value="{{ totalsSize }}" onChange="{{ setTotalsSize }}" style="height:32px;border-radius:8px;border:none;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8EF;padding:6px 10px;font-weight:500;font-size:12px;line-height:1.4;color:#111729;">
+                    <option>10</option>
+                    <option>20</option>
+                    <option>40</option>
+                  </select>
+                </div>
+                <span style="font-weight:400;font-size:12px;line-height:1.4;color:#677489;font-variant-numeric:tabular-nums;">{{ totalsFooter }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+    </main>
+  </div>
+
+  <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;right:24px;bottom:24px;z-index:70;width:360px;border-radius:12px;background:#FFFFFF;padding:16px;display:flex;gap:12px;align-items:flex-start;box-shadow:0 12px 32px -4px rgba(12,17,28,0.12), 0 4px 8px -2px rgba(12,17,28,0.06);">
+      <i class="ph ph-check-circle" style="font-size:20px;color:#2ABB7F;line-height:1.3;flex-shrink:0;"></i>
+      <span style="display:flex;flex-direction:column;gap:2px;flex:1 1 auto;min-width:0;"><span style="font-weight:600;font-size:14px;line-height:1.4;color:#111729;">{{ toastTitle }}</span><span style="font-weight:400;font-size:12px;line-height:1.5;color:#677489;text-wrap:pretty;">{{ toast }}</span></span>
+      <i class="ph ph-x" style="font-size:16px;color:#677489;line-height:1.3;flex-shrink:0;cursor:pointer;" onClick="{{ hideToast }}"></i>
+    </div>
+  </sc-if>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;repName&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Matt Hutka&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;showCommissionRecords&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Content&quot;},&quot;defaultTab&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Commissions&quot;,&quot;Volume&quot;],&quot;default&quot;:&quot;Commissions&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;}}">
+/* Commission Summary — desktop. Mirrors the U DASH Commission Summary (Commissions + Volume
+   tabs) and the Volume Totals report, restyled to this system. Volume rows are the captured
+   records; commission rows are sample data, shown only when showCommissionRecords is on
+   (the captured screen had none). */
+
+const money = (n) => (n < 0 ? '−$' : '$') + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const num = (n) => (n < 0 ? '−' : '') + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+const VOLUME = [
+  ['Volume Week 08/01/2026 thru 08/07/2026', '8/1/2026', '8/7/2026', '08/06/2026, 9:32 AM MDT', 348.87, 0, 0],
+  ['Qualification Volume 07/04/2026 thru 08/07/2026', '7/4/2026', '8/7/2026', '08/06/2026, 9:32 AM MDT', 1330, 190, 350],
+  ['Qualification Volume 06/27/2026 thru 07/31/2026', '6/27/2026', '7/31/2026', '07/30/2026, 11:57 PM MDT', 700, 475, 350],
+  ['Volume Week 07/25/2026 thru 07/31/2026', '7/25/2026', '7/31/2026', '07/30/2026, 11:57 PM MDT', 0, 90, 210],
+  ['Volume for Genealogy Report', '7/25/2026', '7/31/2026', '07/30/2026, 11:56 PM MDT', 0, 90, 210],
+  ['Qualification Volume 06/20/2026 thru 07/24/2026', '6/20/2026', '7/24/2026', '07/29/2026, 8:18 PM MDT', 700, 1425, 0],
+  ['Volume Week 07/18/2026 thru 07/24/2026', '7/18/2026', '7/24/2026', '07/29/2026, 8:17 PM MDT', 0, 0, 0],
+  ['Volume Week 07/11/2026 thru 07/17/2026', '7/11/2026', '7/17/2026', '07/22/2026, 7:45 PM MDT', 93, 0, 0],
+  ['Qualification Volume 06/13/2026 thru 07/17/2026', '6/13/2026', '7/17/2026', '07/22/2026, 7:46 PM MDT', 850, 1425, 0],
+  ['Volume Week 07/04/2026 thru 07/10/2026', '7/4/2026', '7/10/2026', '07/15/2026, 7:46 PM MDT', 0, 0, 0],
+  ['Qualification Volume 06/06/2026 thru 07/10/2026', '6/6/2026', '7/10/2026', '07/15/2026, 7:47 PM MDT', 290, 1565, 0],
+  ['Qualification Volume 05/30/2026 thru 07/03/2026', '5/30/2026', '7/3/2026', '07/08/2026, 8:14 PM MDT', 290, 1565, 0],
+  ['Volume Week 06/27/2026 thru 07/03/2026', '6/27/2026', '7/3/2026', '07/08/2026, 8:13 PM MDT', 0, 150, 0],
+  ['Qualification Volume 05/23/2026 thru 06/26/2026', '5/23/2026', '6/26/2026', '07/01/2026, 7:38 PM MDT', 290, 1280, 0],
+  ['Volume Week 06/20/2026 thru 06/26/2026', '6/20/2026', '6/26/2026', '07/01/2026, 7:37 PM MDT', 0, 600, 0],
+  ['Volume Week 06/13/2026 thru 06/19/2026', '6/13/2026', '6/19/2026', '06/24/2026, 8:03 PM MDT', 130, 0, 0],
+  ['Qualification Volume 05/16/2026 thru 06/19/2026', '5/16/2026', '6/19/2026', '06/24/2026, 8:03 PM MDT', 290, -805, 0],
+  ['Volume Week 06/06/2026 thru 06/12/2026', '6/6/2026', '6/12/2026', '06/17/2026, 8:11 PM MDT', 100, 84, 0],
+  ['Qualification Volume 05/09/2026 thru 06/12/2026', '5/9/2026', '6/12/2026', '06/17/2026, 8:12 PM MDT', 290, -945, 0],
+  ['Qualification Volume 05/02/2026 thru 06/05/2026', '5/2/2026', '6/5/2026', '06/10/2026, 7:46 PM MDT', 290, 560, 0],
+  ['Volume Week 05/30/2026 thru 06/05/2026', '5/30/2026', '6/5/2026', '06/10/2026, 7:46 PM MDT', 0, 0, 0],
+  ['Volume Week 05/23/2026 thru 05/29/2026', '5/23/2026', '5/29/2026', '06/03/2026, 7:44 PM MDT', 0, 0, 0],
+].map(([description, start, end, updated, pv, lv, rv], i) => ({
+  id: 'v' + i, description, start, end, updated, pv, lv, rv,
+  kind: /^Qualification/.test(description) ? 'Qualification' : /Genealogy/.test(description) ? 'Genealogy' : 'Week',
+}));
+
+const TOTAL_RECORDS = 638;
+
+const COMMISSIONS = [
+  { period: 'Aug 1 – Aug 7, 2026', short: 'Aug 1 – 7, 2026', end: '8/7/2026', qualify: '7/4/2026 – 8/7/2026', total: 412.5, previous: 0, adjustment: 0, payout: 412.5, forward: 0, status: 'Pending' },
+  { period: 'Jul 25 – Jul 31, 2026', short: 'Jul 25 – 31, 2026', end: '7/31/2026', qualify: '6/27/2026 – 7/31/2026', total: 870, previous: 12.4, adjustment: 0, payout: 882.4, forward: 0, status: 'Paid' },
+  { period: 'Jul 18 – Jul 24, 2026', short: 'Jul 18 – 24, 2026', end: '7/24/2026', qualify: '6/20/2026 – 7/24/2026', total: 630, previous: 0, adjustment: -25, payout: 605, forward: 0, status: 'Paid' },
+  { period: 'Jul 11 – Jul 17, 2026', short: 'Jul 11 – 17, 2026', end: '7/17/2026', qualify: '6/13/2026 – 7/17/2026', total: 1245, previous: 0, adjustment: 0, payout: 1205, forward: 40, status: 'Paid' },
+  { period: 'Jul 4 – Jul 10, 2026', short: 'Jul 4 – 10, 2026', end: '7/10/2026', qualify: '6/6/2026 – 7/10/2026', total: 540, previous: 40, adjustment: 0, payout: 580, forward: 0, status: 'Paid' },
+  { period: 'Jun 27 – Jul 3, 2026', short: 'Jun 27 – Jul 3, 2026', end: '7/3/2026', qualify: '5/30/2026 – 7/3/2026', total: 765, previous: 0, adjustment: 0, payout: 765, forward: 0, status: 'Paid' },
+  { period: 'Jun 20 – Jun 26, 2026', short: 'Jun 20 – 26, 2026', end: '6/26/2026', qualify: '5/23/2026 – 6/26/2026', total: 1020, previous: 0, adjustment: -60, payout: 960, forward: 0, status: 'Paid' },
+  { period: 'Jun 13 – Jun 19, 2026', short: 'Jun 13 – 19, 2026', end: '6/19/2026', qualify: '5/16/2026 – 6/19/2026', total: 480, previous: 0, adjustment: 0, payout: 455, forward: 25, status: 'Paid' },
+  { period: 'Jun 6 – Jun 12, 2026', short: 'Jun 6 – 12, 2026', end: '6/12/2026', qualify: '5/9/2026 – 6/12/2026', total: 690, previous: 25, adjustment: 0, payout: 715, forward: 0, status: 'Paid' },
+  { period: 'May 30 – Jun 5, 2026', short: 'May 30 – Jun 5, 2026', end: '6/5/2026', qualify: '5/2/2026 – 6/5/2026', total: 1410, previous: 0, adjustment: 0, payout: 1410, forward: 0, status: 'Paid' },
+].map((c, i) => ({ id: 'c' + i, ...c }));
+
+const KIND_TINT = { Qualification: ['#EFF6FF', '#1174C6'], Week: ['#F1F4F8', '#677489'], Genealogy: ['#F3E8FF', '#7E22CE'] };
+const d = (s) => { const p = s.split('/'); return new Date(+p[2], +p[0] - 1, +p[1]).getTime(); };
+
+const COMMISSION_HEAD = [
+  ['Period', 'left'], ['Qualify Dates', 'left'], ['Commission Total', 'right'], ['Previous balance', 'right'],
+  ['Adjustment', 'right'], ['Total Payout Amount', 'right'], ['Balance forward', 'right'], ['Statement', 'right'],
+];
+const VOLUME_HEAD = [
+  ['Description', 'left'], ['Start Date', 'left'], ['End Date', 'left'], ['Last Updated', 'left'],
+  ['Total PV', 'right'], ['LV', 'right'], ['RV', 'right'],
+];
+const SORTABLE = { Description: 'desc', 'Start Date': 'start', 'End Date': 'end', 'Last Updated': 'updated', 'Total PV': 'pv', LV: 'lv', RV: 'rv' };
+
+class Component extends DCLogic {
+  state = {
+    view: 'summary', tab: null,
+    period: 'All periods', pageSize: '10', cPage: 0,
+    query: '', kind: 'All', sort: 'end', dir: 'desc', page: 0, totalsSize: '10',
+    language: 'English - US', toast: null, toastTitle: '',
+  };
+
+  notify(title, msg) {
+    if (this._t) clearTimeout(this._t);
+    this.setState({ toast: msg, toastTitle: title });
+    this._t = setTimeout(() => this.setState({ toast: null }), 5000);
+  }
+
+  head(list, sortable) {
+    return list.map(([label, align]) => {
+      const key = sortable ? SORTABLE[label] : null;
+      const active = key && key === this.state.sort;
+      return {
+        label,
+        style: 'padding:0 16px;display:flex;align-items:center;gap:4px;font-weight:500;font-size:12px;line-height:1.4;color:' + (active ? '#0F60F4' : '#677489') + ';white-space:nowrap;justify-content:' + (align === 'right' ? 'flex-end' : 'flex-start') + ';' + (key ? 'cursor:pointer;' : ''),
+        iconClass: active ? (this.state.dir === 'desc' ? 'ph ph-arrow-down' : 'ph ph-arrow-up') : 'ph ph-arrows-down-up',
+        iconStyle: 'font-size:13px;line-height:1;color:' + (active ? '#0F60F4' : '#CDD5E0') + ';' + (key ? '' : 'display:none;'),
+        go: key ? () => this.setState({ sort: key, dir: this.state.sort === key && this.state.dir === 'desc' ? 'asc' : 'desc', page: 0 }) : null,
+      };
+    });
+  }
+
+  volCell(value, accent) {
+    return 'padding:0 16px;text-align:right;font-weight:600;font-size:12px;line-height:1.4;font-variant-numeric:tabular-nums;color:' + (value === 0 ? '#97A3B6' : value < 0 ? '#C9372C' : accent || '#111729') + ';';
+  }
+
+  volRow(r) {
+    return {
+      kind: r.kind,
+      kindStyle: 'display:inline-flex;align-items:center;height:24px;padding:2px 8px;border-radius:999px;background:' + KIND_TINT[r.kind][0] + ';font-weight:500;font-size:12px;line-height:1.4;color:' + KIND_TINT[r.kind][1] + ';flex-shrink:0;',
+      title: r.description,
+      start: r.start,
+      end: r.end,
+      updated: r.updated,
+      pv: num(r.pv), lv: num(r.lv), rv: num(r.rv),
+      pvStyle: this.volCell(r.pv), lvStyle: this.volCell(r.lv, '#1174C6'), rvStyle: this.volCell(r.rv, '#1174C6'),
+    };
+  }
+
+  pagerFor(page, pages, set) {
+    const out = [{ label: '‹', page: Math.max(0, page - 1), disabled: page === 0 }];
+    for (let i = 0; i < pages; i++) out.push({ label: String(i + 1), page: i, current: i === page });
+    out.push({ label: '›', page: Math.min(pages - 1, page + 1), disabled: page === pages - 1 });
+    return out.map((p) => ({
+      label: p.label,
+      go: () => set(p.page),
+      style: 'min-width:32px;height:32px;padding:0 8px;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:' + (p.disabled ? 'not-allowed' : 'pointer') + ';background:' + (p.current ? '#0F60F4' : '#FFFFFF') + ';box-shadow:' + (p.current ? 'inset 0 0 0 1px #0B50DB' : 'inset 0 0 0 1px #E3E8EF') + ';opacity:' + (p.disabled ? '0.5' : '1') + ';',
+      labelStyle: 'font-weight:500;font-size:12px;line-height:1.4;font-variant-numeric:tabular-nums;color:' + (p.current ? '#FFFFFF' : '#364153') + ';',
+    }));
+  }
+
+  chip(label, active, go) {
+    return {
+      label, go,
+      style: 'height:32px;padding:0 12px;border-radius:999px;display:flex;align-items:center;cursor:pointer;background:' + (active ? '#111729' : '#FFFFFF') + ';box-shadow:' + (active ? 'none' : 'inset 0 0 0 1px #E3E8EF') + ';',
+      labelStyle: 'font-weight:500;font-size:12px;line-height:1.4;white-space:nowrap;color:' + (active ? '#FFFFFF' : '#364153') + ';',
+    };
+  }
+
+  money(n, opts) {
+    const o = opts || {};
+    return 'padding:0 16px;text-align:right;font-weight:600;font-size:12px;line-height:1.4;font-variant-numeric:tabular-nums;color:' + (n < 0 ? '#C9372C' : n === 0 ? '#97A3B6' : o.credit ? '#22A06B' : '#111729') + ';';
+  }
+
+  renderVals() {
+    const st = this.state;
+    const name = this.props.repName ?? 'Matt Hutka';
+    const showRecords = this.props.showCommissionRecords ?? true;
+    const tab = st.tab ?? (this.props.defaultTab === 'Volume' ? 'volume' : 'commissions');
+
+    const cRows = st.period === 'Last 4 weeks' ? COMMISSIONS.slice(0, 4)
+      : st.period === 'Quarter to date' ? COMMISSIONS.filter((c) => d(c.end) >= d('7/1/2026'))
+      : COMMISSIONS;
+    const cSize = parseInt(st.pageSize, 10);
+    const cPages = Math.max(1, Math.ceil(cRows.length / cSize));
+    const cPage = Math.min(st.cPage, cPages - 1);
+    const cSlice = cRows.slice(cPage * cSize, cPage * cSize + cSize);
+
+    const paid = cRows.filter((c) => c.status === 'Paid');
+    const paidSum = paid.reduce((a, c) => a + c.payout, 0);
+    const pendingSum = cRows.filter((c) => c.status === 'Pending').reduce((a, c) => a + c.payout, 0);
+    const adjSum = cRows.reduce((a, c) => a + c.adjustment, 0);
+    const fwdSum = cRows.reduce((a, c) => a + c.forward, 0);
+
+    let rows = VOLUME.filter((r) => st.kind === 'All' || r.kind === st.kind);
+    const q = st.query.trim().toLowerCase();
+    if (q) rows = rows.filter((r) => (r.description + ' ' + r.start + ' ' + r.end + ' ' + r.updated).toLowerCase().includes(q));
+    const sgn = st.dir === 'desc' ? 1 : -1;
+    rows = rows.slice().sort((a, b) => {
+      if (st.sort === 'desc') return sgn * b.description.localeCompare(a.description);
+      if (st.sort === 'updated') return sgn * (new Date(b.updated.replace(' MDT', '')) - new Date(a.updated.replace(' MDT', '')));
+      if (st.sort === 'start') return sgn * (d(b.start) - d(a.start));
+      if (st.sort === 'end') return sgn * (d(b.end) - d(a.end));
+      return sgn * (b[st.sort] - a[st.sort]);
+    });
+    const size = parseInt(st.totalsSize, 10);
+    const pages = Math.max(1, Math.ceil(rows.length / size));
+    const page = Math.min(st.page, pages - 1);
+    const slice = rows.slice(page * size, page * size + size);
+
+    return {
+      initials: name.trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase(),
+      isSummary: st.view === 'summary',
+      isTotals: st.view === 'totals',
+      lastUpdated: '07/30/2026, 11:56 PM MDT',
+
+      tabRow: [['commissions', 'Commissions', showRecords ? String(cRows.length) : '0'], ['volume', 'Volume', String(VOLUME.length)]].map(([id, label, count]) => {
+        const active = id === tab;
+        return {
+          label, count,
+          go: () => this.setState({ tab: id }),
+          style: 'height:50px;padding:14px 16px;display:flex;align-items:center;gap:8px;cursor:pointer;box-shadow:' + (active ? 'inset 0 -2px 0 0 #0F60F4' : 'none') + ';',
+          labelStyle: 'font-weight:500;font-size:16px;line-height:1.4;color:' + (active ? '#0F60F4' : '#677489') + ';',
+          countStyle: 'display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:999px;background:' + (active ? '#EFF6FF' : '#F1F4F8') + ';font-weight:600;font-size:11px;line-height:1;font-variant-numeric:tabular-nums;color:' + (active ? '#0F60F4' : '#677489') + ';',
+        };
+      }),
+      onCommissions: tab === 'commissions',
+      onVolume: tab === 'volume',
+      primaryLabel: tab === 'volume' ? 'View All Volumes' : 'View All Commissions',
+      primaryAction: () => tab === 'volume' ? this.setState({ view: 'totals', page: 0 }) : this.notify('All commissions', 'This opens the full commissions report.'),
+      exportCsv: () => this.notify('Export queued', 'We will email you the file when it is ready.'),
+
+      hasCommissions: showRecords,
+      commissionsEmpty: !showRecords,
+      commissionSub: showRecords ? cRows.length + ' weekly periods · statements available as PDF' : 'Period, payout and statement for every weekly commission run',
+      commissionFooter: showRecords ? (cPage * cSize + 1) + ' – ' + (cPage * cSize + cSlice.length) + ' of ' + cRows.length + ' items' : 'No records to display',
+      commissionPager: this.pagerFor(cPage, cPages, (p) => this.setState({ cPage: p })),
+      showCommissionPager: showRecords && cPages > 1,
+      metrics: [
+        { label: 'Paid to date', value: money(paidSum), note: paid.length + ' periods paid', icon: 'ph-check-circle', tint: ['#DCFFF1', '#22A06B'], credit: true },
+        { label: 'Pending this period', value: money(pendingSum), note: 'Releases on the next run', icon: 'ph-hourglass-medium', tint: ['#FFEDD5', '#C2410C'] },
+        { label: 'Adjustments', value: money(adjSum), note: 'Applied to Jul 18 – 24', icon: 'ph-arrows-left-right', tint: ['#FFECEB', '#C9372C'] },
+        { label: 'Balance forward', value: money(fwdSum), note: 'Carries to the next period', icon: 'ph-arrow-bend-down-right', tint: ['#EFF6FF', '#1174C6'] },
+      ].map((m) => ({
+        label: m.label,
+        value: m.value,
+        note: m.note,
+        valueStyle: 'font-weight:600;font-size:24px;line-height:1.2;font-variant-numeric:tabular-nums;color:' + (m.credit ? '#22A06B' : '#111729') + ';',
+        tileStyle: 'width:40px;height:40px;border-radius:8px;background:' + m.tint[0] + ';display:flex;align-items:center;justify-content:center;flex-shrink:0;',
+        iconClass: 'ph ' + m.icon,
+        iconStyle: 'font-size:20px;line-height:1;color:' + m.tint[1] + ';',
+      })),
+      commissionHead: this.head(COMMISSION_HEAD, false),
+      commissions: cSlice.map((c) => ({
+        periodShort: c.short,
+        qualify: c.qualify,
+        status: c.status,
+        total: money(c.total), previous: money(c.previous), adjustment: money(c.adjustment),
+        payout: money(c.payout), forward: money(c.forward),
+        totalStyle: this.money(c.total), previousStyle: this.money(c.previous), adjustmentStyle: this.money(c.adjustment),
+        payoutStyle: this.money(c.payout, { credit: c.status === 'Paid' }), forwardStyle: this.money(c.forward),
+        badgeStyle: 'display:inline-flex;align-self:flex-start;align-items:center;height:20px;padding:0 7px;border-radius:999px;background:' + (c.status === 'Paid' ? '#DCFFF1' : '#FFEDD5') + ';font-weight:500;font-size:11px;line-height:1;color:' + (c.status === 'Paid' ? '#22A06B' : '#C2410C') + ';',
+        statement: () => this.notify('Statement', 'The PDF for ' + c.period + ' would download here.'),
+      })),
+      period: st.period,
+      setPeriod: (e) => this.setState({ period: e.target.value, cPage: 0 }),
+      pageSize: st.pageSize,
+      setPageSize: (e) => this.setState({ pageSize: e.target.value, cPage: 0 }),
+
+      volumeHead: this.head(VOLUME_HEAD, false),
+      volume: VOLUME.slice(0, 5).map((r) => this.volRow(r)),
+      volumeCount: VOLUME.length + ' records in the current window',
+      openTotals: () => this.setState({ view: 'totals', page: 0 }),
+      backToSummary: () => this.setState({ view: 'summary' }),
+
+      totalsMeta: 'Every qualification and week record · ' + TOTAL_RECORDS.toLocaleString('en-US') + ' on file',
+      totalsHead: this.head(VOLUME_HEAD, true),
+      totalsRows: slice.map((r) => this.volRow(r)),
+      totalsEmpty: slice.length === 0,
+      totalsFooter: rows.length === 0 ? 'No records to display' : (page * size + 1) + ' – ' + (page * size + slice.length) + ' of ' + rows.length + ' loaded · ' + TOTAL_RECORDS.toLocaleString('en-US') + ' on file',
+      totalsSize: st.totalsSize,
+      setTotalsSize: (e) => this.setState({ totalsSize: e.target.value, page: 0 }),
+      pager: this.pagerFor(page, pages, (p) => this.setState({ page: p })),
+      query: st.query,
+      hasQuery: st.query.length > 0,
+      setQuery: (e) => this.setState({ query: e.target.value, page: 0 }),
+      clearQuery: () => this.setState({ query: '', page: 0 }),
+      kindChips: ['All', 'Week', 'Qualification', 'Genealogy'].map((k) => this.chip(k, st.kind === k, () => this.setState({ kind: k, page: 0 }))),
+      orderDrafts: () => this.notify('Order Drafts Report', 'The spreadsheet would download here.'),
+
+      language: st.language,
+      setLanguage: (e) => this.setState({ language: e.target.value }),
+      toast: st.toast,
+      toastTitle: st.toastTitle,
+      hideToast: () => this.setState({ toast: null }),
+    };
+  }
+}
+
+</script>
+</body>
+</html>

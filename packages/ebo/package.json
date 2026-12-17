@@ -1,0 +1,16 @@
+{
+  "name": "@kwikit/ebo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Enroll on behalf of (EBO) for affiliate dashboards: sponsor authorization against the acting rep's downline, the store enrollment redirect (theme contract) and per-market address formatters. Never writes to ByDesign.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@kwikit/bff-core": "*",
+    "@kwikit/bydesign-client": "*",
+    "@kwikit/obo": "*",
+    "@kwikit/rep-scope": "*"
+  }
+}

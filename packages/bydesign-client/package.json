@@ -1,0 +1,14 @@
+{
+  "name": "@kwikit/bydesign-client",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ByDesign (Freedom Web API) client for affiliate dashboards: basic auth, error mapping, caching, generic get/post.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./genealogy": "./src/genealogy/index.ts"
+  },
+  "dependencies": {
+    "@kwikit/bff-core": "*"
+  }
+}

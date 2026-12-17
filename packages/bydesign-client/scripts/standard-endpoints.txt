@@ -1,0 +1,11 @@
+# Standard Freedom endpoints the package wraps. One GET path per line; # starts a comment.
+# Placeholders: {repDID} {startDate} {endDate} {volumeTypeID}
+api/user/rep/{repDID}/info
+api/Extranet/Commissions/Commissions?repDID={repDID}
+api/Commissions/GetBonusRuns?startDate={startDate}&endDate={endDate}
+api/Commissions/GetEarningsByCommissionPeriod?repDID={repDID}&period=Previous
+api/Commissions/RankProgressRequirements?repDID={repDID}
+api/commissions/volumeReport/{repDID}
+api/commissions/volumeReport/{repDID}/detailByLeg/{volumeTypeID}
+api/Admin/Volume/VolumeTypeColumn
+api/order/Address?repDID={repDID}

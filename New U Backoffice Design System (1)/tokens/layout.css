@@ -1,0 +1,71 @@
+/* New U Life — space, size, radius and the app shell.
+   The space scale is NOT a pure 4pt grid: it includes 28 and 60. Use them.
+   Radius is role-locked — 4 chrome, 8 control, 12 panel, 16 feature, 999 pill. */
+
+:root {
+  /* space — gaps and padding */
+  --nf-space-zero: 0px;
+  --nf-space-xxs: 2px;
+  --nf-space-xs: 4px;
+  --nf-space-xs-2: 8px;
+  --nf-space-sm: 12px;
+  --nf-space-base: 16px;
+  --nf-space-md: 20px;
+  --nf-space-lg: 24px;
+  --nf-space-xl: 28px;
+  --nf-space-xl2: 32px;
+  --nf-space-xl3: 40px;
+  --nf-space-xl4: 48px;
+  --nf-space-xl5: 60px;
+  --nf-space-xl6: 72px;
+  --nf-space-px: 1px;
+
+  /* size — icon and control boxes */
+  --nf-size-zero: 0px;
+  --nf-size-xxs: 2px;
+  --nf-size-xs: 4px;
+  --nf-size-sm: 8px;
+  --nf-size-base: 12px;
+  --nf-size-lg: 16px;
+  --nf-size-xl: 20px;
+  --nf-size-2xl: 24px;
+  --nf-size-3xl: 32px;
+  --nf-size-4xl: 40px;
+  --nf-size-5xl: 48px;
+
+  /* radius */
+  --nf-radius-none: 0px;
+  --nf-radius-sm: 2px;
+  --nf-radius-md: 4px;
+  --nf-radius-lg: 8px;
+  --nf-radius-xl: 12px;
+  --nf-radius-2xl: 16px;
+  --nf-radius-3xl: 24px;
+  --nf-radius-4xl: 32px;
+  --nf-radius-5xl: 48px;
+  --nf-radius-full: 999px;
+
+  /* app shell */
+  --nf-sidebar-w: 256px;
+  --nf-sidebar-collapsed-w: 72px;
+  --nf-header-h: 64px;
+  --nf-sidebar-brand-h: 60px;
+  --nf-content-max-w: 1184px;
+  --nf-content-pad-x: 40px;
+  --nf-content-pad-y: 32px;
+  --nf-section-gap: 32px;
+  --nf-card-gap: 20px;
+  --nf-card-pad: 20px;
+  --nf-rail-w: 384px;
+  --nf-form-col-w: 480px;
+
+  /* fixed heights — memorise these */
+  --nf-h-table-row: 56px;
+  --nf-h-table-header: 40px;
+  --nf-h-tab-row: 50px;
+  --nf-h-control-md: 40px;
+  --nf-h-control-sm: 32px;
+  --nf-h-chrome: 36px;
+  --nf-h-nav-item: 36px;
+  --nf-h-badge: 24px;
+}

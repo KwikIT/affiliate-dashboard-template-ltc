@@ -1,0 +1,40 @@
+{
+  "name": "@kwikit/bff-core",
+  "version": "0.1.0",
+  "description": "HTTP transport, error contract, cache and logging shared by affiliate dashboard upstream clients.",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KwikIT/affiliate-dashboard-template.git",
+    "directory": "packages/bff-core"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "@kwikit/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./testing": {
+      "@kwikit/source": "./src/testing.ts",
+      "types": "./dist/testing.d.ts",
+      "import": "./dist/testing.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsup",
+    "prepublishOnly": "npm run build"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}

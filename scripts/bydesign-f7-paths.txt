@@ -1,0 +1,5 @@
+# F7 (LTC-2875) phase A: ByDesign subscriptions (autoships) via NEWU's Fluid endpoints. Shapes only:
+#   npx tsx --conditions=@kwikit/source --env-file=.env packages/bydesign-client/scripts/discover.ts --rep <repDID> --paths scripts/bydesign-f7-paths.txt --out bydesign-f7-shapes.json --days 365
+api/Personal/Organization/SubscriptionOrders?repDID={repDID}&startDate={startDate}&endDate={endDate}
+api/Personal/Organization/ActiveSubscriptions?repDID={repDID}&startDate={startDate}&endDate={endDate}
+api/Personal/Organization/ActiveSubscriptions?repDID={repDID}&startDate={startDate}&endDate={endDate}&treeType=Sponsorship

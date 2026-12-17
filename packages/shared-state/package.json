@@ -1,0 +1,10 @@
+{
+  "name": "@kwikit/shared-state",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Shared state for affiliate dashboards: Redis or in-memory key-value with TTL-only writes, distributed locks with fencing tokens and renewal, and a fixed-window rate limiter with a waiting throttle.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}

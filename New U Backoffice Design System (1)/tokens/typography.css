@@ -1,0 +1,82 @@
+/* New U Life — typography.
+   Manrope only. Weights 400 / 500 / 600 in product; 800 is the logo wordmark alone.
+   Sizes 12 / 14 / 16 / 18 / 20 / 24 / 32 — nothing else exists.
+   letter-spacing is normal on every product style. */
+
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;800&display=swap');
+
+:root {
+  --nf-font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  --nf-weight-regular: 400;
+  --nf-weight-medium: 500;
+  --nf-weight-semibold: 600;
+  --nf-weight-extrabold: 800;
+
+  --nf-lh-display: 1.2;
+  --nf-lh-default: 1.4;
+
+  --nf-fs-12: 12px;
+  --nf-fs-14: 14px;
+  --nf-fs-16: 16px;
+  --nf-fs-18: 18px;
+  --nf-fs-20: 20px;
+  --nf-fs-24: 24px;
+  --nf-fs-32: 32px;
+
+  /* display-lg — Hero currency figures only ($5,913.84) */
+  --nf-display-lg-size: 32px;
+  --nf-display-lg-weight: 600;
+  --nf-display-lg-lh: 1.2;
+  /* display-md — Page title / greeting */
+  --nf-display-md-size: 24px;
+  --nf-display-md-weight: 600;
+  --nf-display-md-lh: 1.2;
+  /* heading-lg — Card headline, modal title, big metric */
+  --nf-heading-lg-size: 20px;
+  --nf-heading-lg-weight: 600;
+  --nf-heading-lg-lh: 1.4;
+  /* heading-md — Section label above a card group ("Cash Flow") */
+  --nf-heading-md-size: 18px;
+  --nf-heading-md-weight: 500;
+  --nf-heading-md-lh: 1.4;
+  /* heading-sm — Card title, table caption */
+  --nf-heading-sm-size: 16px;
+  --nf-heading-sm-weight: 600;
+  --nf-heading-sm-lh: 1.4;
+  /* body-lg — Tab label, list row title */
+  --nf-body-lg-size: 16px;
+  --nf-body-lg-weight: 500;
+  --nf-body-lg-lh: 1.4;
+  /* body-lg-regular — Long-form paragraph (rare) */
+  --nf-body-lg-regular-size: 16px;
+  --nf-body-lg-regular-weight: 400;
+  --nf-body-lg-regular-lh: 1.4;
+  /* body-md-semibold — Nav item, search placeholder, emphasis in a row — the single most used style in the file */
+  --nf-body-md-semibold-size: 14px;
+  --nf-body-md-semibold-weight: 600;
+  --nf-body-md-semibold-lh: 1.4;
+  /* body-md — Button label (medium), input value, dropdown item */
+  --nf-body-md-size: 14px;
+  --nf-body-md-weight: 500;
+  --nf-body-md-lh: 1.4;
+  /* body-md-regular — Page subtitle, helper prose */
+  --nf-body-md-regular-size: 14px;
+  --nf-body-md-regular-weight: 400;
+  --nf-body-md-regular-lh: 1.4;
+  /* body-sm-semibold — Table cell value, small emphasis */
+  --nf-body-sm-semibold-size: 12px;
+  --nf-body-sm-semibold-weight: 600;
+  --nf-body-sm-semibold-lh: 1.4;
+  /* body-sm — Table header label, badge label, button label (small) */
+  --nf-body-sm-size: 12px;
+  --nf-body-sm-weight: 500;
+  --nf-body-sm-lh: 1.4;
+  /* body-sm-regular — Caption, timestamp, helper text */
+  --nf-body-sm-regular-size: 12px;
+  --nf-body-sm-regular-weight: 400;
+  --nf-body-sm-regular-lh: 1.4;
+}
+
+/* Currency and every table numeric. */
+.nf-tabular { font-variant-numeric: tabular-nums; }

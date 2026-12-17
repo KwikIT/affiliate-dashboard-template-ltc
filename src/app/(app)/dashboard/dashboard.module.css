@@ -1,0 +1,54 @@
+/* Dashboard layout. Colours come only from the globals.css tokens; this file holds structure and breakpoints. */
+
+.main { gap: 32px; }
+
+.h13 { font-size: 13px; font-weight: 600; line-height: 1.4; color: var(--nf-text-primary); }
+.sub13 { font-size: 13px; font-weight: 400; line-height: 1.5; color: var(--nf-text-contrast); }
+.dashed { height: 0; border-top: var(--nf-divider-dashed); }
+.sq { width: 9px; height: 9px; border-radius: 3px; flex-shrink: 0; display: inline-block; }
+.bar { display: flex; width: 100%; height: 6px; border-radius: 999px; background: var(--nf-bg-muted); overflow: hidden; }
+.bar > span { display: block; height: 100%; border-radius: 999px; transition: width var(--nf-dur-slow) var(--nf-ease-standard); }
+.note { background: var(--nf-bg-subtle); padding: 12px 14px; align-items: flex-start; }
+.advice { align-items: flex-start; }
+
+/* blue hero: Team Commissions */
+.hero { display: flex; flex-direction: column; gap: 20px; }
+.heroHead { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; flex-wrap: wrap; min-width: 0; }
+.heroHead > * { min-width: 0; }
+.heroLabel { font-size: 14px; font-weight: 500; color: rgba(255,255,255,0.85); min-width: 0; overflow-wrap: anywhere; }
+.heroSmall { font-size: 12px; color: rgba(255,255,255,0.85); }
+.heroValue { font-size: 32px; font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.heroCallout { border-radius: 8px; background: rgba(255,255,255,0.14); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.24); padding: 12px 16px; display: flex; align-items: center; gap: 12px; font-size: 12px; color: rgba(255,255,255,0.85); max-width: 100%; }
+.heroCallout b { display: block; font-size: 14px; color: #fff; }
+.heroRule { height: 1px; background: rgba(255,255,255,0.25); }
+.heroTag { display: inline-flex; align-items: center; height: 20px; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 500; white-space: nowrap; background: rgba(255,255,255,0.18); color: #fff; }
+.heroTagWeak { background: #fff; color: var(--nf-secondary-500); }
+.heroBar { position: relative; height: 28px; border-radius: 6px; background: rgba(255,255,255,0.14); overflow: hidden; }
+.heroBar > span { position: absolute; top: 0; bottom: 0; left: 0; display: block; }
+.heroBar > span:first-child { background: #fff; }
+.heroBar > span:last-child { background: rgba(255,255,255,0.45); }
+.heroLegend { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: rgba(255,255,255,0.85); }
+.heroLegend i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+
+/* climb card */
+.stepBtn { width: 28px; height: 28px; border-radius: 999px; border: 0; background: var(--nf-bg-canvas); box-shadow: var(--nf-ring-default); display: inline-flex; align-items: center; justify-content: center; color: var(--nf-icon-secondary); cursor: pointer; }
+.stepBtn:disabled { color: var(--nf-icon-disabled); cursor: not-allowed; }
+.goldPill { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 2px 10px; border-radius: 999px; background: var(--nf-yellow-100); color: var(--nf-yellow-700); font-size: 12px; font-weight: 600; white-space: nowrap; }
+.stacks { display: flex; align-items: flex-start; gap: 24px; padding-top: 4px; }
+.stackRow { display: flex; align-items: flex-end; gap: 12px; }
+.stackList { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 0; font-size: 11px; color: var(--nf-text-contrast); }
+.stackList li { display: flex; align-items: center; gap: 6px; }
+.stackList li i { width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0; display: inline-block; }
+.stackList li span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.stackList li b { color: var(--nf-text-primary); }
+
+/* ── breakpoints ─────────────────────────────────────────── */
+@media (max-width: 959px) {
+  .main { gap: 20px; }
+  .stacks { gap: 12px; }
+  .stackRow { flex-direction: column; align-items: stretch; }
+  .stackRow > div { flex: none !important; }
+}
+@media (max-width: 599px) {
+  .heroValue { font-size: 28px; }
+}

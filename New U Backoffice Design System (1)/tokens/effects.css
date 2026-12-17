@@ -1,0 +1,51 @@
+/* New U Life — strokes, elevation, focus, motion.
+
+   THE DEFINING MECHANIC: container strokes are INSET BOX-SHADOWS, not borders.
+   They sit inside the box, so a card never grows when you add a ring and hover
+   can swap ring colour with zero layout shift.
+   The only exceptions, taken from the Figma file: table cells and app chrome
+   (sidebar, header) use real 1px borders so they meet flush against neighbours. */
+
+:root {
+  --nf-stroke-hairline: 1px;
+  --nf-stroke-emphasis: 2px;
+
+  --nf-ring-default: inset 0 0 0 1px #E3E8EF;
+  --nf-ring-hover: inset 0 0 0 1px #CDD5E0;
+  --nf-ring-selected: inset 0 0 0 1px #97A3B6;
+  --nf-ring-brand: inset 0 0 0 1px #0F60F4;
+  --nf-ring-on-color: inset 0 0 0 1px rgba(255,255,255,0.2);
+
+  --nf-divider-solid: 1px solid #E3E8EF;
+  --nf-divider-dashed: 1px dashed #E3E8EF;
+  --nf-tab-active-underline: 2px solid #0F60F4;
+
+  /* elevation — four levels, no more */
+  --nf-e0-flat: none;
+  --nf-e1-card: inset 0 0 0 1px #E3E8EF, 0 1px 3px 0 rgba(12,17,28,0.04), 0 1px 2px 0 rgba(12,17,28,0.05);
+  --nf-e1-card-selected: inset 0 0 0 1px #97A3B6, 0 1px 3px 0 rgba(12,17,28,0.04), 0 1px 2px 0 rgba(12,17,28,0.05);
+  --nf-e2-raised: 0 4px 16px 0 rgba(0,0,0,0.04);
+  --nf-e3-overlay: 0 12px 32px -4px rgba(12,17,28,0.12), 0 4px 8px -2px rgba(12,17,28,0.06);
+
+  /* the primary-button dome — two inner highlights, never a gradient */
+  --nf-button-sheen: inset 0 1.6px 3.2px 0 rgba(255,255,255,0.3), inset 0 -6.4px 12.8px 0 rgba(255,255,255,0.5);
+  --nf-pill-knob: 0 1px 4px 0 rgba(0,0,0,0.1);
+
+  --nf-focus-ring: 0 0 0 3px rgba(15,96,244,0.24);
+
+  /* motion — only color, background, box-shadow, opacity and transform animate */
+  --nf-dur-instant: 80ms;
+  --nf-dur-fast: 140ms;
+  --nf-dur-normal: 200ms;
+  --nf-dur-slow: 320ms;
+  --nf-ease-standard: cubic-bezier(0.2, 0, 0.2, 1);
+  --nf-ease-enter: cubic-bezier(0, 0, 0.2, 1);
+  --nf-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --nf-dur-instant: 0ms; --nf-dur-fast: 0ms;
+    --nf-dur-normal: 0ms; --nf-dur-slow: 0ms;
+  }
+}

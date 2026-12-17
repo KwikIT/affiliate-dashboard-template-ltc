@@ -1,0 +1,784 @@
+{
+  "probedAt": "2026-12-07T12:40:00.328Z",
+  "host": "webapi.bydesign.com",
+  "tenantPath": "/NewULifeSandbox",
+  "market": "default",
+  "rep": "1939099",
+  "results": [
+    {
+      "path": "api/Personal/Commissions/Commissions?repDID={repDID}",
+      "status": "ok",
+      "ms": 2217,
+      "shape": {
+        "BonusRunCollection": {
+          "array": 21,
+          "items": {
+            "BonusRunID": "number",
+            "Description": "string",
+            "Amount": "number",
+            "TotalEarned": "number",
+            "Period": "string",
+            "DateCreated": "string"
+          }
+        },
+        "BonusTypeCollection": {
+          "array": 192,
+          "items": {
+            "BonusRunID": "number",
+            "BonusPeriodID": "number",
+            "Description": "string",
+            "FutureAmount": "number",
+            "CreditAmount": "number",
+            "Amount": "number",
+            "TotalEarned": "number"
+          }
+        }
+      }
+    },
+    {
+      "path": "api/Personal/Rep/QualificationDetails?repDID={repDID}&BCQualID=900734600&CompQualAgentID=6694",
+      "status": "error",
+      "ms": 10003,
+      "code": "UPSTREAM_TIMEOUT",
+      "detail": "TimeoutError"
+    },
+    {
+      "path": "api/Personal/Rep/QualificationDetails?repDID={repDID}&BCQualID=900734600&CompQualAgentID=6789",
+      "status": "ok",
+      "ms": 6330,
+      "shape": {
+        "IsSuccessful": "boolean",
+        "ValidationErrors": {},
+        "Value": {
+          "ReportTitle": "string",
+          "BCQualID": "number",
+          "CompQualAgentID": "number",
+          "OverrideDisplay": {
+            "IsSubAgentOverride": "boolean",
+            "IsExplanationOverride": "boolean"
+          },
+          "IsReportDataVisible": "boolean",
+          "IsCountryAware": "boolean",
+          "ReportData": {
+            "array": 0,
+            "items": "unknown"
+          },
+          "Columns": {
+            "array": 12,
+            "items": {
+              "ColumnName": "string",
+              "Caption": "string"
+            }
+          },
+          "AchievementHtml": "string",
+          "BreakDownHtml": "string",
+          "Achievement": {
+            "array": 1,
+            "items": {
+              "Question": "string",
+              "Value": "string"
+            }
+          },
+          "BreakDown": {
+            "array": 1,
+            "items": {
+              "Question": "string",
+              "Value": "string",
+              "DetailsLink": "string"
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": "api/Personal/Rep/QualificationDetails?repDID={repDID}&BCQualID=900734600&CompQualAgentID=6788",
+      "status": "ok",
+      "ms": 1313,
+      "shape": {
+        "IsSuccessful": "boolean",
+        "ValidationErrors": {},
+        "Value": {
+          "ReportTitle": "string",
+          "BCQualID": "number",
+          "CompQualAgentID": "number",
+          "OverrideDisplay": {
+            "IsSubAgentOverride": "boolean",
+            "IsExplanationOverride": "boolean"
+          },
+          "IsReportDataVisible": "boolean",
+          "IsCountryAware": "boolean",
+          "ReportData": {
+            "array": 0,
+            "items": "unknown"
+          },
+          "Columns": {
+            "array": 12,
+            "items": {
+              "ColumnName": "string",
+              "Caption": "string"
+            }
+          },
+          "AchievementHtml": "string",
+          "BreakDownHtml": "string",
+          "Achievement": {
+            "array": 1,
+            "items": {
+              "Question": "string",
+              "Value": "string"
+            }
+          },
+          "BreakDown": {
+            "array": 1,
+            "items": {
+              "Question": "string",
+              "Value": "string",
+              "DetailsLink": "string"
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": "api/Personal/Rep/BonusVolumeResearch?repDID={repDID}&Type=LV&BCQualID=900734600&VolumeTypeID=0&CompQualAgentID=6764&PeriodType=1",
+      "status": "error",
+      "ms": 8595,
+      "code": "UPSTREAM_ERROR",
+      "detail": "Error: Organization not found for Agent ID 6764"
+    },
+    {
+      "path": "api/Personal/Rep/BonusVolumeResearch?repDID={repDID}&Type=RV&BCQualID=900734600&VolumeTypeID=0&CompQualAgentID=6765&PeriodType=1",
+      "status": "error",
+      "ms": 829,
+      "code": "UPSTREAM_ERROR",
+      "detail": "Error: Organization not found for Agent ID 6765"
+    },
+    {
+      "path": "api/Personal/Rep/BonusVolumeResearch?repDID={repDID}&Type=LV&BCQualID=900734600&VolumeTypeID=0&CompQualAgentID=6785&PeriodType=0",
+      "status": "ok",
+      "ms": 5939,
+      "shape": {
+        "IsSuccessful": "boolean",
+        "ValidationErrors": {},
+        "Value": {
+          "VolumeTotal": "number",
+          "RepsWithOrders": "number",
+          "TotalOrders": "number",
+          "NormalOrders": "number",
+          "ReturnOrders": "number",
+          "RepDID": "string",
+          "RepName": "string",
+          "BonusPeriod": "string",
+          "IsCommittedPeriod": "boolean",
+          "VolumeByRep": {
+            "array": 1,
+            "items": {
+              "ContactID": "number",
+              "RepDID": "string",
+              "RepName": "string",
+              "NormalOrders": "number",
+              "ReturnOrders": "number",
+              "Level": "number",
+              "Volume": "number",
+              "DisplayVolume": "string",
+              "IsPersonallySponsored": "boolean"
+            }
+          },
+          "VolumeByOrder": {
+            "array": 1,
+            "items": {
+              "Level": "number",
+              "ContactID": "number",
+              "RepDID": "string",
+              "RepName": "string",
+              "OrderID": "number",
+              "OrderDate": "string",
+              "OrderDateString": "string",
+              "Volume": "number",
+              "DisplayVolume": "string",
+              "OrderType": "string",
+              "IsPersonallySponsored": "boolean",
+              "IsAutoShip": "boolean"
+            }
+          },
+          "VolumeByMarket": {
+            "array": 1,
+            "items": {
+              "Market": "string",
+              "NormalOrders": "number",
+              "ReturnOrders": "number",
+              "Volume": "number",
+              "DisplayVolume": "string"
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": "api/Personal/Rep/QualificationDetails?repDID={repDID}&BCQualID=900734600&CompQualAgentID=6760",
+      "status": "ok",
+      "ms": 801,
+      "shape": {
+        "IsSuccessful": "boolean",
+        "ValidationErrors": {},
+        "Value": {
+          "ReportTitle": "string",
+          "BCQualID": "number",
+          "CompQualAgentID": "number",
+          "OverrideDisplay": {
+            "IsSubAgentOverride": "boolean",
+            "IsExplanationOverride": "boolean"
+          },
+          "IsReportDataVisible": "boolean",
+          "IsCountryAware": "boolean",
+          "AchievementHtml": "string",
+          "BreakDownHtml": "string",
+          "Achievement": {
+            "array": 1,
+            "items": {
+              "Question": "string",
+              "Value": "string"
+            }
+          },
+          "BreakDown": {
+            "array": 2,
+            "items": {
+              "Question": "string",
+              "Value": "string",
+              "DetailsLink": "string"
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": "api/Personal/Rep/QualificationDetails?repDID={repDID}&BCQualID=900734600&CompQualAgentID=6761",
+      "status": "ok",
+      "ms": 1042,
+      "shape": {
+        "IsSuccessful": "boolean",
+        "ValidationErrors": {},
+        "Value": {
+          "ReportTitle": "string",
+          "BCQualID": "number",
+          "CompQualAgentID": "number",
+          "OverrideDisplay": {
+            "IsSubAgentOverride": "boolean",
+            "IsExplanationOverride": "boolean"
+          },
+          "IsReportDataVisible": "boolean",
+          "IsCountryAware": "boolean",
+          "AchievementHtml": "string",
+          "BreakDownHtml": "string",
+          "Achievement": {
+            "array": 1,
+            "items": {
+              "Question": "string",
+              "Value": "string"
+            }
+          },
+          "BreakDown": {
+            "array": 2,
+            "items": {
+              "Question": "string",
+              "Value": "string",
+              "DetailsLink": "string"
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": "api/Personal/Rep/QualificationDetails?repDID={repDID}&BCQualID=900734600&CompQualAgentID=6795",
+      "status": "ok",
+      "ms": 2778,
+      "shape": {
+        "IsSuccessful": "boolean",
+        "ValidationErrors": {},
+        "Value": {
+          "ReportTitle": "string",
+          "BCQualID": "number",
+          "CompQualAgentID": "number",
+          "OverrideDisplay": {
+            "IsSubAgentOverride": "boolean",
+            "IsExplanationOverride": "boolean"
+          },
+          "IsReportDataVisible": "boolean",
+          "IsCountryAware": "boolean",
+          "ReportData": {
+            "array": 8,
+            "items": {
+              "Name{CONTACT}": "string",
+              "Active for commissions{BOOL}": "string"
+            }
+          },
+          "Columns": {
+            "array": 2,
+            "items": {
+              "ColumnName": "string",
+              "Caption": "string"
+            }
+          },
+          "AchievementHtml": "string",
+          "BreakDownHtml": "string",
+          "Achievement": {
+            "array": 1,
+            "items": {
+              "Question": "string",
+              "Value": "string"
+            }
+          },
+          "BreakDown": {
+            "array": 2,
+            "items": {
+              "Question": "string",
+              "Value": "string",
+              "DetailsLink": "string"
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": "api/Personal/Rep/QualificationDetails?repDID={repDID}&BCQualID=900734600&CompQualAgentID=6796",
+      "status": "ok",
+      "ms": 1365,
+      "shape": {
+        "IsSuccessful": "boolean",
+        "ValidationErrors": {},
+        "Value": {
+          "ReportTitle": "string",
+          "BCQualID": "number",
+          "CompQualAgentID": "number",
+          "OverrideDisplay": {
+            "IsSubAgentOverride": "boolean",
+            "IsExplanationOverride": "boolean"
+          },
+          "IsReportDataVisible": "boolean",
+          "IsCountryAware": "boolean",
+          "ReportData": {
+            "array": 1,
+            "items": {
+              "Name{CONTACT}": "string",
+              "Active for commissions{BOOL}": "string"
+            }
+          },
+          "Columns": {
+            "array": 2,
+            "items": {
+              "ColumnName": "string",
+              "Caption": "string"
+            }
+          },
+          "AchievementHtml": "string",
+          "BreakDownHtml": "string",
+          "Achievement": {
+            "array": 1,
+            "items": {
+              "Question": "string",
+              "Value": "string"
+            }
+          },
+          "BreakDown": {
+            "array": 2,
+            "items": {
+              "Question": "string",
+              "Value": "string",
+              "DetailsLink": "string"
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": "api/Personal/Rep/QualificationDetails?repDID={repDID}&BCQualID=900066536&CompQualAgentID=6694",
+      "status": "ok",
+      "ms": 873,
+      "shape": {
+        "IsSuccessful": "boolean",
+        "ValidationErrors": {},
+        "Value": {
+          "ReportTitle": "string",
+          "BCQualID": "number",
+          "CompQualAgentID": "number",
+          "OverrideDisplay": {
+            "IsSubAgentOverride": "boolean",
+            "IsExplanationOverride": "boolean"
+          },
+          "IsReportDataVisible": "boolean",
+          "IsCountryAware": "boolean",
+          "AchievementHtml": "string",
+          "BreakDownHtml": "string",
+          "Achievement": {
+            "array": 1,
+            "items": {
+              "Question": "string",
+              "Value": "string"
+            }
+          },
+          "BreakDown": {
+            "array": 1,
+            "items": {
+              "Question": "string",
+              "Value": "string",
+              "DetailsLink": "string"
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": "api/Personal/Rep/QualificationDetails?repDID={repDID}&BCQualID=900066536&CompQualAgentID=6789",
+      "status": "ok",
+      "ms": 932,
+      "shape": {
+        "IsSuccessful": "boolean",
+        "ValidationErrors": {},
+        "Value": {
+          "ReportTitle": "string",
+          "BCQualID": "number",
+          "CompQualAgentID": "number",
+          "OverrideDisplay": {
+            "IsSubAgentOverride": "boolean",
+            "IsExplanationOverride": "boolean"
+          },
+          "IsReportDataVisible": "boolean",
+          "IsCountryAware": "boolean",
+          "ReportData": {
+            "array": 0,
+            "items": "unknown"
+          },
+          "Columns": {
+            "array": 12,
+            "items": {
+              "ColumnName": "string",
+              "Caption": "string"
+            }
+          },
+          "AchievementHtml": "string",
+          "BreakDownHtml": "string",
+          "Achievement": {
+            "array": 1,
+            "items": {
+              "Question": "string",
+              "Value": "string"
+            }
+          },
+          "BreakDown": {
+            "array": 1,
+            "items": {
+              "Question": "string",
+              "Value": "string",
+              "DetailsLink": "string"
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": "api/Personal/Rep/QualificationDetails?repDID={repDID}&BCQualID=900066536&CompQualAgentID=6788",
+      "status": "ok",
+      "ms": 1145,
+      "shape": {
+        "IsSuccessful": "boolean",
+        "ValidationErrors": {},
+        "Value": {
+          "ReportTitle": "string",
+          "BCQualID": "number",
+          "CompQualAgentID": "number",
+          "OverrideDisplay": {
+            "IsSubAgentOverride": "boolean",
+            "IsExplanationOverride": "boolean"
+          },
+          "IsReportDataVisible": "boolean",
+          "IsCountryAware": "boolean",
+          "ReportData": {
+            "array": 0,
+            "items": "unknown"
+          },
+          "Columns": {
+            "array": 12,
+            "items": {
+              "ColumnName": "string",
+              "Caption": "string"
+            }
+          },
+          "AchievementHtml": "string",
+          "BreakDownHtml": "string",
+          "Achievement": {
+            "array": 1,
+            "items": {
+              "Question": "string",
+              "Value": "string"
+            }
+          },
+          "BreakDown": {
+            "array": 1,
+            "items": {
+              "Question": "string",
+              "Value": "string",
+              "DetailsLink": "string"
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": "api/Personal/Rep/BonusVolumeResearch?repDID={repDID}&Type=LV&BCQualID=900066536&VolumeTypeID=0&CompQualAgentID=6764&PeriodType=1",
+      "status": "error",
+      "ms": 995,
+      "code": "UPSTREAM_ERROR",
+      "detail": "Error: Organization not found for Agent ID 6764"
+    },
+    {
+      "path": "api/Personal/Rep/BonusVolumeResearch?repDID={repDID}&Type=RV&BCQualID=900066536&VolumeTypeID=0&CompQualAgentID=6765&PeriodType=1",
+      "status": "error",
+      "ms": 922,
+      "code": "UPSTREAM_ERROR",
+      "detail": "Error: Organization not found for Agent ID 6765"
+    },
+    {
+      "path": "api/Personal/Rep/BonusVolumeResearch?repDID={repDID}&Type=LV&BCQualID=900066536&VolumeTypeID=0&CompQualAgentID=6785&PeriodType=0",
+      "status": "error",
+      "ms": 10002,
+      "code": "UPSTREAM_TIMEOUT",
+      "detail": "TimeoutError"
+    },
+    {
+      "path": "api/Personal/Rep/BonusVolumeResearch?repDID={repDID}&Type=RV&BCQualID=900066536&VolumeTypeID=0&CompQualAgentID=6786&PeriodType=0",
+      "status": "ok",
+      "ms": 3961,
+      "shape": {
+        "IsSuccessful": "boolean",
+        "ValidationErrors": {},
+        "Value": {
+          "VolumeTotal": "number",
+          "RepsWithOrders": "number",
+          "TotalOrders": "number",
+          "NormalOrders": "number",
+          "ReturnOrders": "number",
+          "RepDID": "string",
+          "RepName": "string",
+          "BonusPeriod": "string",
+          "IsCommittedPeriod": "boolean",
+          "VolumeByRep": {
+            "array": 1,
+            "items": {
+              "ContactID": "number",
+              "RepDID": "string",
+              "RepName": "string",
+              "NormalOrders": "number",
+              "ReturnOrders": "number",
+              "Level": "number",
+              "Volume": "number",
+              "DisplayVolume": "string",
+              "IsPersonallySponsored": "boolean"
+            }
+          },
+          "VolumeByOrder": {
+            "array": 1,
+            "items": {
+              "Level": "number",
+              "ContactID": "number",
+              "RepDID": "string",
+              "RepName": "string",
+              "OrderID": "number",
+              "OrderDate": "string",
+              "OrderDateString": "string",
+              "Volume": "number",
+              "DisplayVolume": "string",
+              "OrderType": "string",
+              "IsPersonallySponsored": "boolean",
+              "IsAutoShip": "boolean"
+            }
+          },
+          "VolumeByMarket": {
+            "array": 1,
+            "items": {
+              "Market": "string",
+              "NormalOrders": "number",
+              "ReturnOrders": "number",
+              "Volume": "number",
+              "DisplayVolume": "string"
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": "api/Personal/Rep/QualificationDetails?repDID={repDID}&BCQualID=900066536&CompQualAgentID=6760",
+      "status": "ok",
+      "ms": 798,
+      "shape": {
+        "IsSuccessful": "boolean",
+        "ValidationErrors": {},
+        "Value": {
+          "ReportTitle": "string",
+          "BCQualID": "number",
+          "CompQualAgentID": "number",
+          "OverrideDisplay": {
+            "IsSubAgentOverride": "boolean",
+            "IsExplanationOverride": "boolean"
+          },
+          "IsReportDataVisible": "boolean",
+          "IsCountryAware": "boolean",
+          "AchievementHtml": "string",
+          "BreakDownHtml": "string",
+          "Achievement": {
+            "array": 1,
+            "items": {
+              "Question": "string",
+              "Value": "string"
+            }
+          },
+          "BreakDown": {
+            "array": 2,
+            "items": {
+              "Question": "string",
+              "Value": "string",
+              "DetailsLink": "string"
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": "api/Personal/Rep/QualificationDetails?repDID={repDID}&BCQualID=900066536&CompQualAgentID=6761",
+      "status": "ok",
+      "ms": 824,
+      "shape": {
+        "IsSuccessful": "boolean",
+        "ValidationErrors": {},
+        "Value": {
+          "ReportTitle": "string",
+          "BCQualID": "number",
+          "CompQualAgentID": "number",
+          "OverrideDisplay": {
+            "IsSubAgentOverride": "boolean",
+            "IsExplanationOverride": "boolean"
+          },
+          "IsReportDataVisible": "boolean",
+          "IsCountryAware": "boolean",
+          "AchievementHtml": "string",
+          "BreakDownHtml": "string",
+          "Achievement": {
+            "array": 1,
+            "items": {
+              "Question": "string",
+              "Value": "string"
+            }
+          },
+          "BreakDown": {
+            "array": 2,
+            "items": {
+              "Question": "string",
+              "Value": "string",
+              "DetailsLink": "string"
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": "api/Personal/Rep/QualificationDetails?repDID={repDID}&BCQualID=900066536&CompQualAgentID=6795",
+      "status": "ok",
+      "ms": 2335,
+      "shape": {
+        "IsSuccessful": "boolean",
+        "ValidationErrors": {},
+        "Value": {
+          "ReportTitle": "string",
+          "BCQualID": "number",
+          "CompQualAgentID": "number",
+          "OverrideDisplay": {
+            "IsSubAgentOverride": "boolean",
+            "IsExplanationOverride": "boolean"
+          },
+          "IsReportDataVisible": "boolean",
+          "IsCountryAware": "boolean",
+          "ReportData": {
+            "array": 7,
+            "items": {
+              "Name{CONTACT}": "string",
+              "Active for commissions{BOOL}": "string"
+            }
+          },
+          "Columns": {
+            "array": 2,
+            "items": {
+              "ColumnName": "string",
+              "Caption": "string"
+            }
+          },
+          "AchievementHtml": "string",
+          "BreakDownHtml": "string",
+          "Achievement": {
+            "array": 1,
+            "items": {
+              "Question": "string",
+              "Value": "string"
+            }
+          },
+          "BreakDown": {
+            "array": 2,
+            "items": {
+              "Question": "string",
+              "Value": "string",
+              "DetailsLink": "string"
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": "api/Personal/Rep/QualificationDetails?repDID={repDID}&BCQualID=900066536&CompQualAgentID=6796",
+      "status": "ok",
+      "ms": 1125,
+      "shape": {
+        "IsSuccessful": "boolean",
+        "ValidationErrors": {},
+        "Value": {
+          "ReportTitle": "string",
+          "BCQualID": "number",
+          "CompQualAgentID": "number",
+          "OverrideDisplay": {
+            "IsSubAgentOverride": "boolean",
+            "IsExplanationOverride": "boolean"
+          },
+          "IsReportDataVisible": "boolean",
+          "IsCountryAware": "boolean",
+          "ReportData": {
+            "array": 1,
+            "items": {
+              "Name{CONTACT}": "string",
+              "Active for commissions{BOOL}": "string"
+            }
+          },
+          "Columns": {
+            "array": 2,
+            "items": {
+              "ColumnName": "string",
+              "Caption": "string"
+            }
+          },
+          "AchievementHtml": "string",
+          "BreakDownHtml": "string",
+          "Achievement": {
+            "array": 1,
+            "items": {
+              "Question": "string",
+              "Value": "string"
+            }
+          },
+          "BreakDown": {
+            "array": 2,
+            "items": {
+              "Question": "string",
+              "Value": "string",
+              "DetailsLink": "string"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

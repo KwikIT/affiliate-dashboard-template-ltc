@@ -1,0 +1,15 @@
+{
+  "name": "@kwikit/oidc-session",
+  "version": "0.1.0",
+  "private": true,
+  "description": "OIDC relying party (PKCE, JWKS-verified ID tokens, silent SSO) and a dashboard-owned signed session with revocation, for affiliate dashboards.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./edge": "./src/edge.ts"
+  },
+  "dependencies": {
+    "@kwikit/bff-core": "*",
+    "jose": "^6.2.13"
+  }
+}

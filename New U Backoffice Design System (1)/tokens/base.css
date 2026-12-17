@@ -1,0 +1,25 @@
+/* New U Life — document reset. Kept minimal on purpose. */
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  font-family: var(--nf-font-sans);
+  font-size: var(--nf-fs-14);
+  font-weight: var(--nf-weight-medium);
+  line-height: var(--nf-lh-default);
+  color: var(--nf-text-primary);
+  background: var(--nf-bg-canvas);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+a { color: var(--nf-text-brand); text-decoration: none; }
+a:hover { color: var(--nf-bg-primary-pressed); text-decoration: underline; }
+
+::selection { background: var(--nf-brand-100); }
+
+:focus-visible { outline: none; box-shadow: var(--nf-focus-ring); }

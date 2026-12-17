@@ -1,0 +1,9 @@
+# F3 (LTC-2871): undocumented ByDesign endpoints (IHttpActionResult, "Sample not available").
+# Run from a machine that reaches the Sandbox, with the sandbox BYDESIGN_API_* in .env.local:
+#   npm run bydesign:discover -- --rep <sandboxRepDID> --paths scripts/bydesign-f3-paths.txt --out bydesign-f3-shapes.json
+# Writes shapes only (field names, types, array sizes), never values or credentials.
+api/Personal/Rep/GetBusinessSnapshotReport?repDID={repDID}
+api/Commissions/GetBonusRuns?startDate={startDate}&endDate={endDate}&periodCalendar=Weekly
+api/Commissions/GetBonusRuns?startDate={startDate}&endDate={endDate}&periodCalendar=Monthly
+api/Commissions/GetEarningsByCommissionPeriod?repDID={repDID}&period=Current
+api/Personal/Rep/BonusVolumeResearch?repDID={repDID}

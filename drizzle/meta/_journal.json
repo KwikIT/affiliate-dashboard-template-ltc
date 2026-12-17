@@ -1,0 +1,48 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1793718906839,
+      "tag": "0000_shopify_orders",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795186254783,
+      "tag": "0001_sync_failures_and_store_secrets",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796214636210,
+      "tag": "0002_sync_layer",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796916207168,
+      "tag": "0003_shopify_stores",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797243226620,
+      "tag": "0004_f5_genealogy",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797257501067,
+      "tag": "0005_f7_subscriptions",
+      "breakpoints": true
+    }
+  ]
+}

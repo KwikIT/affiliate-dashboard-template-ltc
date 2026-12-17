@@ -1,0 +1,20 @@
+{
+  "name": "@kwikit/sync-core",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Sync layer for affiliate dashboards: a local copy of ByDesign's reps, downline, periods, volumes, ranks and commissions (written as ByDesign sends them, never recalculated), a locked job runner with a run log and alerts, nightly reconciliation with a drift report, and rep-scoped read helpers.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./drizzle": "./src/drizzle/index.ts"
+  },
+  "dependencies": {
+    "@kwikit/bff-core": "*",
+    "@kwikit/bydesign-client": "*",
+    "@kwikit/rep-scope": "*",
+    "@kwikit/shared-state": "*"
+  },
+  "peerDependencies": {
+    "drizzle-orm": ">=0.45 <1"
+  }
+}

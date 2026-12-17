@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alerts — New U Life</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════
+   Reset & Base
+═══════════════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;border:none;background:none;font-family:inherit;font-size:inherit;line-height:inherit}
+ul{list-style:none}
+
+html,body{
+  font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  font-size:14px;
+  line-height:1.4;
+  color:#111729;
+  background:#FFFFFF;
+  min-height:100vh;
+}
+
+/* ═══════════════════════════════════════════════
+   App Shell
+═══════════════════════════════════════════════ */
+.app{display:flex;min-height:100vh}
+
+/* ═══════════════════════════════════════════════
+   Sidebar
+═══════════════════════════════════════════════ */
+.sidebar{
+  width:256px;
+  background:#F8FAFC;
+  border-right:1px solid #E3E8EF;
+  position:fixed;
+  top:0;left:0;bottom:0;
+  display:flex;flex-direction:column;
+  z-index:200;
+  overflow-y:auto;
+}
+
+.sb-brand{
+  height:60px;padding:0 20px;
+  display:flex;align-items:center;gap:8px;
+  border-bottom:1px solid #E3E8EF;
+  flex-shrink:0;
+}
+.sb-mark{
+  width:28px;height:28px;border-radius:6px;
+  background:#0F60F4;
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:700;color:#FFFFFF;
+  letter-spacing:-.02em;flex-shrink:0;
+}
+.sb-wordmark{font-size:15px;font-weight:700;color:#111729;letter-spacing:.04em}
+
+.sb-nav{
+  padding:16px 20px;
+  display:flex;flex-direction:column;gap:32px;
+  flex:1;overflow-y:auto;
+}
+.nav-group{display:flex;flex-direction:column;gap:4px}
+
+.nav-item{
+  display:flex;align-items:center;gap:8px;
+  width:216px;height:36px;padding:0 8px;
+  border-radius:4px;
+  font-size:14px;font-weight:600;color:#364153;
+  cursor:pointer;text-decoration:none;
+  transition:background-color 140ms cubic-bezier(.2,0,.2,1),color 140ms cubic-bezier(.2,0,.2,1);
+  flex-shrink:0;
+}
+.nav-item:hover{background:#F1F4F8}
+.nav-item.active{background:#F1F4F8;color:#0F60F4}
+.nav-ico{width:18px;height:18px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.nav-lbl{flex:1;display:flex;align-items:center;justify-content:space-between;min-width:0}
+.nav-caret{color:#97A3B6;flex-shrink:0}
+
+.sb-util{border-top:1px solid #E3E8EF;padding:12px 20px;display:flex;flex-direction:column;gap:4px;flex-shrink:0}
+
+/* ═══════════════════════════════════════════════
+   Main
+═══════════════════════════════════════════════ */
+.main{margin-left:256px;flex:1;display:flex;flex-direction:column;min-height:100vh}
+
+/* ═══════════════════════════════════════════════
+   Desktop Header
+═══════════════════════════════════════════════ */
+.desktop-hdr{
+  height:64px;background:#FFFFFF;
+  border-bottom:1px solid #E3E8EF;
+  padding:0 40px;
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:100;flex-shrink:0;
+}
+.dh-title{font-size:20px;font-weight:600;color:#111729}
+.dh-right{display:flex;align-items:center;gap:12px}
+.hdr-btn{
+  width:36px;height:36px;border-radius:4px;
+  background:#F8FAFC;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;color:#364153;
+  transition:background-color 140ms cubic-bezier(.2,0,.2,1);
+  position:relative;flex-shrink:0;
+}
+.hdr-btn:hover{background:#F1F4F8}
+.notif-dot{
+  position:absolute;top:7px;right:7px;
+  width:7px;height:7px;border-radius:999px;
+  background:#F15B50;border:2px solid #F8FAFC;
+}
+.av-wrap{
+  width:36px;height:36px;border-radius:6px;
+  background:#F1F4F8;padding:2px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.av-inner{
+  width:32px;height:32px;border-radius:4px;
+  background:#FFFFFF;
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;font-weight:600;color:#0F60F4;
+}
+.user-meta{display:flex;flex-direction:column}
+.user-name{font-size:14px;font-weight:600;color:#111729;line-height:1.2}
+.user-rank{font-size:12px;font-weight:400;color:#677489;line-height:1.2}
+.hdr-chev{color:#677489;flex-shrink:0}
+
+/* ═══════════════════════════════════════════════
+   Content
+═══════════════════════════════════════════════ */
+.content{padding:32px 40px;flex:1}
+.content-inner{max-width:900px}
+
+/* ═══════════════════════════════════════════════
+   Filter Chips Panel
+═══════════════════════════════════════════════ */
+.filters-panel{
+  background:#F8FAFC;border-radius:12px;
+  padding:16px;margin-bottom:24px;
+  display:flex;flex-wrap:wrap;gap:8px;
+}
+.chip{
+  display:inline-flex;align-items:center;gap:8px;
+  height:36px;padding:0 16px;border-radius:999px;
+  background:#FFFFFF;
+  box-shadow:inset 0 0 0 1px #E3E8EF;
+  font-size:14px;font-weight:500;color:#364153;
+  cursor:pointer;user-select:none;flex-shrink:0;border:none;
+  font-family:'Manrope',sans-serif;
+  transition:background-color 140ms cubic-bezier(.2,0,.2,1),
+             box-shadow 140ms cubic-bezier(.2,0,.2,1),
+             color 140ms cubic-bezier(.2,0,.2,1);
+}
+.chip:hover:not(.active){box-shadow:inset 0 0 0 1px #CDD5E0}
+.chip.active{background:#0F60F4;box-shadow:none;color:#FFFFFF}
+.chip svg{flex-shrink:0}
+.chip-count{
+  min-width:20px;height:20px;border-radius:999px;
+  background:#111729;color:#FFFFFF;
+  font-size:11px;font-weight:600;
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:0 5px;line-height:1;
+}
+.chip.active .chip-count{background:#FFFFFF;color:#0F60F4}
+
+/* ═══════════════════════════════════════════════
+   Section Title
+═══════════════════════════════════════════════ */
+.section-title{font-size:20px;font-weight:600;color:#111729;margin-bottom:16px}
+
+/* ═══════════════════════════════════════════════
+   Alerts Feed
+═══════════════════════════════════════════════ */
+.alerts-feed{
+  background:#FFFFFF;border-radius:12px;
+  box-shadow:inset 0 0 0 1px #E3E8EF,
+             0 1px 3px 0 rgba(12,17,28,.04),
+             0 1px 2px 0 rgba(12,17,28,.05);
+  overflow:hidden;
+}
+
+.alert-item{padding:20px;border-bottom:1px solid #E3E8EF}
+.alert-item:last-child{border-bottom:none}
+
+.alert-row1{display:flex;align-items:flex-start;gap:12px;margin-bottom:8px}
+
+.alert-icon{
+  width:40px;height:40px;border-radius:999px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+
+.alert-meta{flex:1;min-width:0}
+.alert-title{font-size:13px;font-weight:700;color:#111729;text-transform:uppercase;line-height:1.3}
+.alert-time{font-size:12px;font-weight:400;color:#677489;margin-top:2px}
+
+.alert-body{
+  font-size:14px;font-weight:400;color:#364153;line-height:1.4;
+  margin-left:52px;
+}
+
+/* Customer Info */
+.cust-info{margin:10px 0 0 52px}
+.ci-label{
+  font-size:10px;font-weight:600;color:#677489;
+  text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;
+}
+.ci-fields{display:flex;flex-wrap:wrap;gap:4px 20px}
+.ci-pair{display:inline-flex;align-items:center;gap:4px}
+.ci-k{font-size:12px;font-weight:600;color:#677489}
+.ci-k::after{content:':'}
+.ci-v{font-size:12px;font-weight:500;color:#111729}
+
+/* Footer strip */
+.alert-footer{
+  margin:12px -20px -20px;
+  padding:8px 20px;
+  background:#F8FAFC;
+  border-top:1px solid #E3E8EF;
+  display:flex;align-items:center;gap:8px;
+  flex-wrap:nowrap;min-height:40px;
+}
+.ftr-order{font-size:12px;font-weight:600;color:#0F60F4;white-space:nowrap;text-decoration:none}
+.ftr-order:hover{text-decoration:underline}
+.ftr-name{font-size:12px;font-weight:500;color:#364153;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:160px}
+.ftr-icons{display:flex;align-items:center;gap:8px;margin-left:auto;flex-shrink:0}
+.ftr-ico-btn{
+  width:24px;height:24px;border-radius:999px;
+  background:#FFFFFF;
+  box-shadow:inset 0 0 0 1px #E3E8EF;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;color:#677489;border:none;flex-shrink:0;
+  transition:box-shadow 140ms cubic-bezier(.2,0,.2,1);
+}
+.ftr-ico-btn:hover{box-shadow:inset 0 0 0 1px #CDD5E0}
+
+/* ═══════════════════════════════════════════════
+   View More
+═══════════════════════════════════════════════ */
+.view-more{display:flex;justify-content:center;padding:24px 0 40px}
+.btn-primary{
+  height:40px;padding:0 24px;border-radius:8px;
+  background:#0F60F4;color:#FFFFFF;
+  font-size:14px;font-weight:500;font-family:'Manrope',sans-serif;
+  box-shadow:inset 0 0 0 1px #0B50DB,
+             inset 0 1.6px 3.2px rgba(255,255,255,.3),
+             inset 0 -6.4px 12.8px rgba(255,255,255,.5);
+  border:none;cursor:pointer;
+  transition:background-color 140ms cubic-bezier(.2,0,.2,1);
+}
+.btn-primary:hover{background:#3F80F6}
+.btn-primary:active{background:#0B50DB}
+.btn-primary:disabled{background:#EFF6FF;color:#CDD5E0;box-shadow:none;cursor:default}
+
+/* ═══════════════════════════════════════════════
+   Empty State
+═══════════════════════════════════════════════ */
+.empty-state{display:flex;flex-direction:column;align-items:center;padding:48px 20px;gap:16px;text-align:center}
+.es-icon{width:48px;height:48px;border-radius:999px;background:#F1F4F8;display:flex;align-items:center;justify-content:center;color:#677489}
+.es-title{font-size:16px;font-weight:600;color:#111729}
+.es-body{font-size:14px;font-weight:400;color:#677489;max-width:360px}
+
+/* ═══════════════════════════════════════════════
+   Mobile Topbar
+═══════════════════════════════════════════════ */
+.mobile-top{
+  display:none;height:64px;background:#FFFFFF;
+  border-bottom:1px solid #E3E8EF;padding:0 16px;
+  align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:100;
+}
+.mt-left{display:flex;align-items:center;gap:12px;color:#364153}
+.mt-logo{font-size:14px;font-weight:600;color:#111729}
+.mt-right{display:flex;align-items:center;gap:8px;color:#364153}
+.mob-av{
+  width:32px;height:32px;border-radius:999px;
+  background:#EFF6FF;
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:600;color:#0F60F4;
+}
+
+/* ═══════════════════════════════════════════════
+   Mobile Bottom Nav
+═══════════════════════════════════════════════ */
+.mobile-nav{
+  display:none;position:fixed;bottom:0;left:0;right:0;
+  height:60px;background:#FFFFFF;border-top:1px solid #E3E8EF;
+  z-index:200;
+}
+.mn-inner{display:flex;height:100%}
+.mn-tab{
+  flex:1;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:4px;
+  color:#677489;font-size:12px;font-weight:500;
+  cursor:pointer;text-decoration:none;
+  transition:color 140ms cubic-bezier(.2,0,.2,1);
+}
+.mn-tab.active{color:#0F60F4}
+.mn-tab svg{flex-shrink:0}
+
+/* ═══════════════════════════════════════════════
+   Responsive
+═══════════════════════════════════════════════ */
+@media(max-width:960px){
+  .sidebar,.desktop-hdr{display:none}
+  .main{margin-left:0}
+  .mobile-top{display:flex}
+  .mobile-nav{display:block}
+  .content{padding:16px;padding-bottom:80px}
+  .content-inner{max-width:100%}
+  .filters-panel{
+    flex-wrap:nowrap;overflow-x:auto;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;
+  }
+  .filters-panel::-webkit-scrollbar{display:none}
+  .alert-body{margin-left:0}
+  .cust-info{margin-left:0}
+  .alert-footer{flex-wrap:wrap;min-height:auto}
+  .ftr-icons{margin-left:0;margin-top:4px;width:100%}
+  .ftr-name{max-width:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ APP ══════════════════════════════════════════════ -->
+<div class="app">
+
+  <!-- ─── SIDEBAR ──────────────────────────────────────── -->
+  <aside class="sidebar">
+    <div class="sb-brand">
+      <div class="sb-mark">U</div>
+      <span class="sb-wordmark">DASH</span>
+    </div>
+
+    <nav class="sb-nav">
+      <div class="nav-group">
+
+        <!-- Organization -->
+        <a href="#" class="nav-item">
+          <span class="nav-ico">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="5" r="2.5" stroke="currentColor" stroke-width="1.3"/><path d="M3.5 15.5c0-3 2.4-5 5.5-5s5.5 2 5.5 5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="15" cy="5" r="2" stroke="currentColor" stroke-width="1.3"/><path d="M14 15c0-2 1.2-3.5 3-3.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+          </span>
+          <span class="nav-lbl">Organization<svg class="nav-caret" width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4.5 3l3 3-3 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+
+        <!-- Orders -->
+        <a href="#" class="nav-item">
+          <span class="nav-ico">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="3" y="5.5" width="12" height="10" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M6.5 5.5V4.5a2.5 2.5 0 015 0v1" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+          </span>
+          <span class="nav-lbl">Orders<svg class="nav-caret" width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4.5 3l3 3-3 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+
+        <!-- Commissions -->
+        <a href="#" class="nav-item">
+          <span class="nav-ico">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7" stroke="currentColor" stroke-width="1.3"/><path d="M9 4.5v9M6.5 7c0-1 .9-1.5 2.5-1.5h.5c1.4 0 2 .6 2 1.5s-.7 1.5-2.5 1.5c-1.4 0-2.5.6-2.5 1.5s.7 1.5 2.5 1.5h.5c1.4 0 2-.4 2-1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+          </span>
+          <span class="nav-lbl">Commissions<svg class="nav-caret" width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4.5 3l3 3-3 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+
+        <!-- Reports -->
+        <a href="#" class="nav-item">
+          <span class="nav-ico">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="2" y="11" width="3.5" height="5" rx=".5" fill="currentColor" opacity=".65"/><rect x="7.5" y="7" width="3" height="9" rx=".5" fill="currentColor" opacity=".8"/><rect x="12.5" y="3" width="3.5" height="13" rx=".5" fill="currentColor"/></svg>
+          </span>
+          <span class="nav-lbl">Reports<svg class="nav-caret" width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4.5 3l3 3-3 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+
+        <!-- UConnect -->
+        <a href="#" class="nav-item">
+          <span class="nav-ico">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M7.5 10.5a3.75 3.75 0 005.3 0l2-2a3.75 3.75 0 00-5.3-5.3L8.2 4.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M10.5 7.5a3.75 3.75 0 00-5.3 0l-2 2a3.75 3.75 0 005.3 5.3l1.3-1.3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+          </span>
+          <span class="nav-lbl">UConnect</span>
+        </a>
+
+        <!-- Alerts — ACTIVE -->
+        <a href="alerts.html" class="nav-item active">
+          <span class="nav-ico">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2.25a5 5 0 00-5 5V11L2.5 13.5h13L14 11V7.25A5 5 0 009 2.25z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M7.5 14.5a1.5 1.5 0 003 0" stroke="currentColor" stroke-width="1.3"/></svg>
+          </span>
+          <span class="nav-lbl">Alerts</span>
+        </a>
+
+        <!-- Resources -->
+        <a href="#" class="nav-item">
+          <span class="nav-ico">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 3h9a1 1 0 011 1v11a1 1 0 01-1 1H3a2 2 0 01-2-2V5a2 2 0 012-2z" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 7h3M5.5 9.5h3M5.5 12h2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M10 3v12" stroke="currentColor" stroke-width="1.3"/></svg>
+          </span>
+          <span class="nav-lbl">Resources<svg class="nav-caret" width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4.5 3l3 3-3 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+
+        <!-- Getting Started -->
+        <a href="#" class="nav-item">
+          <span class="nav-ico">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 1.5l2.2 5.5H16l-4.1 3 1.6 5L9 12.2 4.5 15l1.6-5L2 7h4.8L9 1.5z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="nav-lbl">Getting Started</span>
+        </a>
+
+        <!-- AI -->
+        <a href="#" class="nav-item">
+          <span class="nav-ico">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2.5v2M9 13.5v2M2.5 9h2M13.5 9h2M4.4 4.4l1.4 1.4M12.2 12.2l1.4 1.4M4.4 13.6l1.4-1.4M12.2 5.8l1.4-1.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="9" cy="9" r="2.5" stroke="currentColor" stroke-width="1.3"/></svg>
+          </span>
+          <span class="nav-lbl">AI<svg class="nav-caret" width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M4.5 3l3 3-3 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+
+      </div>
+    </nav>
+
+    <div class="sb-util">
+      <a href="#" class="nav-item">
+        <span class="nav-ico">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7" stroke="currentColor" stroke-width="1.3"/><path d="M6.5 7a2.5 2.5 0 015 .8c0 1.7-2.5 2.7-2.5 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="9" cy="14" r=".75" fill="currentColor"/></svg>
+        </span>
+        <span class="nav-lbl">Help &amp; Support</span>
+      </a>
+      <a href="#" class="nav-item">
+        <span class="nav-ico">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="2.5" stroke="currentColor" stroke-width="1.3"/><path d="M9 1.5v2M9 14.5v2M1.5 9h2M14.5 9h2M3.9 3.9l1.5 1.5M12.6 12.6l1.5 1.5M3.9 14.1l1.5-1.5M12.6 5.4l1.5-1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        </span>
+        <span class="nav-lbl">Settings</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- ─── MAIN ───────────────────────────────────────── -->
+  <div class="main">
+
+    <!-- Desktop Header -->
+    <header class="desktop-hdr">
+      <span class="dh-title">Alerts</span>
+      <div class="dh-right">
+        <!-- Bell -->
+        <div class="hdr-btn">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2.5a5.5 5.5 0 00-5.5 5.5V12L3 14.5h14L15.5 12V8A5.5 5.5 0 0010 2.5z" stroke="#364153" stroke-width="1.5" stroke-linejoin="round"/><path d="M8.5 16a1.5 1.5 0 003 0" stroke="#364153" stroke-width="1.5"/></svg>
+          <div class="notif-dot"></div>
+        </div>
+        <!-- Gear -->
+        <div class="hdr-btn">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="2.5" stroke="#364153" stroke-width="1.5"/><path d="M10 2v2.5M10 15.5V18M2 10h2.5M15.5 10H18M4.4 4.4l1.7 1.7M13.9 13.9l1.7 1.7M4.4 15.6l1.7-1.7M13.9 6.1l1.7-1.7" stroke="#364153" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <!-- Avatar -->
+        <div class="av-wrap"><div class="av-inner">MH</div></div>
+        <!-- User -->
+        <div class="user-meta">
+          <span class="user-name">Matt Hutka</span>
+          <span class="user-rank">Rank: Diamond Ambassador</span>
+        </div>
+        <!-- Chevron -->
+        <svg class="hdr-chev" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </header>
+
+    <!-- Content -->
+    <main class="content">
+      <div class="content-inner">
+
+        <!-- Filter Chips -->
+        <div class="filters-panel">
+
+          <button class="chip" data-category="commission">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="1" y="9" width="3" height="6" rx=".5" fill="currentColor"/><rect x="6" y="5" width="3" height="10" rx=".5" fill="currentColor"/><rect x="11" y="2" width="3" height="13" rx=".5" fill="currentColor"/></svg>
+            Commissions <span class="chip-count">195</span>
+          </button>
+
+          <button class="chip" data-category="customer-order">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M1 2h2l1.5 7h7.5l1.5-5H5.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="13.5" r="1.5" fill="currentColor"/><circle cx="11" cy="13.5" r="1.5" fill="currentColor"/></svg>
+            Customer Order <span class="chip-count">9</span>
+          </button>
+
+          <button class="chip" data-category="customer-signup">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="6.5" cy="5" r="3" stroke="currentColor" stroke-width="1.3"/><path d="M1 14.5c0-2.8 2.4-5 5.5-5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M12.5 9.5v5M10 12h5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+            Customer Signup <span class="chip-count">52</span>
+          </button>
+
+          <button class="chip" data-category="rep-order">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1.5L1.5 5v6L8 14.5 14.5 11V5L8 1.5z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M1.5 5L8 8.5 14.5 5" stroke="currentColor" stroke-width="1.3"/><path d="M8 8.5V14.5" stroke="currentColor" stroke-width="1.3"/></svg>
+            Rep Order <span class="chip-count">117</span>
+          </button>
+
+          <button class="chip" data-category="rep-signup">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="6.5" cy="5" r="3" stroke="currentColor" stroke-width="1.3"/><path d="M1 14.5c0-2.8 2.4-5 5.5-5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M12.5 9.5v5M10 12h5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+            Rep Signup <span class="chip-count">394</span>
+          </button>
+
+          <button class="chip" data-category="payment-error">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="1" y="3.5" width="14" height="9" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M1 7h14" stroke="currentColor" stroke-width="1.3"/><path d="M10.5 10l2 2M12.5 10l-2 2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+            Payment Error <span class="chip-count">26</span>
+          </button>
+
+        </div>
+
+        <!-- Section Heading -->
+        <h2 class="section-title">Alerts</h2>
+
+        <!-- Feed (JS-rendered) -->
+        <div id="alertsFeed" class="alerts-feed"></div>
+
+        <!-- View More -->
+        <div class="view-more">
+          <button class="btn-primary" id="viewMoreBtn">View More</button>
+        </div>
+
+      </div>
+    </main>
+  </div><!-- /main -->
+
+</div><!-- /app -->
+
+<!-- ─── MOBILE TOPBAR ────────────────────────────────── -->
+<header class="mobile-top">
+  <div class="mt-left">
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M2 5.5h16M2 10h16M2 14.5h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    <span class="mt-logo">New U Life</span>
+  </div>
+  <div class="mt-right">
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2.5a5.5 5.5 0 00-5.5 5.5V12L3 14.5h14L15.5 12V8A5.5 5.5 0 0010 2.5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8.5 16a1.5 1.5 0 003 0" stroke="currentColor" stroke-width="1.5"/></svg>
+    <div class="mob-av">MH</div>
+  </div>
+</header>
+
+<!-- ─── MOBILE BOTTOM NAV ─────────────────────────────── -->
+<nav class="mobile-nav">
+  <div class="mn-inner">
+    <a href="#" class="mn-tab">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 9.5L10 3l7 6.5M5 8.5V17h10V8.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Home
+    </a>
+    <a href="#" class="mn-tab">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="4" y="2" width="12" height="16" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 7h6M7 11h6M7 15h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      Orders
+    </a>
+    <a href="#" class="mn-tab">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.5"/><path d="M10 5.5v9M7.5 7.5c0-1.1.9-2 2.5-2h.5c1.4 0 2.5.9 2.5 2s-1.1 2-2.5 2H10c-1.4 0-2.5.9-2.5 2s1.1 2 2.5 2h.5c1.6 0 2.5-.9 2.5-2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      Commissions
+    </a>
+    <a href="alerts.html" class="mn-tab active">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2.5a5.5 5.5 0 00-5.5 5.5V12L3 14.5h14L15.5 12V8A5.5 5.5 0 0010 2.5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8.5 16a1.5 1.5 0 003 0" stroke="currentColor" stroke-width="1.5"/></svg>
+      Alerts
+    </a>
+    <a href="#" class="mn-tab">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M10 2v2.5M10 15.5V18M2 10h2.5M15.5 10H18M4.4 4.4l1.7 1.7M13.9 13.9l1.7 1.7M4.4 15.6l1.7-1.7M13.9 6.1l1.7-1.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      Settings
+    </a>
+  </div>
+</nav>
+
+<script>
+'use strict';
+
+/* ── Inline SVG strings for footer action buttons (12×12 in 24px circles) ── */
+const IC = {
+  phone: `<svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 1.5A.75.75 0 012.75 1h1.5c.35 0 .65.24.73.58L5.5 4l-1.5 1.5a7 7 0 002.5 2.5L8 6.5l2.5.78c.34.08.58.38.58.72v1.5a.75.75 0 01-.75.75C4.92 10.25 1 6.33 1 2.25A.75.75 0 011.75 1.5" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  chat:  `<svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1.5c0-.28.22-.5.5-.5h9c.28 0 .5.22.5.5v6a.5.5 0 01-.5.5H3.5L1 10.5V1.5z" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg>`,
+  mail:  `<svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="2.5" width="10" height="7" rx="1" stroke="currentColor" stroke-width="1.1"/><path d="M1 3.5l5 3.5 5-3.5" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>`,
+  img:   `<svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1.5" width="10" height="9" rx="1" stroke="currentColor" stroke-width="1.1"/><circle cx="4" cy="4.5" r="1" stroke="currentColor" stroke-width="1.1"/><path d="M1 9l2.5-2.5L6 9l2-2L11 9.5" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+};
+
+/* ── Category icon configs (40×40 circle, 20×20 icon) ── */
+const CAT_IC = {
+  'commission': {
+    bg: '#EFF6FF',
+    svg: `<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="12" width="4" height="6" rx="1" fill="#0F60F4"/><rect x="8" y="7" width="4" height="11" rx="1" fill="#0F60F4"/><rect x="14" y="3" width="4" height="15" rx="1" fill="#0F60F4"/></svg>`
+  },
+  'customer-order': {
+    bg: '#EFF6FF',
+    svg: `<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1.5 2.5h2.5l2 8.5h9.5l1.5-6H6" stroke="#0F60F4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="16.5" r="1.5" fill="#0F60F4"/><circle cx="14" cy="16.5" r="1.5" fill="#0F60F4"/></svg>`
+  },
+  'customer-signup': {
+    bg: '#DCFFF1',
+    svg: `<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="8" cy="6" r="3.5" stroke="#2ABB7F" stroke-width="1.5"/><path d="M1.5 18c0-3.5 2.9-6 6.5-6" stroke="#2ABB7F" stroke-width="1.5" stroke-linecap="round"/><path d="M15 11.5v7M11.5 15h7" stroke="#2ABB7F" stroke-width="1.5" stroke-linecap="round"/></svg>`
+  },
+  'rep-order': {
+    bg: '#EFF6FF',
+    svg: `<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 1.5L1.5 6v8L10 18.5 18.5 14V6L10 1.5z" stroke="#1174C6" stroke-width="1.5" stroke-linejoin="round"/><path d="M1.5 6L10 10.5 18.5 6" stroke="#1174C6" stroke-width="1.5"/><path d="M10 10.5V18.5" stroke="#1174C6" stroke-width="1.5"/></svg>`
+  },
+  'rep-signup': {
+    bg: '#DCFFF1',
+    svg: `<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="8" cy="6" r="3.5" stroke="#2ABB7F" stroke-width="1.5"/><path d="M1.5 18c0-3.5 2.9-6 6.5-6" stroke="#2ABB7F" stroke-width="1.5" stroke-linecap="round"/><path d="M15 11.5v7M11.5 15h7" stroke="#2ABB7F" stroke-width="1.5" stroke-linecap="round"/></svg>`
+  },
+  'payment-error': {
+    bg: '#FFECEB',
+    svg: `<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="1.5" y="4.5" width="17" height="11" rx="2" stroke="#F15B50" stroke-width="1.5"/><path d="M1.5 8.5h17" stroke="#F15B50" stroke-width="1.5"/><path d="M13 12l2.5 2.5M15.5 12L13 14.5" stroke="#F15B50" stroke-width="1.5" stroke-linecap="round"/></svg>`
+  },
+};
+
+/* ── Alert Data ── */
+const ALERTS = [];
+
+function push(obj){ ALERTS.push(obj); }
+
+/* 1 · COMMISSIONS */
+[
+  ['2026-09-20T09:15:00','10/04/2025','10/11/2025','41.00'],
+  ['2026-09-09T11:01:00','09/27/2025','10/03/2025','36.00'],
+  ['2026-09-08T10:19:00','09/27/2025','10/03/2025','79.00'],
+  ['2026-09-07T09:47:00','09/27/2025','10/03/2025','75.00'],
+  ['2026-09-05T10:18:00','09/27/2025','10/03/2025','75.00'],
+  ['2026-09-01T08:52:00','08/30/2025','09/05/2025','25.00'],
+  ['2026-08-28T09:09:00','08/30/2025','09/05/2025','25.00'],
+  ['2026-08-25T09:02:00','08/30/2025','09/05/2025','25.00'],
+  ['2026-08-20T10:00:00','07/18/2025','08/01/2025','34.00'],
+  ['2026-08-15T07:51:00','07/18/2025','08/01/2025','12.50'],
+].forEach(([date,s,e,amt]) => push({
+  cat:'commission', date,
+  title:`YOUR PROJECTED EARNINGS FOR ${s} - ${e}`,
+  body:`Your projected earnings for ${s} - ${e} are currently $${amt}. Keep sharing your products and services through the end of ${e} to maximize your earnings!`,
+}));
+
+/* 2 · CUSTOMER ORDERS */
+[
+  ['2026-03-07T00:05:00',"YOU'VE GOT A NEW CUSTOMER ORDER!",'299.21','Larry Test','5049392'],
+  ['2025-01-29T23:11:00',"YOU'VE GOT A NEW ORDER!",'299.21','Larry Test','4398825'],
+  ['2024-08-22T03:51:00',"YOU'VE GOT A NEW ORDER!",'49.38','Adrienne Testing','4180608'],
+  ['2024-01-10T21:52:00',"YOU'VE GOT A NEW ORDER!",'70.54','Tester3 Tester3','3929500'],
+  ['2023-11-14T03:50:00',"YOU'VE GOT A NEW ORDER!",'625.49','Jen Bovermann','3869040'],
+  ['2023-11-10T02:09:00',"YOU'VE GOT A NEW ORDER!",'568.50','Jen Bovermann','3870905'],
+  ['2023-08-08T23:04:00',"YOU'VE GOT A NEW ORDER!",'129.97','m h','3751086'],
+  ['2022-02-09T04:20:00',"YOU'VE GOT A NEW ORDER!",'121.26','Erin Houlberg','3020716'],
+  ['2021-10-09T21:47:00',"YOU'VE GOT A NEW ORDER!",'0.00','matt matt','2835418'],
+].forEach(([date,title,amt,customer,order]) => push({
+  cat:'customer-order', date, title,
+  body:`Congratulations! ${customer} just placed a new order totaling $${amt}. View the order and reach out to answer any questions for your customer.`,
+  orderNum:order, personName:customer, showIcons:true,
+}));
+
+/* 3 · CUSTOMER SIGNUPS */
+[
+  ['2026-09-18T10:30:00','Sarah Johnson','+1-555-234-5678','sarah.johnson@email.com'],
+  ['2026-09-15T14:22:00','Mike Chen','+1-415-789-0123','mchen@gmail.com'],
+  ['2026-09-12T09:05:00','Emily Rodriguez','+1-323-456-7890','emily.rodriguez@yahoo.com'],
+  ['2026-09-10T16:45:00','David Park','+1-650-321-9876','dpark@outlook.com'],
+  ['2026-09-08T11:30:00','Jennifer Walsh','+1-312-567-8901','jwals@email.com'],
+  ['2026-09-05T08:15:00','Tom Anderson','+1-214-890-2345','tanderson@gmail.com'],
+  ['2026-09-03T13:40:00','Lisa Thompson','+1-602-345-6789','lisa.t@email.com'],
+  ['2026-09-01T10:20:00','Robert Kim','+1-206-678-9012','rkim@email.com'],
+  ['2026-08-28T15:55:00','Amanda Foster','+1-404-234-5671','afoster@gmail.com'],
+  ['2026-08-25T09:30:00','James Wilson','+1-713-456-7892','jwilson@yahoo.com'],
+].forEach(([date,name,phone,email]) => push({
+  cat:'customer-signup', date,
+  title:"YOU'VE GOT A NEW CUSTOMER!",
+  body:"Congratulations on signing up a new customer! Please contact them within 24 hours to ensure any questions they may have are answered.",
+  customerInfo:{name,phone,email},
+  personName:name, showIcons:true,
+}));
+
+/* 4 · REP ORDERS */
+[
+  ['2026-09-19T10:15:00','proc','4805959',null],
+  ['2025-04-15T12:00:00','proc','4627799',null],
+  ['2025-02-20T16:46:00','proc','4421380',null],
+  ['2025-01-19T12:11:00','proc','4368620',null],
+  ['2024-10-24T11:10:00','proc','4267451',null],
+  ['2024-10-18T12:18:00','proc','4287568',null],
+  ['2024-10-15T08:13:00','proc','4214379',null],
+  ['2024-07-18T09:45:00','proc','4072790',null],
+  ['2024-06-03T06:40:00','pay','2863478','226.17'],
+  ['2023-12-01T05:06:00','proc','3895903',null],
+].forEach(([date,type,order,amt]) => {
+  if(type==='proc'){
+    push({cat:'rep-order',date,title:'YOUR ORDER IS BEING PROCESSED',
+      body:`Your order #${order} is currently being processed. You will be notified once it has been shipped.`,
+      orderNum:order});
+  } else {
+    push({cat:'rep-order',date,title:'PLEASE PAY FOR YOUR ORDER',
+      body:`You have an outstanding balance of $${amt} on order #${order}. Please CLICK HERE to complete your payment.`,
+      bodyHasLink:true, orderNum:order});
+  }
+});
+
+/* 5 · REP SIGNUPS */
+[
+  ['2026-09-19T08:15:00','Adrienne Waller'],
+  ['2026-09-17T10:30:00','Joseph Palacios'],
+  ['2026-09-15T09:00:00','陳志明'],
+  ['2026-09-13T14:20:00','María González'],
+  ['2026-09-11T11:45:00','Test Test'],
+  ['2026-09-09T16:30:00','Adrienne TesTfirsTna'],
+  ['2026-09-07T08:00:00','Joseph PalaciOS'],
+  ['2026-09-05T12:15:00','John Blackwood'],
+  ['2026-09-03T09:45:00','Naomi Anderson'],
+  ['2026-09-01T15:00:00','Marco Fernandez'],
+].forEach(([date,name]) => push({
+  cat:'rep-signup', date,
+  title:`NEW DISTRIBUTOR SIGNUP - ${name}`,
+  body:`Congratulations! ${name} has joined your team as a new Distributor. Please reach out to help them get started on their wellness journey.`,
+  personName:name, showIcons:true,
+}));
+
+/* 6 · PAYMENT ERRORS */
+[
+  ['2026-09-20T14:30:00','4502358'],
+  ['2026-09-18T09:15:00','4502390'],
+  ['2026-09-16T12:45:00','4502403'],
+  ['2026-09-14T16:20:00','4502416'],
+  ['2026-09-12T14:39:00','4502379'],
+  ['2026-09-10T14:04:00','4502338'],
+  ['2026-09-08T14:55:00','4502108'],
+  ['2026-09-06T14:26:00','4502086'],
+  ['2026-09-04T13:47:00','4502070'],
+  ['2026-09-02T14:11:00','4302070'],
+].forEach(([date,order]) => push({
+  cat:'payment-error', date,
+  title:'YOUR CREDIT CARD RECENTLY DECLINED ON YOUR SUBSCRIPTION ORDER.',
+  body:'Your Credit Card recently declined on your subscription order. Please update your payment information to avoid any interruption to your subscription.',
+  orderNum:order,
+}));
+
+/* Sort newest first */
+ALERTS.sort((a,b) => new Date(b.date) - new Date(a.date));
+
+/* ── Helpers ── */
+function fmtDate(s){
+  const d = new Date(s);
+  const M = d.getMonth()+1, D = d.getDate(), Y = d.getFullYear();
+  let h = d.getHours();
+  const m = String(d.getMinutes()).padStart(2,'0');
+  const ap = h>=12?'PM':'AM';
+  h = h%12||12;
+  return `${M}/${D}/${Y} ${h}:${m} ${ap}`;
+}
+
+function esc(s){
+  if(s==null) return '';
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+/* ── Render single alert item ── */
+function renderAlert(a){
+  const ci = CAT_IC[a.cat];
+  const iconHtml = `<div class="alert-icon" style="background:${ci.bg}">${ci.svg}</div>`;
+
+  // Body — process CLICK HERE link
+  let bodyTxt = esc(a.body);
+  if(a.bodyHasLink){
+    bodyTxt = bodyTxt.replace('CLICK HERE',
+      `<a href="#" style="color:#0F60F4;font-weight:600;text-decoration:none">CLICK HERE</a>`);
+  }
+
+  // Customer info block (customer-signup only)
+  let ciBlock = '';
+  if(a.customerInfo){
+    const info = a.customerInfo;
+    ciBlock = `
+      <div class="cust-info">
+        <div class="ci-label">Customer Information</div>
+        <div class="ci-fields">
+          <span class="ci-pair"><span class="ci-k">Name</span><span class="ci-v">${esc(info.name)}</span></span>
+          <span class="ci-pair"><span class="ci-k">Phone</span><span class="ci-v">${esc(info.phone)}</span></span>
+          <span class="ci-pair"><span class="ci-k">Email</span><span class="ci-v">${esc(info.email)}</span></span>
+        </div>
+      </div>`;
+  }
+
+  // Footer strip
+  let footer = '';
+  if(a.orderNum || a.personName){
+    const iconsHtml = a.showIcons ? `
+      <div class="ftr-icons">
+        <button class="ftr-ico-btn" title="Call">${IC.phone}</button>
+        <button class="ftr-ico-btn" title="Message">${IC.chat}</button>
+        <button class="ftr-ico-btn" title="Email">${IC.mail}</button>
+        <button class="ftr-ico-btn" title="View">${IC.img}</button>
+      </div>` : '';
+
+    footer = `
+      <div class="alert-footer">
+        ${a.orderNum ? `<a href="#" class="ftr-order">order:${esc(a.orderNum)}</a>` : ''}
+        ${a.personName ? `<span class="ftr-name">${esc(a.personName)}</span>` : ''}
+        ${iconsHtml}
+      </div>`;
+  }
+
+  return `
+    <div class="alert-item">
+      <div class="alert-row1">
+        ${iconHtml}
+        <div class="alert-meta">
+          <div class="alert-title">${esc(a.title)}</div>
+          <div class="alert-time">${fmtDate(a.date)}</div>
+        </div>
+      </div>
+      <div class="alert-body">${bodyTxt}</div>
+      ${ciBlock}
+      ${footer}
+    </div>`;
+}
+
+/* ── Render feed ── */
+function renderFeed(cat){
+  const feed = document.getElementById('alertsFeed');
+  const items = cat ? ALERTS.filter(a => a.cat===cat) : ALERTS;
+
+  if(!items.length){
+    feed.innerHTML = `
+      <div class="empty-state">
+        <div class="es-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3a7 7 0 00-7 7v4.5L3.5 18h17L19 14.5V10A7 7 0 0012 3z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 20a2 2 0 004 0" stroke="currentColor" stroke-width="1.5"/></svg>
+        </div>
+        <div class="es-title">No alerts in this category</div>
+        <div class="es-body">You're all caught up.</div>
+      </div>`;
+    return;
+  }
+  feed.innerHTML = items.map(renderAlert).join('');
+}
+
+/* ── State & init ── */
+let activeCategory = null;
+renderFeed(null);
+
+/* Chip click handler */
+document.querySelectorAll('.chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    const cat = chip.dataset.category;
+    if(activeCategory===cat){
+      activeCategory = null;
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    } else {
+      activeCategory = cat;
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+    }
+    renderFeed(activeCategory);
+  });
+});
+
+/* View More */
+document.getElementById('viewMoreBtn').addEventListener('click', function(){
+  this.textContent = 'Loading…';
+  this.disabled = true;
+  setTimeout(() => { this.textContent = 'View More'; this.disabled = false; }, 1200);
+});
+</script>
+</body>
+</html>

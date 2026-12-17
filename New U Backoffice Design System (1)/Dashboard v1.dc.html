@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;800&display=swap" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/bold/style.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css" />
+<style>
+  body { margin:0; background:#FFFFFF; font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif; -webkit-font-smoothing:antialiased; }
+  * { box-sizing:border-box; }
+  a { color:#0F60F4; text-decoration:none; }
+  a:hover { color:#0B50DB; text-decoration:underline; }
+  input, button { font-family:inherit; }
+  @media (max-width: 1279px) {
+    .nul-split { grid-template-columns: minmax(0,1fr) !important; }
+    .nul-2up { grid-template-columns: minmax(0,1fr) !important; }
+  }
+  @media (max-width: 959px) {
+    .nul-main { padding: 20px 16px !important; }
+    .nul-header { padding: 12px 16px !important; }
+    .nul-quick { grid-template-columns: repeat(2, minmax(0,1fr)) !important; }
+    .nul-snapshot { grid-template-columns: minmax(0,1fr) !important; }
+  }
+</style>
+</helmet>
+
+<div style="display:flex;align-items:stretch;width:100%;min-height:100vh;background:#FFFFFF;color:#111729;">
+
+  <aside style="position:sticky;top:0;flex:0 0 256px;width:256px;height:100vh;background:#F8FAFC;border:1px solid #E3E8EF;display:flex;flex-direction:column;">
+    <div style="height:60px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;">
+      <img src="assets/newulife-logo.svg" alt="New U Life" style="display:block;width:128px;height:auto;" />
+      <i class="ph ph-arrow-line-left" style="font-size:16px;color:#677489;line-height:1;cursor:pointer;"></i>
+    </div>
+    <div style="padding:4px 20px;flex-shrink:0;"><div style="height:0;border-top:1px dashed #E3E8EF;"></div></div>
+    <nav style="padding:16px 20px 20px;display:flex;flex-direction:column;gap:32px;flex:1 1 auto;justify-content:space-between;">
+      <div style="display:flex;flex-direction:column;gap:4px;">
+        <div style="height:36px;border-radius:4px;background:#F1F4F8;padding:8px;display:flex;align-items:center;gap:8px;cursor:pointer;"><i class="ph ph-house" style="font-size:18px;color:#0F60F4;line-height:1;"></i><span style="font-weight:600;font-size:14px;line-height:1.4;color:#0F60F4;">Dashboard</span></div>
+        <div style="height:36px;border-radius:4px;padding:8px;display:flex;align-items:center;gap:8px;cursor:pointer;" style-hover="background:#F1F4F8;"><i class="ph ph-money" style="font-size:18px;color:#364153;line-height:1;"></i><span style="font-weight:600;font-size:14px;line-height:1.4;color:#364153;">Commissions</span></div>
+        <div style="height:36px;border-radius:4px;padding:8px;display:flex;align-items:center;gap:8px;cursor:pointer;" style-hover="background:#F1F4F8;"><i class="ph ph-users-three" style="font-size:18px;color:#364153;line-height:1;"></i><span style="font-weight:600;font-size:14px;line-height:1.4;color:#364153;">My team</span><span style="margin-left:auto;display:inline-flex;align-items:center;height:20px;padding:2px 6px;border-radius:999px;background:#EFF6FF;font-weight:600;font-size:11px;line-height:1.3;color:#0F60F4;">12</span></div>
+        <div style="height:36px;border-radius:4px;padding:8px;display:flex;align-items:center;gap:8px;cursor:pointer;" style-hover="background:#F1F4F8;"><i class="ph ph-shuffle-angular" style="font-size:18px;color:#364153;line-height:1;"></i><span style="font-weight:600;font-size:14px;line-height:1.4;color:#364153;">Subscriptions</span></div>
+        <div style="height:36px;border-radius:4px;padding:8px;display:flex;align-items:center;gap:8px;cursor:pointer;" style-hover="background:#F1F4F8;"><i class="ph ph-shopping-bag-open" style="font-size:18px;color:#364153;line-height:1;"></i><span style="font-weight:600;font-size:14px;line-height:1.4;color:#364153;">Orders</span></div>
+        <div style="height:36px;border-radius:4px;padding:8px;display:flex;align-items:center;gap:8px;cursor:pointer;" style-hover="background:#F1F4F8;"><i class="ph ph-gift" style="font-size:18px;color:#364153;line-height:1;"></i><span style="font-weight:600;font-size:14px;line-height:1.4;color:#364153;">New U Rewards</span></div>
+        <div style="height:36px;border-radius:4px;padding:8px;display:flex;align-items:center;gap:8px;cursor:pointer;" style-hover="background:#F1F4F8;"><i class="ph ph-book-open" style="font-size:18px;color:#364153;line-height:1;"></i><span style="font-weight:600;font-size:14px;line-height:1.4;color:#364153;">Resources</span></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:4px;">
+        <div style="height:36px;border-radius:4px;padding:8px;display:flex;align-items:center;gap:8px;cursor:pointer;" style-hover="background:#F1F4F8;"><i class="ph ph-headset" style="font-size:18px;color:#364153;line-height:1;"></i><span style="font-weight:600;font-size:14px;line-height:1.4;color:#364153;">Help &amp; Support</span></div>
+        <div style="height:36px;border-radius:4px;padding:8px;display:flex;align-items:center;gap:8px;cursor:pointer;" style-hover="background:#F1F4F8;"><i class="ph ph-gear-six" style="font-size:18px;color:#364153;line-height:1;"></i><span style="font-weight:600;font-size:14px;line-height:1.4;color:#364153;">Settings</span></div>
+      </div>
+    </nav>
+  </aside>
+
+  <div style="flex:1 1 auto;min-width:0;display:flex;flex-direction:column;">
+    <header class="nul-header" style="height:64px;border:1px solid #E3E8EF;padding:12px 40px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-shrink:0;background:#FFFFFF;position:relative;z-index:30;">
+      <div style="position:relative;width:448px;max-width:52%;">
+        <div style="height:36px;border-radius:4px;background:#F8FAFC;box-shadow:inset 0 0 0 1px #E3E8EF;padding:8px 12px;display:flex;align-items:center;gap:12px;">
+          <i class="ph ph-magnifying-glass" style="font-size:20px;color:#677489;line-height:1;flex-shrink:0;"></i>
+          <input value="{{ search }}" onChange="{{ setSearch }}" placeholder="Search distributors by name or ID" style="flex:1 1 auto;min-width:0;border:none;outline:none;background:transparent;font-weight:600;font-size:14px;line-height:1.4;color:#111729;" />
+          <sc-if value="{{ hasSearch }}" hint-placeholder-val="{{ false }}">
+            <i class="ph ph-x" style="font-size:16px;color:#677489;line-height:1;cursor:pointer;flex-shrink:0;" onClick="{{ clearSearch }}"></i>
+          </sc-if>
+        </div>
+        <sc-if value="{{ hasSearch }}" hint-placeholder-val="{{ false }}">
+          <div style="position:absolute;top:44px;left:0;right:0;border-radius:8px;background:#FFFFFF;padding:4px;box-shadow:0 12px 32px -4px rgba(12,17,28,0.12), 0 4px 8px -2px rgba(12,17,28,0.06);display:flex;flex-direction:column;gap:2px;">
+            <span style="padding:6px 10px;font-weight:500;font-size:12px;line-height:1.4;color:#677489;">{{ searchCountLabel }}</span>
+            <sc-for list="{{ searchResults }}" as="s" hint-placeholder-count="3">
+              <div style="height:44px;border-radius:8px;padding:6px 10px;display:flex;align-items:center;gap:10px;cursor:pointer;" style-hover="background:#F1F4F8;">
+                <span style="{{ s.avatarStyle }}">{{ s.initials }}</span>
+                <span style="display:flex;flex-direction:column;flex:1 1 auto;min-width:0;"><span style="font-weight:500;font-size:14px;line-height:1.4;color:#111729;">{{ s.name }}</span><span style="font-weight:400;font-size:12px;line-height:1.4;color:#677489;">{{ s.meta }}</span></span>
+                <span style="font-weight:400;font-size:12px;line-height:1.4;color:#677489;font-variant-numeric:tabular-nums;flex-shrink:0;">{{ s.id }}</span>
+              </div>
+            </sc-for>
+            <sc-if value="{{ searchEmpty }}" hint-placeholder-val="{{ false }}">
+              <div style="padding:16px 10px;display:flex;flex-direction:column;gap:4px;"><span style="font-weight:600;font-size:14px;line-height:1.4;color:#111729;">No distributors match that</span><span style="font-weight:400;font-size:12px;line-height:1.5;color:#677489;">Try a full ID, or part of a first or last name.</span></div>
+            </sc-if>
+          </div>
+        </sc-if>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span style="display:inline-flex;align-items:center;gap:8px;height:36px;padding:8px 12px;border-radius:4px;background:#F8FAFC;font-weight:600;font-size:12px;line-height:1.4;color:#364153;white-space:nowrap;"><i class="ph-fill ph-crown" style="font-size:16px;color:#946F00;line-height:1;"></i>Diamond Ambassador</span>
+        <div style="position:relative;width:36px;height:36px;border-radius:4px;background:#F8FAFC;display:flex;align-items:center;justify-content:center;cursor:pointer;"><i class="ph ph-bell-simple" style="font-size:20px;color:#364153;line-height:1;"></i><span style="position:absolute;top:6px;right:7px;width:7px;height:7px;border-radius:999px;background:#F15B50;box-shadow:0 0 0 2px #F8FAFC;"></span></div>
+        <div style="width:36px;height:36px;border-radius:6px;background:#F1F4F8;padding:2px;display:flex;align-items:center;cursor:pointer;"><span style="{{ headerAvatarStyle }}">{{ headerAvatarContent }}</span></div>
+      </div>
+    </header>
+
+    <main class="nul-main" style="flex:1 1 auto;padding:32px 40px;display:flex;flex-direction:column;gap:32px;">
+
+      <div style="border-radius:16px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8EF, 0 1px 3px 0 rgba(12,17,28,0.04), 0 1px 2px 0 rgba(12,17,28,0.05);padding:20px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;">
+        <div style="position:relative;width:72px;height:72px;flex-shrink:0;">
+          <span style="{{ profileAvatarStyle }}">{{ profileAvatarContent }}</span>
+          <label style="position:absolute;right:-2px;bottom:-2px;width:26px;height:26px;border-radius:999px;background:#0F60F4;box-shadow:0 0 0 2px #FFFFFF;display:flex;align-items:center;justify-content:center;cursor:pointer;" title="Update your photo">
+            <i class="ph ph-camera" style="font-size:14px;color:#FFFFFF;line-height:1;"></i>
+            <input type="file" accept="image/*" onChange="{{ onPhoto }}" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;" />
+          </label>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:6px;flex:1 1 300px;min-width:0;">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <h1 style="margin:0;font-weight:600;font-size:24px;line-height:1.2;color:#111729;">{{ repName }}</h1>
+            <span style="display:inline-flex;align-items:center;gap:4px;height:24px;padding:2px 8px;border-radius:999px;background:#DCFFF1;"><span style="width:6px;height:6px;border-radius:999px;background:#2ABB7F;"></span><span style="font-weight:500;font-size:12px;line-height:1.4;color:#22A06B;">Active for commissions</span></span>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+            <span style="display:inline-flex;align-items:center;gap:6px;font-weight:400;font-size:14px;line-height:1.4;color:#677489;"><i class="ph ph-identification-card" style="font-size:16px;line-height:1;"></i>Distributor ID <span style="font-weight:600;color:#364153;font-variant-numeric:tabular-nums;">{{ distributorId }}</span></span>
+            <span onClick="{{ copyId }}" style="font-weight:500;font-size:12px;line-height:1.4;color:#0F60F4;cursor:pointer;">Copy</span>
+            <span style="width:1px;height:14px;background:#E3E8EF;"></span>
+            <span style="font-weight:400;font-size:14px;line-height:1.4;color:#677489;">Enrolled Mar 12, 2021 · Bethesda, MD</span>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(3,minmax(150px,1fr));gap:12px;flex:1 1 480px;">
+          <div style="border-radius:8px;background:#F8FAFC;box-shadow:inset 0 0 0 1px #E3E8EF;padding:12px;display:flex;flex-direction:column;gap:4px;">
+            <span style="font-weight:400;font-size:12px;line-height:1.4;color:#677489;">Recognized rank</span>
+            <span style="display:flex;align-items:center;gap:6px;"><i class="ph-fill ph-crown" style="font-size:16px;color:#946F00;line-height:1;"></i><span style="font-weight:600;font-size:16px;line-height:1.4;color:#111729;">Diamond Ambassador</span></span>
+          </div>
+          <div style="border-radius:8px;background:#F8FAFC;box-shadow:inset 0 0 0 1px #E3E8EF;padding:12px;display:flex;flex-direction:column;gap:4px;">
+            <span style="font-weight:400;font-size:12px;line-height:1.4;color:#677489;">Bonus rank</span>
+            <span style="display:flex;align-items:center;gap:6px;"><i class="ph ph-medal" style="font-size:16px;color:#0F60F4;line-height:1;"></i><span style="font-weight:600;font-size:16px;line-height:1.4;color:#111729;">Ambassador</span></span>
+          </div>
+          <div style="border-radius:8px;background:#F8FAFC;box-shadow:inset 0 0 0 1px #E3E8EF;padding:12px;display:flex;flex-direction:column;gap:4px;">
+            <span style="font-weight:400;font-size:12px;line-height:1.4;color:#677489;">Current period rank</span>
+            <span style="display:flex;align-items:center;gap:6px;"><i class="ph ph-trend-up" style="font-size:16px;color:#2ABB7F;line-height:1;"></i><span style="font-weight:600;font-size:16px;line-height:1.4;color:#111729;">Diamond</span></span>
+          </div>
+        </div>
+      </div>
+
+      <sc-if value="{{ promoOpen }}" hint-placeholder-val="{{ true }}">
+        <div style="position:relative;overflow:hidden;border-radius:16px;background:#1174C6;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.2);padding:20px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;">
+          <div style="position:absolute;right:-60px;top:-160px;width:620px;height:340px;border-radius:999px;background:linear-gradient(265.9deg, rgba(255,255,255,0) 31.49%, rgba(255,255,255,0.18) 99.86%);pointer-events:none;"></div>
+          <div style="position:relative;display:flex;align-items:center;gap:20px;flex:1 1 420px;min-width:0;">
+            <span style="width:48px;height:48px;border-radius:999px;background:rgba(255,255,255,0.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.28);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="{{ promoIconClass }}" style="font-size:24px;color:#FFFFFF;line-height:1;"></i></span>
+            <div style="display:flex;flex-direction:column;gap:4px;min-width:0;">
+              <span style="display:inline-flex;align-self:flex-start;align-items:center;height:24px;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,0.18);font-weight:500;font-size:12px;line-height:1.4;color:#FFFFFF;">{{ promoTag }}</span>
+              <span style="font-weight:600;font-size:20px;line-height:1.4;color:#FFFFFF;text-wrap:pretty;">{{ promoTitle }}</span>
+              <span style="font-weight:400;font-size:14px;line-height:1.5;color:rgba(255,255,255,0.9);text-wrap:pretty;">{{ promoBody }}</span>
+            </div>
+          </div>
+          <div style="position:relative;display:flex;align-items:center;gap:12px;flex-shrink:0;">
+            <div style="display:inline-flex;height:40px;align-items:center;gap:4px;padding:12px 14px;border-radius:8px;background:#FFFFFF;cursor:pointer;"><span style="font-weight:500;font-size:14px;line-height:1.4;color:#111729;">{{ promoCta }}</span><i class="ph ph-arrow-up-right" style="font-size:20px;color:#111729;line-height:1;"></i></div>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <sc-for list="{{ promoDots }}" as="d" hint-placeholder-count="3">
+                <span onClick="{{ d.go }}" style="{{ d.style }}"></span>
+              </sc-for>
+            </div>
+            <i class="ph ph-x" style="font-size:18px;color:rgba(255,255,255,0.8);line-height:1;cursor:pointer;" onClick="{{ closePromo }}"></i>
+          </div>
+        </div>
+      </sc-if>
+
+      <div class="nul-split" style="display:grid;grid-template-columns:minmax(0,1fr) 384px;gap:20px;align-items:start;">
+        <div style="display:flex;flex-direction:column;gap:20px;min-width:0;">
+
+          <div style="border-radius:12px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8EF, 0 1px 3px 0 rgba(12,17,28,0.04), 0 1px 2px 0 rgba(12,17,28,0.05);padding:20px;display:flex;flex-direction:column;gap:20px;">
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+              <div style="display:flex;flex-direction:column;gap:4px;">
+                <span style="display:flex;align-items:center;gap:8px;"><i class="ph ph-gift" style="font-size:20px;color:#0F60F4;line-height:1;"></i><span style="font-weight:600;font-size:16px;line-height:1.4;color:#111729;">New U Rewards</span></span>
+                <span style="font-weight:400;font-size:14px;line-height:1.5;color:#677489;">Stay on subscription to keep your tier and unlock the next one.</span>
+              </div>
+              <div style="display:flex;gap:8px;flex-shrink:0;">
+                <div style="display:inline-flex;height:32px;align-items:center;gap:4px;padding:12px 8px;border-radius:8px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8EF, 0 1px 3px 0 rgba(12,17,28,0.04), 0 1px 2px 0 rgba(12,17,28,0.05);cursor:pointer;" style-hover="background:#F8FAFC;"><span style="font-weight:500;font-size:12px;line-height:1.4;color:#111729;">Program details</span></div>
+                <div style="display:inline-flex;height:32px;align-items:center;gap:4px;padding:12px 8px;border-radius:8px;background:#0F60F4;box-shadow:inset 0 0 0 1px #0B50DB, inset 0 1.6px 3.2px 0 rgba(255,255,255,0.3), inset 0 -6.4px 12.8px 0 rgba(255,255,255,0.5);cursor:pointer;" style-hover="background:#6FA0F8;"><i class="ph ph-shuffle-angular" style="font-size:16px;color:#FFFFFF;line-height:1;"></i><span style="font-weight:500;font-size:12px;line-height:1.4;color:#FFFFFF;">Manage subscription</span></div>
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;">
+              <div style="border-radius:8px;background:#F8FAFC;box-shadow:inset 0 0 0 1px #E3E8EF;padding:12px;display:flex;flex-direction:column;gap:2px;"><span style="font-weight:400;font-size:12px;line-height:1.4;color:#677489;">Consecutive months</span><span style="font-weight:600;font-size:20px;line-height:1.4;color:#111729;font-variant-numeric:tabular-nums;">18</span></div>
+              <div style="border-radius:8px;background:#F8FAFC;box-shadow:inset 0 0 0 1px #E3E8EF;padding:12px;display:flex;flex-direction:column;gap:2px;"><span style="font-weight:400;font-size:12px;line-height:1.4;color:#677489;">Current tier</span><span style="font-weight:600;font-size:20px;line-height:1.4;color:#111729;">Gold</span></div>
+              <div style="border-radius:8px;background:#F8FAFC;box-shadow:inset 0 0 0 1px #E3E8EF;padding:12px;display:flex;flex-direction:column;gap:2px;"><span style="font-weight:400;font-size:12px;line-height:1.4;color:#677489;">Next tier</span><span style="font-weight:600;font-size:20px;line-height:1.4;color:#111729;">Platinum</span></div>
+              <div style="border-radius:8px;background:#F8FAFC;box-shadow:inset 0 0 0 1px #E3E8EF;padding:12px;display:flex;flex-direction:column;gap:2px;"><span style="font-weight:400;font-size:12px;line-height:1.4;color:#677489;">Months to Platinum</span><span style="font-weight:600;font-size:20px;line-height:1.4;color:#F97316;font-variant-numeric:tabular-nums;">6</span></div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div style="display:flex;justify-content:space-between;gap:12px;">
+                <span style="font-weight:500;font-size:12px;line-height:1.4;color:#364153;">18 of 24 consecutive months</span>
+                <span style="font-weight:600;font-size:12px;line-height:1.4;color:#111729;font-variant-numeric:tabular-nums;">75%</span>
+              </div>
+              <div style="height:8px;border-radius:999px;background:#F1F4F8;overflow:hidden;"><div style="width:75%;height:8px;border-radius:999px;background:#0F60F4;"></div></div>
+              <div style="display:flex;justify-content:space-between;gap:8px;">
+                <sc-for list="{{ tierMarks }}" as="tm" hint-placeholder-count="4">
+                  <span style="display:flex;flex-direction:column;gap:2px;align-items:{{ tm.align }};"><span style="{{ tm.labelStyle }}">{{ tm.label }}</span><span style="font-weight:400;font-size:11px;line-height:1.3;color:#97A3B6;">{{ tm.months }}</span></span>
+                </sc-for>
+              </div>
+            </div>
+
+            <div style="height:0;border-top:1px dashed #E3E8EF;"></div>
+
+            <div class="nul-2up" style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <span style="display:flex;align-items:center;gap:6px;"><i class="ph-fill ph-medal" style="font-size:16px;color:#946F00;line-height:1;"></i><span style="font-weight:600;font-size:14px;line-height:1.4;color:#111729;">Gold — what you get today</span></span>
+                <sc-for list="{{ currentPerks }}" as="p" hint-placeholder-count="4">
+                  <span style="display:flex;gap:8px;align-items:flex-start;"><i class="ph ph-check-circle" style="font-size:16px;color:#2ABB7F;line-height:1.5;flex-shrink:0;"></i><span style="font-weight:400;font-size:13px;line-height:1.6;color:#364153;">{{ p }}</span></span>
+                </sc-for>
+              </div>
+              <div style="border-radius:8px;background:#EFF6FF;box-shadow:inset 0 0 0 1px #A0C7E8;padding:16px;display:flex;flex-direction:column;gap:10px;">
+                <span style="display:flex;align-items:center;gap:6px;"><i class="ph ph-lock-simple-open" style="font-size:16px;color:#0F60F4;line-height:1;"></i><span style="font-weight:600;font-size:14px;line-height:1.4;color:#111729;">Platinum unlocks at 24 months</span></span>
+                <sc-for list="{{ nextPerks }}" as="p" hint-placeholder-count="4">
+                  <span style="display:flex;gap:8px;align-items:flex-start;"><i class="ph ph-plus-circle" style="font-size:16px;color:#0F60F4;line-height:1.5;flex-shrink:0;"></i><span style="font-weight:400;font-size:13px;line-height:1.6;color:#364153;">{{ p }}</span></span>
+                </sc-for>
+              </div>
+            </div>
+
+            <div style="border-radius:8px;background:#F8FAFC;box-shadow:inset 0 0 0 1px #E3E8EF;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+              <span style="display:flex;flex-direction:column;gap:2px;"><span style="font-weight:600;font-size:14px;line-height:1.4;color:#111729;">Vitality Pack · Monthly</span><span style="font-weight:400;font-size:12px;line-height:1.4;color:#677489;">Next charge Feb 1 · 210 BV · keeps your streak alive</span></span>
+              <span style="display:flex;align-items:center;gap:12px;">
+                <span style="display:inline-flex;align-items:center;gap:4px;height:24px;padding:2px 8px;border-radius:999px;background:#DCFFF1;"><span style="width:6px;height:6px;border-radius:999px;background:#2ABB7F;"></span><span style="font-weight:500;font-size:12px;line-height:1.4;color:#22A06B;">Active</span></span>
+                <span style="font-weight:500;font-size:12px;line-height:1.4;color:#0F60F4;cursor:pointer;">View orders</span>
+              </span>
+            </div>
+          </div>
+
+          <div style="border-radius:12px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8EF;overflow:hidden;">
+            <div style="min-height:56px;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid #E3E8EF;">
+              <span style="display:flex;flex-direction:column;gap:2px;">
+                <span style="font-weight:600;font-size:16px;line-height:1.4;color:#111729;">Business snapshot</span>
+                <span style="font-weight:400;font-size:12px;line-height:1.4;color:#677489;">{{ periodRange }}</span>
+              </span>
+              <div style="display:inline-flex;padding:2px;gap:2px;border-radius:8px;background:#F1F4F8;">
+                <sc-for list="{{ periodTabs }}" as="pt" hint-placeholder-count="2">
+                  <div onClick="{{ pt.go }}" style="{{ pt.style }}"><span style="{{ pt.labelStyle }}">{{ pt.label }}</span></div>
+                </sc-for>
+              </div>
+            </div>
+            <div style="padding:8px 20px 20px;display:flex;flex-direction:column;gap:20px;">
+              <div class="nul-snapshot" style="display:grid;grid-template-columns:1fr 1fr;gap:0 32px;">
+                <sc-for list="{{ snapshotRows }}" as="m" hint-placeholder-count="18">
+                  <div style="{{ m.rowStyle }}">
+                    <span style="display:flex;align-items:center;gap:6px;min-width:0;"><span style="font-weight:400;font-size:13px;line-height:1.5;color:#364153;">{{ m.label }}</span><sc-if value="{{ m.hint }}" hint-placeholder-val="{{ false }}"><i class="ph ph-info" style="font-size:13px;color:#CDD5E0;line-height:1;" title="{{ m.hint }}"></i></sc-if></span>
+                    <span style="{{ m.valueStyle }}">{{ m.value }}</span>
+                  </div>
+                </sc-for>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+                <div style="display:inline-flex;height:32px;align-items:center;gap:4px;padding:12px 8px;border-radius:8px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8EF, 0 1px 3px 0 rgba(12,17,28,0.04), 0 1px 2px 0 rgba(12,17,28,0.05);cursor:pointer;" style-hover="background:#F8FAFC;"><i class="ph ph-arrow-line-left" style="font-size:16px;color:#111729;line-height:1;"></i><span style="font-weight:500;font-size:12px;line-height:1.4;color:#111729;">Left leg snapshot</span></div>
+                <div style="display:inline-flex;height:32px;align-items:center;gap:4px;padding:12px 8px;border-radius:8px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8EF, 0 1px 3px 0 rgba(12,17,28,0.04), 0 1px 2px 0 rgba(12,17,28,0.05);cursor:pointer;" style-hover="background:#F8FAFC;"><i class="ph ph-arrow-line-right" style="font-size:16px;color:#111729;line-height:1;"></i><span style="font-weight:500;font-size:12px;line-height:1.4;color:#111729;">Right leg snapshot</span></div>
+                <span style="font-weight:400;font-size:12px;line-height:1.5;color:#677489;">Volume figures update nightly. Qualifying week closes Sunday 11:59pm MT.</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:20px;">
+          <div style="border-radius:12px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8EF, 0 1px 3px 0 rgba(12,17,28,0.04), 0 1px 2px 0 rgba(12,17,28,0.05);padding:20px;display:flex;flex-direction:column;gap:16px;">
+            <span style="font-weight:600;font-size:16px;line-height:1.4;color:#111729;">Quick actions</span>
+            <div class="nul-quick" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <sc-for list="{{ quickLinks }}" as="q" hint-placeholder-count="9">
+                <div onClick="{{ q.go }}" style="border-radius:8px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8EF;padding:12px;display:flex;flex-direction:column;gap:8px;cursor:pointer;" style-hover="background:#F8FAFC;box-shadow:inset 0 0 0 1px #CDD5E0;">
+                  <span style="{{ q.tileStyle }}"><i class="{{ q.iconClass }}" style="{{ q.iconStyle }}"></i></span>
+                  <span style="font-weight:600;font-size:12px;line-height:1.4;color:#111729;text-wrap:pretty;">{{ q.label }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+
+          <div style="border-radius:12px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8EF, 0 1px 3px 0 rgba(12,17,28,0.04), 0 1px 2px 0 rgba(12,17,28,0.05);padding:20px;display:flex;flex-direction:column;gap:16px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+              <span style="font-weight:600;font-size:16px;line-height:1.4;color:#111729;">Recent notifications</span>
+              <span style="font-weight:500;font-size:12px;line-height:1.4;color:#0F60F4;cursor:pointer;">See all</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <sc-for list="{{ notifications }}" as="n" hint-placeholder-count="3">
+                <div style="border-radius:8px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8EF;padding:12px;display:flex;flex-direction:column;gap:10px;">
+                  <div style="display:flex;align-items:flex-start;gap:10px;">
+                    <span style="{{ n.tileStyle }}"><i class="{{ n.iconClass }}" style="{{ n.iconStyle }}"></i></span>
+                    <span style="display:flex;flex-direction:column;gap:2px;flex:1 1 auto;min-width:0;">
+                      <span style="font-weight:600;font-size:13px;line-height:1.4;color:#111729;">{{ n.title }}</span>
+                      <span style="font-weight:400;font-size:12px;line-height:1.5;color:#677489;">{{ n.body }}</span>
+                    </span>
+                    <span style="font-weight:400;font-size:11px;line-height:1.4;color:#97A3B6;flex-shrink:0;white-space:nowrap;">{{ n.when }}</span>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:10px;padding-left:38px;">
+                    <span style="{{ n.avatarStyle }}">{{ n.initials }}</span>
+                    <span style="display:flex;flex-direction:column;flex:1 1 auto;min-width:0;"><span style="font-weight:600;font-size:12px;line-height:1.4;color:#364153;">{{ n.person }}</span><span style="font-weight:400;font-size:11px;line-height:1.4;color:#677489;">{{ n.personMeta }}</span></span>
+                    <span style="display:flex;gap:4px;flex-shrink:0;">
+                      <span onClick="{{ n.text }}" title="Text" style="width:28px;height:28px;border-radius:8px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8EF;display:flex;align-items:center;justify-content:center;cursor:pointer;" style-hover="background:#F1F4F8;"><i class="ph ph-chat-circle-text" style="font-size:15px;color:#364153;line-height:1;"></i></span>
+                      <span onClick="{{ n.email }}" title="Email" style="width:28px;height:28px;border-radius:8px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8EF;display:flex;align-items:center;justify-content:center;cursor:pointer;" style-hover="background:#F1F4F8;"><i class="ph ph-envelope" style="font-size:15px;color:#364153;line-height:1;"></i></span>
+                      <span onClick="{{ n.call }}" title="Call" style="width:28px;height:28px;border-radius:8px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8EF;display:flex;align-items:center;justify-content:center;cursor:pointer;" style-hover="background:#F1F4F8;"><i class="ph ph-phone" style="font-size:15px;color:#364153;line-height:1;"></i></span>
+                    </span>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nul-2up" style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;">
+        <div style="border-radius:12px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8EF, 0 1px 3px 0 rgba(12,17,28,0.04), 0 1px 2px 0 rgba(12,17,28,0.05);padding:20px;display:flex;flex-direction:column;gap:20px;">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
+            <span style="display:flex;flex-direction:column;gap:2px;"><span style="font-weight:600;font-size:16px;line-height:1.4;color:#111729;">Projected subscription volume</span><span style="font-weight:400;font-size:12px;line-height:1.4;color:#677489;">Next 4 weeks, by leg, from active autoships</span></span>
+            <span style="display:inline-flex;align-items:center;height:24px;padding:2px 8px;border-radius:999px;background:#EFF6FF;font-weight:500;font-size:12px;line-height:1.4;color:#0F60F4;">Projection</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            <sc-for list="{{ projectedLegs }}" as="pl" hint-placeholder-count="2">
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;">
+                  <span style="display:flex;align-items:center;gap:6px;"><i class="{{ pl.iconClass }}" style="font-size:16px;color:#0F60F4;line-height:1;"></i><span style="font-weight:600;font-size:14px;line-height:1.4;color:#111729;">{{ pl.label }}</span></span>
+                  <span style="font-weight:600;font-size:20px;line-height:1.4;color:#111729;font-variant-numeric:tabular-nums;">{{ pl.total }}</span>
+                </div>
+                <div style="display:flex;align-items:flex-end;gap:6px;">
+                  <sc-for list="{{ pl.weeks }}" as="w" hint-placeholder-count="4">
+                    <span style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:4px;">
+                      <span style="height:64px;display:flex;flex-direction:column;justify-content:flex-end;">
+                        <span style="{{ w.barStyle }}"></span>
+                      </span>
+                      <span style="font-weight:400;font-size:10px;line-height:1.3;color:#97A3B6;text-align:center;">{{ w.label }}</span>
+                    </span>
+                  </sc-for>
+                </div>
+                <span style="font-weight:400;font-size:12px;line-height:1.5;color:#677489;">{{ pl.note }}</span>
+              </div>
+            </sc-for>
+          </div>
+          <div style="border-radius:8px;background:#F8FAFC;box-shadow:inset 0 0 0 1px #E3E8EF;padding:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;">
+            <span style="font-weight:500;font-size:13px;line-height:1.4;color:#364153;">Projected weaker leg</span>
+            <span style="font-weight:600;font-size:14px;line-height:1.4;color:#111729;font-variant-numeric:tabular-nums;">Right · 3,180 QV</span>
+          </div>
+        </div>
+
+        <div style="border-radius:12px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8EF, 0 1px 3px 0 rgba(12,17,28,0.04), 0 1px 2px 0 rgba(12,17,28,0.05);padding:20px;display:flex;flex-direction:column;gap:20px;">
+          <span style="display:flex;flex-direction:column;gap:2px;"><span style="font-weight:600;font-size:16px;line-height:1.4;color:#111729;">Team growth statistics</span><span style="font-weight:400;font-size:12px;line-height:1.4;color:#677489;">Whole organization, all levels</span></span>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <sc-for list="{{ growthStats }}" as="g" hint-placeholder-count="7">
+              <div style="border-radius:8px;background:#F8FAFC;box-shadow:inset 0 0 0 1px #E3E8EF;padding:12px;display:flex;flex-direction:column;gap:4px;">
+                <span style="font-weight:400;font-size:12px;line-height:1.4;color:#677489;">{{ g.label }}</span>
+                <span style="display:flex;align-items:baseline;gap:6px;">
+                  <span style="font-weight:600;font-size:20px;line-height:1.4;color:#111729;font-variant-numeric:tabular-nums;">{{ g.value }}</span>
+                  <sc-if value="{{ g.delta }}" hint-placeholder-val="{{ false }}"><span style="{{ g.deltaStyle }}">{{ g.delta }}</span></sc-if>
+                </span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:20px;">
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+          <span style="display:flex;flex-direction:column;gap:4px;">
+            <span style="font-weight:500;font-size:18px;line-height:1.4;color:#111729;">Binary statistics report</span>
+            <span style="font-weight:400;font-size:14px;line-height:1.4;color:#677489;">Your left-leg downline, with each person's own leg counts.</span>
+          </span>
+          <div style="display:inline-flex;padding:2px;gap:2px;border-radius:8px;background:#F1F4F8;">
+            <sc-for list="{{ legTabs }}" as="lt" hint-placeholder-count="2">
+              <div onClick="{{ lt.go }}" style="{{ lt.style }}"><span style="{{ lt.labelStyle }}">{{ lt.label }}</span></div>
+            </sc-for>
+          </div>
+        </div>
+        <div style="border-radius:12px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8EF;padding:2px 0;overflow:hidden;">
+          <div style="overflow-x:auto;"><div style="min-width:760px;display:grid;grid-template-columns:minmax(0,1fr) 128px 136px 140px 152px;">
+            <div style="height:40px;background:#F8FAFC;border-bottom:1px solid #E3E8EF;padding:0 16px;display:flex;align-items:center;"><span style="font-weight:500;font-size:12px;line-height:1.4;color:#677489;">Distributor</span></div>
+            <div style="height:40px;background:#F8FAFC;border-bottom:1px solid #E3E8EF;border-left:1px solid #E3E8EF;padding:0 16px;display:flex;align-items:center;justify-content:flex-end;"><span style="font-weight:500;font-size:12px;line-height:1.4;color:#677489;">Level</span></div>
+            <div style="height:40px;background:#F8FAFC;border-bottom:1px solid #E3E8EF;border-left:1px solid #E3E8EF;padding:0 16px;display:flex;align-items:center;justify-content:flex-end;"><span style="font-weight:500;font-size:12px;line-height:1.4;color:#677489;">Left downline</span></div>
+            <div style="height:40px;background:#F8FAFC;border-bottom:1px solid #E3E8EF;border-left:1px solid #E3E8EF;padding:0 16px;display:flex;align-items:center;justify-content:flex-end;"><span style="font-weight:500;font-size:12px;line-height:1.4;color:#677489;">Right downline</span></div>
+            <div style="height:40px;background:#F8FAFC;border-bottom:1px solid #E3E8EF;border-left:1px solid #E3E8EF;padding:0 16px;display:flex;align-items:center;justify-content:flex-end;"><span style="font-weight:500;font-size:12px;line-height:1.4;color:#677489;">Last period right</span></div>
+            <sc-for list="{{ binaryRows }}" as="b" hint-placeholder-count="6">
+              <div style="{{ b.cellFirst }}"><span style="{{ b.avatarStyle }}">{{ b.initials }}</span><span style="display:flex;flex-direction:column;min-width:0;"><span style="font-weight:600;font-size:12px;line-height:1.4;color:#364153;">{{ b.name }}</span><span style="font-weight:400;font-size:12px;line-height:1.4;color:#677489;">{{ b.id }} · {{ b.rank }}</span></span></div>
+              <div style="{{ b.cellRight }}"><span style="font-weight:400;font-size:12px;line-height:1.4;color:#677489;font-variant-numeric:tabular-nums;">{{ b.level }}</span></div>
+              <div style="{{ b.cellRight }}"><span style="font-weight:600;font-size:12px;line-height:1.4;color:#364153;font-variant-numeric:tabular-nums;">{{ b.left }}</span></div>
+              <div style="{{ b.cellRight }}"><span style="font-weight:600;font-size:12px;line-height:1.4;color:#364153;font-variant-numeric:tabular-nums;">{{ b.right }}</span></div>
+              <div style="{{ b.cellRight }}"><span style="display:inline-flex;align-items:baseline;gap:6px;"><span style="font-weight:400;font-size:12px;line-height:1.4;color:#677489;font-variant-numeric:tabular-nums;">{{ b.lastRight }}</span><span style="{{ b.deltaStyle }}">{{ b.delta }}</span></span></div>
+            </sc-for>
+          </div></div>
+          <div style="height:56px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;">
+            <span style="font-weight:400;font-size:12px;line-height:1.4;color:#677489;">{{ binaryCount }}</span>
+            <span style="font-weight:500;font-size:12px;line-height:1.4;color:#0F60F4;cursor:pointer;">Open full binary report</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:20px;">
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+          <span style="display:flex;flex-direction:column;gap:4px;">
+            <span style="font-weight:500;font-size:18px;line-height:1.4;color:#111729;">Commission details</span>
+            <span style="font-weight:400;font-size:14px;line-height:1.4;color:#677489;">Weekly qualifying periods and what each one paid.</span>
+          </span>
+          <span style="font-weight:500;font-size:14px;line-height:1.4;color:#0F60F4;cursor:pointer;">View all statements</span>
+        </div>
+        <div style="border-radius:12px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8EF;padding:2px 0;overflow:hidden;">
+          <div style="overflow-x:auto;"><div style="min-width:780px;display:grid;grid-template-columns:minmax(0,1fr) 200px 148px 148px 132px;">
+            <div style="height:40px;background:#F8FAFC;border-bottom:1px solid #E3E8EF;padding:0 16px;display:flex;align-items:center;"><span style="font-weight:500;font-size:12px;line-height:1.4;color:#677489;">Period</span></div>
+            <div style="height:40px;background:#F8FAFC;border-bottom:1px solid #E3E8EF;border-left:1px solid #E3E8EF;padding:0 16px;display:flex;align-items:center;"><span style="font-weight:500;font-size:12px;line-height:1.4;color:#677489;">Qualifying week</span></div>
+            <div style="height:40px;background:#F8FAFC;border-bottom:1px solid #E3E8EF;border-left:1px solid #E3E8EF;padding:0 16px;display:flex;align-items:center;justify-content:flex-end;"><span style="font-weight:500;font-size:12px;line-height:1.4;color:#677489;">Commission</span></div>
+            <div style="height:40px;background:#F8FAFC;border-bottom:1px solid #E3E8EF;border-left:1px solid #E3E8EF;padding:0 16px;display:flex;align-items:center;justify-content:flex-end;"><span style="font-weight:500;font-size:12px;line-height:1.4;color:#677489;">Payout</span></div>
+            <div style="height:40px;background:#F8FAFC;border-bottom:1px solid #E3E8EF;border-left:1px solid #E3E8EF;padding:0 16px;display:flex;align-items:center;"><span style="font-weight:500;font-size:12px;line-height:1.4;color:#677489;">Statement</span></div>
+            <sc-for list="{{ commissionRows }}" as="c" hint-placeholder-count="5">
+              <div style="{{ c.cellFirst }}"><span style="display:flex;flex-direction:column;min-width:0;"><span style="font-weight:600;font-size:12px;line-height:1.4;color:#364153;font-variant-numeric:tabular-nums;">{{ c.range }}</span><span style="font-weight:400;font-size:12px;line-height:1.4;color:#677489;">{{ c.label }}</span></span></div>
+              <div style="{{ c.cellPlain }}"><span style="font-weight:400;font-size:12px;line-height:1.4;color:#677489;font-variant-numeric:tabular-nums;">{{ c.qualifying }}</span></div>
+              <div style="{{ c.cellRight }}"><span style="font-weight:600;font-size:12px;line-height:1.4;color:#364153;font-variant-numeric:tabular-nums;">{{ c.commission }}</span></div>
+              <div style="{{ c.cellRight }}"><span style="{{ c.payoutStyle }}">{{ c.payout }}</span></div>
+              <div style="{{ c.cellPlain }}"><span style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;"><i class="ph ph-file-text" style="font-size:15px;color:#0F60F4;line-height:1;"></i><span style="font-weight:500;font-size:12px;line-height:1.4;color:#0F60F4;">View</span></span></div>
+            </sc-for>
+          </div></div>
+        </div>
+      </div>
+
+      <div class="nul-split" style="display:grid;grid-template-columns:minmax(0,1fr) 384px;gap:20px;align-items:start;">
+        <div style="border-radius:12px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8EF, 0 1px 3px 0 rgba(12,17,28,0.04), 0 1px 2px 0 rgba(12,17,28,0.05);padding:20px;display:flex;flex-direction:column;gap:20px;">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+            <span style="display:flex;flex-direction:column;gap:2px;"><span style="font-weight:600;font-size:16px;line-height:1.4;color:#111729;">Resources</span><span style="font-weight:400;font-size:12px;line-height:1.4;color:#677489;">Marketing, training and compliance material.</span></span>
+            <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end;">
+              <span style="font-weight:400;font-size:11px;line-height:1.4;color:#97A3B6;">North American member resources</span>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
+                <sc-for list="{{ languages }}" as="lg" hint-placeholder-count="5">
+                  <div onClick="{{ lg.go }}" style="{{ lg.style }}"><span style="{{ lg.labelStyle }}">{{ lg.label }}</span></div>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;">
+            <sc-for list="{{ resources }}" as="r" hint-placeholder-count="10">
+              <div style="border-radius:8px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8EF;padding:14px;display:flex;align-items:center;gap:10px;cursor:pointer;" style-hover="background:#F8FAFC;box-shadow:inset 0 0 0 1px #CDD5E0;">
+                <span style="width:32px;height:32px;border-radius:8px;background:#EFF6FF;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="{{ r.iconClass }}" style="font-size:17px;color:#0F60F4;line-height:1;"></i></span>
+                <span style="display:flex;flex-direction:column;gap:1px;min-width:0;"><span style="font-weight:600;font-size:13px;line-height:1.4;color:#111729;">{{ r.label }}</span><span style="font-weight:400;font-size:11px;line-height:1.4;color:#677489;">{{ r.count }}</span></span>
+              </div>
+            </sc-for>
+          </div>
+          <span style="font-weight:400;font-size:12px;line-height:1.5;color:#677489;">Showing {{ activeLanguage }} material. Terms, policies and the compensation plan are the controlling documents — always link, never paraphrase.</span>
+        </div>
+
+        <div style="border-radius:12px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8EF, 0 1px 3px 0 rgba(12,17,28,0.04), 0 1px 2px 0 rgba(12,17,28,0.05);padding:20px;display:flex;flex-direction:column;gap:16px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+            <span style="font-weight:600;font-size:16px;line-height:1.4;color:#111729;">Social feeds</span>
+            <span style="font-weight:500;font-size:12px;line-height:1.4;color:#0F60F4;cursor:pointer;">Open {{ activeSocial }}</span>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <sc-for list="{{ socials }}" as="s" hint-placeholder-count="5">
+              <div onClick="{{ s.go }}" title="{{ s.label }}" style="{{ s.style }}"><i class="{{ s.iconClass }}" style="{{ s.iconStyle }}"></i></div>
+            </sc-for>
+          </div>
+          <div style="border-radius:8px;background:#F8FAFC;box-shadow:inset 0 0 0 1px #E3E8EF;padding:16px;display:flex;flex-direction:column;gap:12px;min-height:300px;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span style="width:36px;height:36px;border-radius:999px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8EF;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="{{ activeSocialIcon }}" style="font-size:18px;color:#364153;line-height:1;"></i></span>
+              <span style="display:flex;flex-direction:column;gap:1px;"><span style="font-weight:600;font-size:13px;line-height:1.4;color:#111729;">{{ activeSocialHandle }}</span><span style="font-weight:400;font-size:11px;line-height:1.4;color:#677489;">{{ activeSocialMeta }}</span></span>
+            </div>
+            <div style="height:1px;background:#E3E8EF;"></div>
+            <div style="flex:1 1 auto;display:flex;flex-direction:column;gap:10px;">
+              <sc-for list="{{ socialPosts }}" as="p" hint-placeholder-count="3">
+                <div style="border-radius:8px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8EF;padding:12px;display:flex;flex-direction:column;gap:6px;">
+                  <span style="font-weight:400;font-size:12px;line-height:1.6;color:#364153;text-wrap:pretty;">{{ p.body }}</span>
+                  <span style="display:flex;align-items:center;gap:12px;"><span style="font-weight:400;font-size:11px;line-height:1.4;color:#97A3B6;">{{ p.when }}</span><span style="font-weight:500;font-size:11px;line-height:1.4;color:#0F60F4;cursor:pointer;">Share to my page</span></span>
+                </div>
+              </sc-for>
+            </div>
+            <span style="font-weight:400;font-size:11px;line-height:1.5;color:#97A3B6;">Live embed renders here in production. Only share approved corporate posts.</span>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;right:24px;bottom:24px;z-index:80;width:360px;border-radius:12px;background:#FFFFFF;padding:16px;display:flex;gap:12px;align-items:flex-start;box-shadow:0 12px 32px -4px rgba(12,17,28,0.12), 0 4px 8px -2px rgba(12,17,28,0.06);">
+      <i class="ph ph-check-circle" style="font-size:20px;color:#2ABB7F;line-height:1.4;flex-shrink:0;"></i>
+      <span style="display:flex;flex-direction:column;gap:2px;flex:1 1 auto;"><span style="font-weight:600;font-size:14px;line-height:1.4;color:#111729;">{{ toastTitle }}</span><span style="font-weight:400;font-size:12px;line-height:1.5;color:#677489;">{{ toast }}</span></span>
+      <i class="ph ph-x" style="font-size:16px;color:#677489;line-height:1.4;flex-shrink:0;cursor:pointer;" onClick="{{ hideToast }}"></i>
+    </div>
+  </sc-if>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:1400},&quot;repName&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;John Doyle&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;}}">
+const CELL_FIRST = 'height:56px;border-bottom:1px solid #E3E8EF;padding:0 16px;display:flex;align-items:center;gap:12px;';
+const CELL_PLAIN = 'height:56px;border-bottom:1px solid #E3E8EF;border-left:1px solid #E3E8EF;padding:0 16px;display:flex;align-items:center;';
+const CELL_RIGHT = CELL_PLAIN + 'justify-content:flex-end;';
+
+const TINTS = [['#EFF6FF','#0F60F4'],['#DCFFF1','#22A06B'],['#FFEDD5','#C2410C'],['#F3E8FF','#7E22CE'],['#F1F4F8','#4A5567']];
+
+function avatar(name, size) {
+  const s = size || 32;
+  let h = 0;
+  for (let i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) % 997;
+  const t = TINTS[h % TINTS.length];
+  return {
+    initials: name.trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase(),
+    avatarStyle: 'width:' + s + 'px;height:' + s + 'px;border-radius:999px;background:' + t[0] + ';display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:600;font-size:' + (s <= 28 ? 11 : 12) + 'px;line-height:1.4;color:' + t[1] + ';',
+  };
+}
+
+const DIRECTORY = [
+  { name: 'Tomás Rivas', id: '4471902', meta: 'Silver · Level 1 · left leg' },
+  { name: 'Maya Okafor', id: '4472118', meta: 'Bronze · Level 1 · right leg' },
+  { name: 'Ruth Mensah', id: '4472540', meta: 'Member · Level 2 · left leg' },
+  { name: 'Ada Lindqvist', id: '4473002', meta: 'Member · Level 2 · right leg' },
+  { name: 'Sam Ortiz', id: '4470884', meta: 'Bronze · Level 2 · left leg' },
+  { name: 'Priya Nair', id: '4474219', meta: 'Member · Level 3 · right leg' },
+  { name: 'Daniel Cho', id: '4469355', meta: 'Gold · Level 1 · left leg' },
+];
+
+const PROMOS = [
+  { tag: 'Ends Feb 14', icon: 'confetti', title: 'Double Fast Start on every enrollment this month', body: 'Enroll a distributor with a 210 BV pack and earn 40% Fast Start instead of 20%.', cta: 'See promo terms' },
+  { tag: 'New', icon: 'airplane-tilt', title: 'Diamond Retreat qualification is open', body: 'Hold Diamond for three consecutive periods and hit 12,000 weaker-leg QV to qualify.', cta: 'View qualification' },
+  { tag: 'Limited stock', icon: 'package', title: 'Vitality Pack bundle — 30% more volume', body: 'The February bundle carries 280 BV at the same price. Add it to any subscription.', cta: 'Add to subscription' },
+];
+
+const SNAPSHOT = {
+  current: [
+    ['Distributor ID', '4468120', null],
+    ['Distributor name', 'John Doyle', null],
+    ['Active for commissions', 'Yes', 'success'],
+    ['Personal qualifying volume', '840 QV', null],
+    ['Customer qualifying volume', '1,120 QV', null],
+    ['PQV + customer orders', '1,960 QV', 'strong'],
+    ['5-week rolling left leg QV', '18,420 QV', null],
+    ['5-week rolling right leg QV', '15,880 QV', null],
+    ['Weekly left leg CV', '4,210 CV', null],
+    ['Weekly right leg CV', '3,640 CV', null],
+    ['Carryover left leg CV', '1,180 CV', null],
+    ['Carryover right leg CV', '2,020 CV', null],
+    ['Weekly + carryover left leg', '5,390 CV', 'strong'],
+    ['Weekly + carryover right leg', '5,660 CV', 'strong'],
+    ['Personally sponsored active', '14', null],
+    ['Left leg personally sponsored active', '8', null],
+    ['Right leg personally sponsored active', '6', null],
+  ],
+  previous: [
+    ['Distributor ID', '4468120', null],
+    ['Distributor name', 'John Doyle', null],
+    ['Active for commissions', 'Yes', 'success'],
+    ['Personal qualifying volume', '760 QV', null],
+    ['Customer qualifying volume', '980 QV', null],
+    ['PQV + customer orders', '1,740 QV', 'strong'],
+    ['5-week rolling left leg QV', '17,110 QV', null],
+    ['5-week rolling right leg QV', '14,290 QV', null],
+    ['Weekly left leg CV', '3,880 CV', null],
+    ['Weekly right leg CV', '3,120 CV', null],
+    ['Carryover left leg CV', '940 CV', null],
+    ['Carryover right leg CV', '1,640 CV', null],
+    ['Weekly + carryover left leg', '4,820 CV', 'strong'],
+    ['Weekly + carryover right leg', '4,760 CV', 'strong'],
+    ['Personally sponsored active', '12', null],
+    ['Left leg personally sponsored active', '7', null],
+    ['Right leg personally sponsored active', '5', null],
+  ],
+};
+
+const HINTS = {
+  'PQV + customer orders': 'Personal qualifying volume plus all customer orders placed through your site.',
+  '5-week rolling left leg QV': 'Rolling five-week total used for rank qualification.',
+  'Carryover left leg CV': 'Unpaid commissionable volume carried into this week.',
+  'Weekly + carryover left leg': 'What the binary pays from on this leg.',
+};
+
+const QUICK = [
+  { icon: 'user-plus', label: 'Enroll a distributor', tone: 'brand' },
+  { icon: 'user-circle-plus', label: 'Enroll a customer', tone: 'brand' },
+  { icon: 'shopping-cart', label: 'Place a new order', tone: 'brand' },
+  { icon: 'shuffle-angular', label: 'Manage my subscription', tone: 'neutral' },
+  { icon: 'receipt', label: 'Commission summary', tone: 'neutral' },
+  { icon: 'globe', label: 'My personal website', tone: 'neutral' },
+  { icon: 'arrow-line-left', label: 'Left leg snapshot', tone: 'neutral' },
+  { icon: 'arrow-line-right', label: 'Right leg snapshot', tone: 'neutral' },
+  { icon: 'sparkle', label: 'New lifestyle', tone: 'accent' },
+];
+
+const NOTIFS = [
+  { icon: 'user-plus', tone: 'success', title: 'New enrollee in your left leg', body: 'Priya Nair joined with a 210 BV Vitality Pack.', when: '2h ago', person: 'Priya Nair', personMeta: 'ID 4474219 · Level 3 · left leg' },
+  { icon: 'shopping-bag-open', tone: 'brand', title: 'New customer order', body: 'Marcus Webb ordered Balance Capsules — 60 CQV.', when: 'Yesterday', person: 'Marcus Webb', personMeta: 'Retail customer · 60 CQV' },
+  { icon: 'warning', tone: 'warning', title: 'Subscription needs attention', body: "Ada Lindqvist's card was declined for February.", when: '2 days ago', person: 'Ada Lindqvist', personMeta: 'ID 4473002 · Level 2 · right leg' },
+];
+
+const TONE_TILES = {
+  brand: ['#EFF6FF', '#0F60F4'],
+  success: ['#DCFFF1', '#22A06B'],
+  warning: ['#FFEDD5', '#C2410C'],
+  neutral: ['#F1F4F8', '#4A5567'],
+  accent: ['#DCF5FF', '#2C89BF'],
+};
+
+const GROWTH = [
+  { label: 'Total downline', value: '1,284', delta: null },
+  { label: 'Front line', value: '14', delta: null },
+  { label: 'New — last 3 days', value: '9', delta: '+12.5%' },
+  { label: 'New — last 30 days', value: '86', delta: '+8.4%' },
+  { label: '3-day growth', value: '+0.7%', delta: null },
+  { label: '30-day growth', value: '+7.2%', delta: null },
+  { label: 'Deepest level', value: '31', delta: null },
+];
+
+const BINARY = {
+  left: [
+    { name: 'Tomás Rivas', id: '4471902', rank: 'Silver', level: '1', left: '312', right: '288', lastRight: '271', delta: '+17' },
+    { name: 'Daniel Cho', id: '4469355', rank: 'Gold', level: '1', left: '204', right: '186', lastRight: '180', delta: '+6' },
+    { name: 'Sam Ortiz', id: '4470884', rank: 'Bronze', level: '2', left: '96', right: '104', lastRight: '99', delta: '+5' },
+    { name: 'Ruth Mensah', id: '4472540', rank: 'Member', level: '2', left: '41', right: '38', lastRight: '38', delta: '0' },
+    { name: 'Elena Vargas', id: '4475331', rank: 'Member', level: '3', left: '18', right: '22', lastRight: '25', delta: '−3' },
+    { name: 'Nathan Idris', id: '4476004', rank: 'Member', level: '3', left: '11', right: '9', lastRight: '7', delta: '+2' },
+  ],
+  right: [
+    { name: 'Maya Okafor', id: '4472118', rank: 'Bronze', level: '1', left: '188', right: '241', lastRight: '228', delta: '+13' },
+    { name: 'Ada Lindqvist', id: '4473002', rank: 'Member', level: '2', left: '64', right: '71', lastRight: '74', delta: '−3' },
+    { name: 'Priya Nair', id: '4474219', rank: 'Member', level: '3', left: '22', right: '19', lastRight: '14', delta: '+5' },
+    { name: 'Grace Whitfield', id: '4474880', rank: 'Bronze', level: '2', left: '57', right: '49', lastRight: '46', delta: '+3' },
+    { name: 'Owen Baptiste', id: '4475902', rank: 'Member', level: '3', left: '13', right: '16', lastRight: '16', delta: '0' },
+    { name: 'Lina Farouk', id: '4476551', rank: 'Member', level: '4', left: '8', right: '6', lastRight: '4', delta: '+2' },
+  ],
+};
+
+const COMMISSIONS = [
+  { range: 'Jan 12 – Jan 18, 2026', label: 'Week 3', qualifying: 'Jan 12 – Jan 18', commission: '$1,482.60', payout: '$1,482.60', paid: true },
+  { range: 'Jan 5 – Jan 11, 2026', label: 'Week 2', qualifying: 'Jan 5 – Jan 11', commission: '$1,204.80', payout: '$1,204.80', paid: true },
+  { range: 'Dec 29 – Jan 4, 2026', label: 'Week 1', qualifying: 'Dec 29 – Jan 4', commission: '$988.40', payout: '$988.40', paid: true },
+  { range: 'Dec 22 – Dec 28, 2025', label: 'Week 52', qualifying: 'Dec 22 – Dec 28', commission: '$1,640.20', payout: '$1,588.70', paid: true },
+  { range: 'Dec 15 – Dec 21, 2025', label: 'Week 51', qualifying: 'Dec 15 – Dec 21', commission: '$1,318.00', payout: 'Pending', paid: false },
+];
+
+const RESOURCES = [
+  { icon: 'rocket-launch', label: 'Getting started', count: '12 items' },
+  { icon: 'graduation-cap', label: 'Training materials', count: '48 items' },
+  { icon: 'squares-four', label: 'Programs', count: '9 items' },
+  { icon: 'megaphone', label: 'Promotions', count: '6 active' },
+  { icon: 'file-text', label: 'Forms', count: '21 items' },
+  { icon: 'scales', label: 'Compensation plan', count: 'PDF' },
+  { icon: 'package', label: 'Products', count: '34 items' },
+  { icon: 'trophy', label: 'Marketing & recognition', count: '18 items' },
+  { icon: 'shield-check', label: 'Terms & policies', count: 'PDF' },
+  { icon: 'video', label: 'Video library', count: '27 items' },
+];
+
+const LANGS = ['English', 'Español', '简体中文', 'Français', '繁體中文'];
+
+const SOCIALS = [
+  { id: 'facebook', icon: 'facebook-logo', label: 'Facebook', handle: '@NewULifeOfficial', meta: '184K followers' },
+  { id: 'instagram', icon: 'instagram-logo', label: 'Instagram', handle: '@newulife', meta: '96.2K followers' },
+  { id: 'youtube', icon: 'youtube-logo', label: 'YouTube', handle: 'New U Life', meta: '41.8K subscribers' },
+  { id: 'linkedin', icon: 'linkedin-logo', label: 'LinkedIn', handle: 'New U Life', meta: '12.4K followers' },
+  { id: 'tiktok', icon: 'tiktok-logo', label: 'TikTok', handle: '@newulife', meta: '58.1K followers' },
+];
+
+const SOCIAL_POSTS = {
+  facebook: [
+    { body: 'February bundle is live — 280 BV at the same price. Ask your upline how it fits your subscription.', when: '3h ago' },
+    { body: 'Congratulations to our newest Diamond Ambassadors. Recognition post in the members area.', when: 'Yesterday' },
+    { body: 'Reminder: the qualifying week closes Sunday at 11:59pm MT.', when: '3 days ago' },
+  ],
+  instagram: [
+    { body: 'Behind the formulation — a look at how our advanced gel is made.', when: '5h ago' },
+    { body: 'Balance looks different for everyone. Tell us what yours looks like.', when: '2 days ago' },
+    { body: 'New U Retreat 2026 — first look at the venue.', when: '4 days ago' },
+  ],
+  youtube: [
+    { body: 'How the binary pays: a 6-minute walkthrough of weaker-leg volume.', when: '1 day ago' },
+    { body: 'Product training — Vitality Gel, start to finish.', when: '1 week ago' },
+    { body: 'Diamond panel: building a durable left leg.', when: '2 weeks ago' },
+  ],
+  linkedin: [
+    { body: "We're hiring across supply chain and member support in Utah.", when: '2 days ago' },
+    { body: 'Our 2025 impact report is now available.', when: '1 week ago' },
+    { body: 'What hormone health research actually says — a conversation with our science team.', when: '3 weeks ago' },
+  ],
+  tiktok: [
+    { body: 'Three minutes on what QV, CV and carryover actually mean.', when: '8h ago' },
+    { body: 'A day in the life of a full-time distributor.', when: '3 days ago' },
+    { body: 'Unboxing the February bundle.', when: '5 days ago' },
+  ],
+};
+
+class Component extends DCLogic {
+  state = {
+    search: '',
+    photo: null,
+    promoIndex: 0,
+    promoOpen: true,
+    period: 'current',
+    leg: 'left',
+    language: 'English',
+    social: 'facebook',
+    toast: null,
+    toastTitle: '',
+  };
+
+  notify(title, msg) {
+    this.setState({ toast: msg, toastTitle: title });
+    clearTimeout(this._t);
+    this._t = setTimeout(() => this.setState({ toast: null }), 3600);
+  }
+
+  componentWillUnmount() {
+    clearTimeout(this._t);
+    if (this.state.photo) URL.revokeObjectURL(this.state.photo);
+  }
+
+  segment(label, active, go) {
+    return {
+      label, go,
+      style: 'height:28px;padding:0 12px;border-radius:6px;display:flex;align-items:center;cursor:pointer;background:' + (active ? '#FFFFFF' : 'transparent') + ';box-shadow:' + (active ? '0 1px 2px 0 rgba(12,17,28,0.06)' : 'none') + ';',
+      labelStyle: 'font-weight:500;font-size:12px;line-height:1.4;white-space:nowrap;color:' + (active ? '#111729' : '#677489') + ';',
+    };
+  }
+
+  chip(label, active, go) {
+    return {
+      label, go,
+      style: 'display:inline-flex;align-items:center;height:28px;padding:2px 10px;border-radius:999px;cursor:pointer;background:' + (active ? '#0F60F4' : '#FFFFFF') + ';box-shadow:' + (active ? 'none' : 'inset 0 0 0 1px #E3E8EF') + ';',
+      labelStyle: 'font-weight:500;font-size:12px;line-height:1.4;white-space:nowrap;color:' + (active ? '#FFFFFF' : '#677489') + ';',
+    };
+  }
+
+  onPhoto = (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    if (this.state.photo) URL.revokeObjectURL(this.state.photo);
+    this.setState({ photo: URL.createObjectURL(file) });
+    this.notify('Photo updated', 'Your new profile photo is visible to your team right away.');
+  };
+
+  renderVals() {
+    const st = this.state;
+    const q = st.search.trim().toLowerCase();
+    const results = q ? DIRECTORY.filter((d) => d.name.toLowerCase().includes(q) || d.id.includes(q)) : [];
+    const promo = PROMOS[st.promoIndex];
+    const rows = SNAPSHOT[st.period];
+    const binary = BINARY[st.leg];
+
+    const photoStyle = (size, font) => st.photo
+      ? 'width:' + size + 'px;height:' + size + 'px;border-radius:999px;background-image:url(' + st.photo + ');background-size:cover;background-position:center;display:block;box-shadow:inset 0 0 0 1px rgba(12,17,28,0.08);'
+      : 'width:' + size + 'px;height:' + size + 'px;border-radius:999px;background:#EFF6FF;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:' + font + 'px;line-height:1.4;color:#0F60F4;';
+
+    return {
+      repName: this.props.repName ?? 'John Doyle',
+      distributorId: '4468120',
+      copyId: () => {
+        if (navigator.clipboard) navigator.clipboard.writeText('4468120');
+        this.notify('ID copied', 'Distributor ID 4468120 is on your clipboard.');
+      },
+
+      profileAvatarStyle: photoStyle(72, 24),
+      profileAvatarContent: st.photo ? '' : 'JD',
+      headerAvatarStyle: st.photo
+        ? 'width:32px;height:32px;border-radius:4px;background-image:url(' + st.photo + ');background-size:cover;background-position:center;display:block;'
+        : 'width:32px;height:32px;border-radius:4px;background:#FFFFFF;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;line-height:1.4;color:#0F60F4;',
+      headerAvatarContent: st.photo ? '' : 'JD',
+      onPhoto: this.onPhoto,
+
+      search: st.search,
+      setSearch: (e) => this.setState({ search: e.target.value }),
+      clearSearch: () => this.setState({ search: '' }),
+      hasSearch: q.length > 0,
+      searchResults: results.map((d) => Object.assign({}, d, avatar(d.name, 28))),
+      searchEmpty: q.length > 0 && results.length === 0,
+      searchCountLabel: results.length + (results.length === 1 ? ' distributor' : ' distributors'),
+
+      promoOpen: st.promoOpen,
+      closePromo: () => this.setState({ promoOpen: false }),
+      promoTag: promo.tag,
+      promoTitle: promo.title,
+      promoBody: promo.body,
+      promoCta: promo.cta,
+      promoIconClass: 'ph ph-' + promo.icon,
+      promoDots: PROMOS.map((p, i) => ({
+        go: () => this.setState({ promoIndex: i }),
+        style: 'width:' + (i === st.promoIndex ? 20 : 6) + 'px;height:6px;border-radius:999px;cursor:pointer;background:' + (i === st.promoIndex ? '#FFFFFF' : 'rgba(255,255,255,0.45)') + ';transition:width var(--x,200ms);',
+      })),
+
+      tierMarks: [
+        { label: 'Bronze', months: '3 mo', done: true, align: 'flex-start' },
+        { label: 'Silver', months: '9 mo', done: true, align: 'center' },
+        { label: 'Gold', months: '18 mo', done: true, align: 'center' },
+        { label: 'Platinum', months: '24 mo', done: false, align: 'flex-end' },
+      ].map((t) => Object.assign({}, t, {
+        labelStyle: 'font-weight:600;font-size:12px;line-height:1.4;color:' + (t.done ? '#0F60F4' : '#97A3B6') + ';',
+      })),
+      currentPerks: [
+        '15% product credit on every subscription order',
+        'Free shipping on orders above 150 BV',
+        'Early access to bundles and limited drops',
+        'Gold badge on your personal website',
+      ],
+      nextPerks: [
+        '25% product credit — up from 15%',
+        'One free Vitality Pack every 6 months',
+        'Priority member support line',
+        'Invitation to the annual Platinum retreat',
+      ],
+
+      periodTabs: [
+        this.segment('Current period', st.period === 'current', () => this.setState({ period: 'current' })),
+        this.segment('Previous period', st.period === 'previous', () => this.setState({ period: 'previous' })),
+      ],
+      periodRange: st.period === 'current' ? 'Jan 19 – Jan 25, 2026 · week in progress' : 'Jan 12 – Jan 18, 2026 · closed',
+      snapshotRows: rows.map((r, i) => ({
+        label: r[0],
+        value: r[1],
+        hint: HINTS[r[0]] || null,
+        rowStyle: 'min-height:44px;padding:11px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:' + (i >= rows.length - 2 ? 'none' : '1px solid #F1F4F8') + ';',
+        valueStyle: r[2] === 'success'
+          ? 'display:inline-flex;align-items:center;gap:4px;height:24px;padding:2px 8px;border-radius:999px;background:#DCFFF1;font-weight:500;font-size:12px;line-height:1.4;color:#22A06B;flex-shrink:0;'
+          : 'font-weight:600;font-size:' + (r[2] === 'strong' ? 14 : 13) + 'px;line-height:1.4;color:' + (r[2] === 'strong' ? '#111729' : '#364153') + ';font-variant-numeric:tabular-nums;flex-shrink:0;white-space:nowrap;',
+      })),
+
+      quickLinks: QUICK.map((k) => {
+        const t = TONE_TILES[k.tone];
+        return {
+          label: k.label,
+          iconClass: 'ph ph-' + k.icon,
+          tileStyle: 'width:32px;height:32px;border-radius:8px;background:' + t[0] + ';display:flex;align-items:center;justify-content:center;flex-shrink:0;',
+          iconStyle: 'font-size:17px;line-height:1;color:' + t[1] + ';',
+          go: () => this.notify(k.label, 'This is where the ' + k.label.toLowerCase() + ' flow opens.'),
+        };
+      }),
+
+      notifications: NOTIFS.map((n) => {
+        const t = TONE_TILES[n.tone];
+        return Object.assign({}, n, avatar(n.person, 28), {
+          iconClass: 'ph ph-' + n.icon,
+          tileStyle: 'width:28px;height:28px;border-radius:8px;background:' + t[0] + ';display:flex;align-items:center;justify-content:center;flex-shrink:0;',
+          iconStyle: 'font-size:15px;line-height:1;color:' + t[1] + ';',
+          text: () => this.notify('Opening messages', 'Starting a text to ' + n.person + '.'),
+          email: () => this.notify('Opening email', 'Composing an email to ' + n.person + '.'),
+          call: () => this.notify('Calling', 'Dialing ' + n.person + '.'),
+        });
+      }),
+
+      projectedLegs: [
+        { label: 'Left leg', icon: 'arrow-line-left', total: '4,020 QV', note: '31 active subscriptions · 2 lapsing in week 3', weeks: [78, 92, 70, 100] },
+        { label: 'Right leg', icon: 'arrow-line-right', total: '3,180 QV', note: '24 active subscriptions · 1 lapsing in week 2', weeks: [64, 58, 74, 82] },
+      ].map((l) => Object.assign({}, l, {
+        iconClass: 'ph ph-' + l.icon,
+        weeks: l.weeks.map((h, i) => ({
+          label: 'W' + (i + 1),
+          barStyle: 'display:block;width:100%;height:' + Math.max(6, Math.round(h * 0.64)) + 'px;border-radius:4px 4px 0 0;background:' + (h >= 90 ? '#0F60F4' : '#CFDFFD') + ';',
+        })),
+      })),
+
+      growthStats: GROWTH.map((g) => Object.assign({}, g, {
+        deltaStyle: 'font-weight:500;font-size:12px;line-height:1.4;color:#2ABB7F;',
+      })),
+
+      legTabs: [
+        this.segment('Left leg downline', st.leg === 'left', () => this.setState({ leg: 'left' })),
+        this.segment('Right leg downline', st.leg === 'right', () => this.setState({ leg: 'right' })),
+      ],
+      binaryRows: binary.map((b) => Object.assign({}, b, avatar(b.name, 28), {
+        cellFirst: CELL_FIRST,
+        cellRight: CELL_RIGHT,
+        deltaStyle: 'font-weight:500;font-size:11px;line-height:1.4;color:' + (b.delta.startsWith('+') ? '#2ABB7F' : b.delta.startsWith('−') ? '#F15B50' : '#97A3B6') + ';',
+      })),
+      binaryCount: 'Showing 6 of ' + (st.leg === 'left' ? '682' : '602') + ' in your ' + st.leg + ' leg',
+
+      commissionRows: COMMISSIONS.map((c) => Object.assign({}, c, {
+        cellFirst: CELL_FIRST,
+        cellPlain: CELL_PLAIN,
+        cellRight: CELL_RIGHT,
+        payoutStyle: c.paid
+          ? 'font-weight:600;font-size:12px;line-height:1.4;color:#2ABB7F;font-variant-numeric:tabular-nums;'
+          : 'display:inline-flex;align-items:center;gap:4px;height:24px;padding:2px 8px;border-radius:999px;background:#FFEDD5;font-weight:500;font-size:12px;line-height:1.4;color:#C2410C;',
+      })),
+
+      languages: LANGS.map((l) => this.chip(l, l === st.language, () => this.setState({ language: l }))),
+      activeLanguage: st.language,
+      resources: RESOURCES.map((r) => Object.assign({}, r, { iconClass: 'ph ph-' + r.icon })),
+
+      socials: SOCIALS.map((s) => {
+        const active = s.id === st.social;
+        return {
+          label: s.label,
+          iconClass: 'ph ph-' + s.icon,
+          go: () => this.setState({ social: s.id }),
+          style: 'width:40px;height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;background:' + (active ? '#0F60F4' : '#FFFFFF') + ';box-shadow:' + (active ? 'inset 0 0 0 1px #0B50DB' : 'inset 0 0 0 1px #E3E8EF') + ';',
+          iconStyle: 'font-size:20px;line-height:1;color:' + (active ? '#FFFFFF' : '#364153') + ';',
+        };
+      }),
+      activeSocial: (SOCIALS.find((s) => s.id === st.social) || SOCIALS[0]).label,
+      activeSocialIcon: 'ph ph-' + (SOCIALS.find((s) => s.id === st.social) || SOCIALS[0]).icon,
+      activeSocialHandle: (SOCIALS.find((s) => s.id === st.social) || SOCIALS[0]).handle,
+      activeSocialMeta: (SOCIALS.find((s) => s.id === st.social) || SOCIALS[0]).meta,
+      socialPosts: SOCIAL_POSTS[st.social] || [],
+
+      toast: st.toast,
+      toastTitle: st.toastTitle,
+      hideToast: () => this.setState({ toast: null }),
+    };
+  }
+}
+</script>
+</body>
+</html>

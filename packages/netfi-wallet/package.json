@@ -1,0 +1,13 @@
+{
+  "name": "@kwikit/netfi-wallet",
+  "version": "0.1.0",
+  "private": true,
+  "description": "NetFi (uWallet) issuer API client for affiliate dashboards: RS512 issuer token, client lookup, RepDID → wallet uuid.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@kwikit/bff-core": "*"
+  }
+}

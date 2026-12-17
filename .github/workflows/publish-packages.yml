@@ -1,0 +1,93 @@
+# Publishes @kwikit/bff-core, @kwikit/shopify-admin-client and @kwikit/shopify-orders-intake to GitHub Packages
+# (npm.pkg.github.com).
+#
+# Release a package by pushing a tag <package>@<version> that matches its package.json version:
+#   git tag bff-core@0.1.0 && git push origin bff-core@0.1.0
+#   git tag shopify-admin-client@0.1.0 && git push origin shopify-admin-client@0.1.0
+#   git tag shopify-orders-intake@0.1.0 && git push origin shopify-orders-intake@0.1.0
+# or run it by hand (Actions → Publish packages → Run workflow) and pick the package.
+#
+# ORDER: bff-core, then shopify-admin-client, then shopify-orders-intake. Each depends on the ones before it,
+# so installing it fails until matching versions of those are in the registry. When several changed, push one
+# tag, wait for its run to finish, then push the next.
+#
+# The other packages in packages/ are not published.
+
+name: Publish packages
+
+on:
+  push:
+    tags:
+      - "bff-core@*"
+      - "shopify-admin-client@*"
+      - "shopify-orders-intake@*"
+  workflow_dispatch:
+    inputs:
+      package:
+        description: Package to publish (bff-core first, then shopify-admin-client, then shopify-orders-intake)
+        type: choice
+        options:
+          - bff-core
+          - shopify-admin-client
+          - shopify-orders-intake
+        required: true
+
+permissions:
+  contents: read
+  packages: write
+
+# One publish at a time, never cancelled halfway.
+concurrency:
+  group: publish-packages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: package.json
+          cache: npm
+          registry-url: https://npm.pkg.github.com
+          scope: "@kwikit"
+
+      # From the tag (bff-core@0.1.0) or the manual input. A tag's version must match package.json.
+      - name: Pick the package
+        id: pkg
+        env:
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+          INPUT_PACKAGE: ${{ inputs.package }}
+        run: |
+          if [ "$REF_TYPE" = "tag" ]; then
+            name="${REF_NAME%@*}"
+            tag_version="${REF_NAME#*@}"
+          else
+            name="$INPUT_PACKAGE"
+            tag_version=""
+          fi
+          case "$name" in
+            bff-core|shopify-admin-client|shopify-orders-intake) ;;
+            *) echo "::error::Unknown package '$name'"; exit 1 ;;
+          esac
+          version="$(node -p "require('./packages/$name/package.json').version")"
+          if [ -n "$tag_version" ] && [ "$tag_version" != "$version" ]; then
+            echo "::error::Tag version $tag_version doesn't match packages/$name/package.json ($version)"
+            exit 1
+          fi
+          echo "workspace=@kwikit/$name" >> "$GITHUB_OUTPUT"
+          echo "Publishing @kwikit/$name@$version"
+
+      - run: npm ci
+      - run: npm test
+      - run: npm run build:packages
+
+      - name: Publish
+        run: npm publish --workspace "$WORKSPACE"
+        env:
+          WORKSPACE: ${{ steps.pkg.outputs.workspace }}
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

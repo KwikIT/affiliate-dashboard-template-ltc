@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="New U Life distributor back office — Personal Orders, order detail and distributor profile.">
+<title>Personal Orders · U DASH</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;800&display=swap">
+<style>
+/* ══════════════════════════════════════════════════════════════════════
+   New U Life — theme layer
+   Light is :root. Dark applies via prefers-color-scheme or [data-theme].
+   ══════════════════════════════════════════════════════════════════════ */
+:root{
+  /* primitive ramps */
+  --nf-brand-50:#EFF6FF;   --nf-brand-100:#CFDFFD;  --nf-brand-200:#9FBFFB;
+  --nf-brand-300:#6FA0F8;  --nf-brand-400:#3F80F6;  --nf-brand-500:#0F60F4;
+  --nf-brand-600:#0B50DB;  --nf-brand-700:#073CB8;
+  --nf-secondary-500:#1174C6; --nf-secondary-600:#0E63B3;
+  --nf-neutral-50:#F8FAFC; --nf-neutral-100:#F1F4F8; --nf-neutral-200:#E3E8EF;
+  --nf-neutral-300:#CDD5E0;--nf-neutral-400:#97A3B6; --nf-neutral-500:#677489;
+  --nf-neutral-600:#4A5567;--nf-neutral-700:#364153; --nf-neutral-800:#20293A;
+  --nf-neutral-900:#111729;
+  --nf-green-500:#2ABB7F;  --nf-red-500:#F15B50;
+
+  /* typography */
+  --nf-font-sans:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+
+  /* layout */
+  --nf-sidebar-w:256px;  --nf-header-h:64px;  --nf-content-max-w:1184px;
+  --nf-rail-w:384px;
+
+  /* motion */
+  --nf-dur-instant:80ms; --nf-dur-fast:140ms; --nf-dur-normal:200ms; --nf-dur-slow:320ms;
+  --nf-ease:cubic-bezier(.2,0,.2,1);
+  --nf-ease-enter:cubic-bezier(0,0,.2,1);
+
+  /* semantic surfaces */
+  --nf-bg-canvas:#FFFFFF;        /* cards, panels, table body */
+  --nf-bg-ground:#F8FAFC;        /* page ground, sidebar, table header */
+  --nf-bg-muted:#F1F4F8;         /* active nav, avatar frame, thumbnails */
+  --nf-bg-bold:#E3E8EF;
+  --nf-bg-primary:#0F60F4;
+  --nf-bg-primary-hover:#3F80F6;
+  --nf-bg-primary-press:#0B50DB;
+  --nf-bg-hero:#1174C6;
+  --nf-bg-brand-surface:#EFF6FF;   /* avatar, icon tiles, count badges */
+  --nf-on-brand-surface:#0F60F4;
+
+  /* semantic borders */
+  --nf-border:#E3E8EF;
+  --nf-border-strong:#CDD5E0;
+  --nf-border-subtle:#97A3B6;
+
+  /* semantic text */
+  --nf-text-primary:#111729;
+  --nf-text-subtle:#364153;
+  --nf-text-contrast:#677489;
+  --nf-text-disabled:#CDD5E0;
+  --nf-text-brand:#0F60F4;
+  --nf-text-money-credit:#2ABB7F;
+  --nf-text-on-brand:#FFFFFF;
+
+  /* rings & elevation */
+  --nf-ring:inset 0 0 0 1px var(--nf-border);
+  --nf-ring-hover:inset 0 0 0 1px var(--nf-border-strong);
+  --nf-ring-brand:inset 0 0 0 1px var(--nf-brand-500);
+  --nf-ring-on-color:inset 0 0 0 1px rgba(255,255,255,.2);
+  --nf-e1:inset 0 0 0 1px var(--nf-border), 0 1px 3px 0 rgba(12,17,28,.04), 0 1px 2px 0 rgba(12,17,28,.05);
+  --nf-e2:0 4px 16px 0 rgba(0,0,0,.04);
+  --nf-e3:0 12px 32px -4px rgba(12,17,28,.12), 0 4px 8px -2px rgba(12,17,28,.06);
+  --nf-sheen:inset 0 1.6px 3.2px 0 rgba(255,255,255,.3), inset 0 -6.4px 12.8px 0 rgba(255,255,255,.5);
+  --nf-focus:0 0 0 3px rgba(15,96,244,.24);
+
+  /* status badges */
+  --bd-success-bg:#DCFFF1; --bd-success-ring:#BAF3DB; --bd-success-fg:#1F845A;
+  --bd-info-bg:#EFF6FF;    --bd-info-ring:#A0C7E8;    --bd-info-fg:#0E63B3;
+  --bd-yellow-bg:#FFF7D6;  --bd-yellow-ring:#F8E6A0;  --bd-yellow-fg:#946F00;
+  --bd-neutral-bg:#F1F4F8; --bd-neutral-ring:#E3E8EF; --bd-neutral-fg:#677489;
+  --bd-error-bg:#FFECEB;   --bd-error-ring:#FFD5D2;   --bd-error-fg:#C9372C;
+
+  color-scheme:light;
+}
+
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --nf-bg-canvas:#20293A;
+    --nf-bg-ground:#111729;
+    --nf-bg-muted:#364153;
+    --nf-bg-bold:#4A5567;
+    --nf-bg-primary:#0F60F4;
+    --nf-bg-primary-hover:#3F80F6;
+    --nf-bg-primary-press:#073CB8;
+    --nf-bg-hero:#0E63B3;
+    --nf-bg-brand-surface:rgba(15,96,244,.2);
+    --nf-on-brand-surface:#9FBFFB;
+    --nf-border:#364153;
+    --nf-border-strong:#4A5567;
+    --nf-border-subtle:#677489;
+    --nf-text-primary:#F8FAFC;
+    --nf-text-subtle:#CDD5E0;
+    --nf-text-contrast:#97A3B6;
+    --nf-text-disabled:#4A5567;
+    --nf-text-brand:#6FA0F8;
+    --nf-text-money-credit:#7EE2B8;
+    --nf-e1:inset 0 0 0 1px var(--nf-border), 0 1px 3px 0 rgba(0,0,0,.4), 0 1px 2px 0 rgba(0,0,0,.3);
+    --nf-e2:0 4px 16px 0 rgba(0,0,0,.5);
+    --nf-e3:0 12px 32px -4px rgba(0,0,0,.6), 0 4px 8px -2px rgba(0,0,0,.4);
+    --nf-sheen:inset 0 1.6px 3.2px 0 rgba(255,255,255,.18), inset 0 -6.4px 12.8px 0 rgba(255,255,255,.1);
+    --bd-success-bg:rgba(42,187,127,.14); --bd-success-ring:rgba(42,187,127,.34); --bd-success-fg:#7EE2B8;
+    --bd-info-bg:rgba(17,116,198,.18);    --bd-info-ring:rgba(17,116,198,.4);     --bd-info-fg:#95C8F0;
+    --bd-yellow-bg:rgba(226,178,3,.16);   --bd-yellow-ring:rgba(226,178,3,.34);   --bd-yellow-fg:#F5CD47;
+    --bd-neutral-bg:rgba(151,163,182,.14);--bd-neutral-ring:rgba(151,163,182,.28);--bd-neutral-fg:#CDD5E0;
+    --bd-error-bg:rgba(241,91,80,.16);    --bd-error-ring:rgba(241,91,80,.34);    --bd-error-fg:#FD9891;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --nf-bg-canvas:#20293A;
+  --nf-bg-ground:#111729;
+  --nf-bg-muted:#364153;
+  --nf-bg-bold:#4A5567;
+  --nf-bg-primary:#0F60F4;
+  --nf-bg-primary-hover:#3F80F6;
+  --nf-bg-primary-press:#073CB8;
+  --nf-bg-hero:#0E63B3;
+  --nf-bg-brand-surface:rgba(15,96,244,.2);
+  --nf-on-brand-surface:#9FBFFB;
+  --nf-border:#364153;
+  --nf-border-strong:#4A5567;
+  --nf-border-subtle:#677489;
+  --nf-text-primary:#F8FAFC;
+  --nf-text-subtle:#CDD5E0;
+  --nf-text-contrast:#97A3B6;
+  --nf-text-disabled:#4A5567;
+  --nf-text-brand:#6FA0F8;
+  --nf-text-money-credit:#7EE2B8;
+  --nf-e1:inset 0 0 0 1px var(--nf-border), 0 1px 3px 0 rgba(0,0,0,.4), 0 1px 2px 0 rgba(0,0,0,.3);
+  --nf-e2:0 4px 16px 0 rgba(0,0,0,.5);
+  --nf-e3:0 12px 32px -4px rgba(0,0,0,.6), 0 4px 8px -2px rgba(0,0,0,.4);
+  --nf-sheen:inset 0 1.6px 3.2px 0 rgba(255,255,255,.18), inset 0 -6.4px 12.8px 0 rgba(255,255,255,.1);
+  --bd-success-bg:rgba(42,187,127,.14); --bd-success-ring:rgba(42,187,127,.34); --bd-success-fg:#7EE2B8;
+  --bd-info-bg:rgba(17,116,198,.18);    --bd-info-ring:rgba(17,116,198,.4);     --bd-info-fg:#95C8F0;
+  --bd-yellow-bg:rgba(226,178,3,.16);   --bd-yellow-ring:rgba(226,178,3,.34);   --bd-yellow-fg:#F5CD47;
+  --bd-neutral-bg:rgba(151,163,182,.14);--bd-neutral-ring:rgba(151,163,182,.28);--bd-neutral-fg:#CDD5E0;
+  --bd-error-bg:rgba(241,91,80,.16);    --bd-error-ring:rgba(241,91,80,.34);    --bd-error-fg:#FD9891;
+  color-scheme:dark;
+}
+
+/* ── reset ─────────────────────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box}
+html{height:100%;-webkit-text-size-adjust:100%}
+body{
+  margin:0;min-height:100%;
+  font-family:var(--nf-font-sans);font-size:14px;font-weight:500;line-height:1.4;
+  letter-spacing:0;
+  color:var(--nf-text-primary);background:var(--nf-bg-ground);
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+}
+h1,h2,h3,h4,p,figure{margin:0}
+ul{margin:0;padding:0;list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+[hidden]{display:none!important}
+input{font:inherit;color:inherit}
+table{border-collapse:collapse;width:100%}
+:focus-visible{outline:none;box-shadow:var(--nf-focus),var(--nf-ring-brand)}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ic-12{width:12px;height:12px;stroke-width:2}
+.ic-16{width:16px;height:16px;stroke-width:1.75}
+.ic-18{width:18px;height:18px}
+.ic-24{width:24px;height:24px;stroke-width:1.5}
+.ic-32{width:32px;height:32px;stroke-width:1.4}
+
+/* ══ APP SHELL ════════════════════════════════════════════════════════ */
+.app{display:flex;min-height:100vh}
+
+/* ── sidebar ───────────────────────────────────────────────────────── */
+.sidebar{
+  position:fixed;top:0;left:0;bottom:0;width:var(--nf-sidebar-w);z-index:60;
+  display:flex;flex-direction:column;
+  background:var(--nf-bg-ground);
+  border-right:1px solid var(--nf-border);
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+.brandrow{height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;flex:none}
+.logo{display:flex;align-items:center;gap:4px;color:var(--nf-text-primary)}
+.logo svg{width:26px;height:26px;flex:none}
+.logo-word{font-size:20px;font-weight:800;letter-spacing:.02em}
+.icon-btn.drawer-close{display:none}
+
+.menu{flex:1;overflow-y:auto;padding:16px 20px 20px;display:flex;flex-direction:column;gap:32px}
+.menu-group{display:flex;flex-direction:column;gap:4px}
+.nav-item{
+  display:flex;align-items:center;gap:8px;width:100%;
+  height:36px;padding:8px;border-radius:4px;
+  font-size:14px;font-weight:600;color:var(--nf-text-subtle);
+  transition:background-color var(--nf-dur-instant) var(--nf-ease),color var(--nf-dur-instant) var(--nf-ease);
+  text-align:left;
+}
+.nav-item:hover{background:var(--nf-bg-muted)}
+.nav-item:active{background:var(--nf-bg-bold);color:var(--nf-text-brand)}
+.nav-item.is-open{color:var(--nf-text-brand)}
+.nav-item.is-active{background:var(--nf-bg-muted);color:var(--nf-text-brand)}
+.nav-item .grow{flex:1;min-width:0}
+.nav-item .caret{transition:transform var(--nf-dur-fast) var(--nf-ease)}
+.nav-item.is-open .caret{transform:rotate(180deg)}
+.nav-count{
+  height:20px;display:inline-flex;align-items:center;padding:2px 6px;border-radius:999px;
+  background:var(--nf-bg-brand-surface);color:var(--nf-on-brand-surface);font-size:11px;font-weight:600;
+}
+.subnav{display:flex;flex-direction:column;gap:4px;padding:4px 0 0 26px}
+.subnav-item{
+  display:block;height:32px;line-height:32px;padding:0 8px;border-radius:4px;
+  font-size:14px;font-weight:500;color:var(--nf-text-contrast);
+  transition:background-color var(--nf-dur-instant) var(--nf-ease),color var(--nf-dur-instant) var(--nf-ease);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.subnav-item:hover{background:var(--nf-bg-muted);color:var(--nf-text-subtle)}
+.subnav-item.is-active{background:var(--nf-bg-muted);color:var(--nf-text-brand);font-weight:600}
+
+.sidebar-foot{flex:none;padding:16px 20px 20px;border-top:1px solid var(--nf-border);display:flex;flex-direction:column;gap:4px}
+
+.scrim{
+  position:fixed;inset:0;z-index:50;background:rgba(12,17,28,.36);
+  opacity:0;pointer-events:none;transition:opacity var(--nf-dur-normal) var(--nf-ease);
+}
+.scrim.is-open{opacity:1;pointer-events:auto}
+
+/* ── main column ───────────────────────────────────────────────────── */
+.main{flex:1;min-width:0;margin-left:var(--nf-sidebar-w);display:flex;flex-direction:column}
+
+.topbar{
+  position:sticky;top:0;z-index:40;flex:none;
+  height:calc(var(--nf-header-h) + env(safe-area-inset-top,0px));
+  padding:12px 40px;padding-top:calc(12px + env(safe-area-inset-top,0px));
+  display:flex;align-items:center;gap:20px;
+  background:var(--nf-bg-canvas);border-bottom:1px solid var(--nf-border);
+  transition:box-shadow var(--nf-dur-fast) var(--nf-ease);
+}
+.topbar.is-stuck{box-shadow:var(--nf-e2)}
+.search{
+  display:flex;align-items:center;gap:12px;
+  width:448px;max-width:100%;height:36px;padding:8px 12px;border-radius:4px;
+  background:var(--nf-bg-ground);box-shadow:var(--nf-ring);
+  transition:box-shadow var(--nf-dur-instant) var(--nf-ease);
+}
+.search:hover{box-shadow:var(--nf-ring-hover)}
+.search:focus-within{box-shadow:var(--nf-ring-brand),var(--nf-focus)}
+.search .ic{color:var(--nf-text-contrast)}
+.search input{flex:1;min-width:0;border:0;background:none;outline:none;font-size:14px;font-weight:600;color:var(--nf-text-primary)}
+.search input::placeholder{color:var(--nf-text-contrast);font-weight:600}
+
+.topbar-right{margin-left:auto;display:flex;align-items:center;gap:12px}
+.icon-btn{
+  width:36px;height:36px;border-radius:4px;background:var(--nf-bg-ground);
+  display:inline-flex;align-items:center;justify-content:center;position:relative;
+  color:var(--nf-text-subtle);
+  transition:background-color var(--nf-dur-instant) var(--nf-ease),box-shadow var(--nf-dur-instant) var(--nf-ease);
+}
+.icon-btn:hover{background:var(--nf-bg-muted)}
+.dot{
+  position:absolute;top:7px;right:8px;width:7px;height:7px;border-radius:999px;
+  background:var(--nf-red-500);box-shadow:0 0 0 2px var(--nf-bg-ground);
+}
+.userchip{display:flex;align-items:center;gap:8px;padding:0 4px 0 0;border-radius:4px;transition:background-color var(--nf-dur-instant) var(--nf-ease)}
+.userchip:hover{background:var(--nf-bg-ground)}
+.userchip-txt{display:flex;flex-direction:column;line-height:1.3;text-align:left}
+.userchip-name{font-size:12px;font-weight:600;color:var(--nf-text-primary)}
+.userchip-rank{font-size:12px;font-weight:400;color:var(--nf-text-contrast)}
+.userchip .ic{color:var(--nf-text-disabled)}
+
+.avatar{
+  width:36px;height:36px;border-radius:999px;flex:none;
+  background:var(--nf-bg-muted);display:grid;place-items:center;padding:2px;
+}
+.avatar span{
+  width:100%;height:100%;border-radius:999px;background:var(--nf-bg-brand-surface);
+  display:grid;place-items:center;font-size:12px;font-weight:600;color:var(--nf-on-brand-surface);
+}
+.avatar-40{width:40px;height:40px}
+.avatar-40 span{font-size:14px}
+
+/* mobile app bar */
+.appbar{display:none}
+
+/* ── content ───────────────────────────────────────────────────────── */
+.content{flex:1;padding:32px 40px}
+.wrap{max-width:var(--nf-content-max-w);margin-inline:auto}
+
+.view{
+  opacity:0;transform:translateY(8px);
+  transition:opacity var(--nf-dur-normal) var(--nf-ease-enter),transform var(--nf-dur-normal) var(--nf-ease-enter);
+}
+.view.is-in{opacity:1;transform:none}
+.view:focus{outline:none}
+
+/* ══ PRIMITIVES ══════════════════════════════════════════════════════ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  border-radius:8px;white-space:nowrap;
+  transition:background-color var(--nf-dur-instant) var(--nf-ease),box-shadow var(--nf-dur-instant) var(--nf-ease),color var(--nf-dur-instant) var(--nf-ease);
+}
+.btn-md{height:40px;padding:0 16px;font-size:14px;font-weight:500}
+.btn-sm{height:32px;padding:0 12px;font-size:12px;font-weight:500}
+.btn-primary{background:var(--nf-bg-primary);color:#fff;box-shadow:inset 0 0 0 1px var(--nf-bg-primary-press),var(--nf-sheen)}
+.btn-primary:hover{background:var(--nf-bg-primary-hover)}
+.btn-primary:active{background:var(--nf-bg-primary-press)}
+.btn-line{background:var(--nf-bg-canvas);color:var(--nf-text-primary);box-shadow:var(--nf-e1)}
+.btn-line:hover{background:var(--nf-bg-ground);box-shadow:var(--nf-ring-hover)}
+.btn-line:active{background:var(--nf-bg-muted)}
+.btn-text{color:var(--nf-text-brand)}
+.btn-text:hover{background:var(--nf-bg-muted)}
+.btn-full{width:100%}
+
+.back-btn{
+  width:32px;height:32px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;
+  background:var(--nf-bg-canvas);box-shadow:var(--nf-e1);color:var(--nf-text-primary);flex:none;
+  transition:background-color var(--nf-dur-instant) var(--nf-ease),box-shadow var(--nf-dur-instant) var(--nf-ease);
+}
+.back-btn:hover{background:var(--nf-bg-ground);box-shadow:var(--nf-ring-hover)}
+
+.badge{
+  display:inline-flex;align-items:center;gap:4px;height:24px;padding:2px 8px;border-radius:999px;
+  font-size:12px;font-weight:500;white-space:nowrap;
+}
+.badge::before{content:"";width:6px;height:6px;border-radius:999px;background:currentColor;flex:none}
+.badge-success{background:var(--bd-success-bg);box-shadow:inset 0 0 0 1px var(--bd-success-ring);color:var(--bd-success-fg)}
+.badge-info{background:var(--bd-info-bg);box-shadow:inset 0 0 0 1px var(--bd-info-ring);color:var(--bd-info-fg)}
+.badge-yellow{background:var(--bd-yellow-bg);box-shadow:inset 0 0 0 1px var(--bd-yellow-ring);color:var(--bd-yellow-fg)}
+.badge-neutral{background:var(--bd-neutral-bg);box-shadow:inset 0 0 0 1px var(--bd-neutral-ring);color:var(--bd-neutral-fg)}
+.badge-error{background:var(--bd-error-bg);box-shadow:inset 0 0 0 1px var(--bd-error-ring);color:var(--bd-error-fg)}
+
+.card{background:var(--nf-bg-canvas);border-radius:12px;box-shadow:var(--nf-e1);padding:20px}
+.card-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.card-title{font-size:16px;font-weight:600;color:var(--nf-text-primary)}
+.card-flush{padding:0;overflow:hidden}
+
+.panel{background:var(--nf-bg-canvas);border-radius:12px;box-shadow:var(--nf-e1);overflow:hidden}
+
+.num{font-variant-numeric:tabular-nums}
+
+.page-head{margin-bottom:24px}
+.page-title{font-size:24px;font-weight:600;line-height:1.2;color:var(--nf-text-primary);text-wrap:balance}
+.page-sub{margin-top:4px;font-size:14px;font-weight:400;color:var(--nf-text-contrast)}
+
+.crumbs{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.crumbs a,.crumbs button{font-size:12px;font-weight:500;color:var(--nf-text-contrast);border-radius:4px;transition:color var(--nf-dur-instant) var(--nf-ease)}
+.crumbs a:hover,.crumbs button:hover{color:var(--nf-text-brand)}
+.crumbs .sep{color:var(--nf-text-disabled);display:inline-flex}
+.crumbs .cur{font-size:12px;font-weight:600;color:var(--nf-text-primary)}
+
+/* ══ TABS & CHIPS ════════════════════════════════════════════════════ */
+.tabs{
+  display:flex;align-items:stretch;gap:16px;height:50px;
+  border-bottom:1px solid var(--nf-border);margin-bottom:20px;
+  overflow-x:auto;scrollbar-width:none;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  padding:14px 16px;font-size:16px;font-weight:500;color:var(--nf-text-contrast);white-space:nowrap;
+  transition:color var(--nf-dur-instant) var(--nf-ease),box-shadow var(--nf-dur-instant) var(--nf-ease);
+}
+.tab:hover{color:var(--nf-text-subtle)}
+.tab[aria-selected="true"]{color:var(--nf-text-brand);box-shadow:inset 0 -2px 0 0 var(--nf-brand-500)}
+
+.chips{display:none}
+
+.toolbar{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.field{
+  display:flex;align-items:center;gap:8px;height:40px;padding:9px 12px;border-radius:8px;
+  background:var(--nf-bg-canvas);box-shadow:var(--nf-ring);
+  transition:box-shadow var(--nf-dur-instant) var(--nf-ease);
+}
+.field:hover{box-shadow:var(--nf-ring-hover)}
+.field:focus-within{box-shadow:var(--nf-ring-brand),var(--nf-focus)}
+.field .ic{color:var(--nf-text-contrast)}
+.field input{flex:1;min-width:0;border:0;background:none;outline:none;font-size:14px;font-weight:500;color:var(--nf-text-primary)}
+.field input::placeholder{color:var(--nf-neutral-400);font-weight:400}
+.toolbar .field{width:320px}
+.toolbar .btn-primary{margin-left:auto}
+
+/* ══ TABLE ═══════════════════════════════════════════════════════════ */
+.tbl-scroll{overflow-x:auto}
+.tbl th,.tbl td{text-align:left;padding:0 16px;border-bottom:1px solid var(--nf-border)}
+.tbl th{
+  height:40px;background:var(--nf-bg-ground);
+  font-size:12px;font-weight:500;color:var(--nf-text-contrast);white-space:nowrap;
+}
+.tbl td{
+  height:56px;background:var(--nf-bg-canvas);
+  font-size:12px;font-weight:600;color:var(--nf-text-subtle);
+  transition:background-color var(--nf-dur-instant) var(--nf-ease);
+}
+.tbl tbody tr:last-child td{border-bottom:0}
+.tbl tbody tr:hover td{background:var(--nf-bg-ground)}
+.tbl .t-strong{color:var(--nf-text-primary)}
+.tbl .t-right{text-align:right}
+.tbl .t-action{text-align:right;white-space:nowrap}
+.cell-prod{display:flex;align-items:center;gap:12px;min-width:0}
+.cell-prod .thumb{width:32px;height:32px;border-radius:4px}
+.cell-prod .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cell-prod .sku{display:block;font-size:12px;font-weight:400;color:var(--nf-text-contrast)}
+
+.thumb{
+  background:var(--nf-bg-muted);border-radius:8px;display:grid;place-items:center;flex:none;
+  color:var(--nf-text-contrast);box-shadow:var(--nf-ring);
+}
+.thumb-64{width:64px;height:64px;border-radius:8px}
+
+.pager{
+  height:56px;display:flex;align-items:center;gap:12px;padding:0 16px;
+  border-top:1px solid var(--nf-border);background:var(--nf-bg-canvas);
+}
+.pager-info{font-size:12px;font-weight:400;color:var(--nf-text-contrast)}
+.pager-btns{margin-left:auto;display:flex;align-items:center;gap:4px}
+.pg{
+  width:32px;height:32px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:600;color:var(--nf-text-subtle);
+  transition:background-color var(--nf-dur-instant) var(--nf-ease),color var(--nf-dur-instant) var(--nf-ease);
+}
+.pg:hover{background:var(--nf-bg-muted)}
+.pg[aria-current="page"]{background:var(--nf-bg-primary);color:#fff;box-shadow:var(--nf-sheen)}
+.pg[disabled]{color:var(--nf-text-disabled);cursor:not-allowed}
+.pg[disabled]:hover{background:none}
+
+.empty{padding:48px 20px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.empty-tile{width:48px;height:48px;border-radius:999px;background:var(--nf-bg-muted);display:grid;place-items:center;color:var(--nf-text-contrast)}
+.empty h3{margin-top:16px;font-size:16px;font-weight:600}
+.empty p{margin-top:8px;max-width:360px;font-size:14px;font-weight:400;color:var(--nf-text-contrast)}
+
+/* ══ MOBILE ORDER CARDS ══════════════════════════════════════════════ */
+.ocards{display:none}
+.ocards-empty{display:none}
+.ocard{
+  background:var(--nf-bg-canvas);border-radius:12px;box-shadow:var(--nf-e1);padding:16px;
+  display:flex;flex-direction:column;gap:12px;
+}
+.ocard-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ocard-id{font-size:14px;font-weight:600;color:var(--nf-text-primary);font-variant-numeric:tabular-nums}
+.ocard-date{font-size:12px;font-weight:400;color:var(--nf-text-contrast)}
+.ocard-body{display:flex;align-items:center;gap:12px;min-width:0}
+.ocard-body .thumb{width:44px;height:44px}
+.ocard-prod{font-size:14px;font-weight:600;color:var(--nf-text-primary)}
+.ocard-sku{margin-top:2px;font-size:12px;font-weight:400;color:var(--nf-text-contrast)}
+.ocard-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding-top:12px;border-top:1px dashed var(--nf-border)}
+.ocard-total{font-size:16px;font-weight:600;color:var(--nf-text-primary);font-variant-numeric:tabular-nums}
+
+/* ══ ORDER DETAIL ════════════════════════════════════════════════════ */
+.detail-head{display:flex;align-items:flex-start;gap:12px;margin-bottom:24px}
+.detail-head--slim{align-items:center;margin-bottom:16px}
+.detail-head .grow{flex:1;min-width:0}
+.detail-title{font-size:24px;font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums}
+.detail-meta{margin-top:8px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  font-size:12px;font-weight:400;color:var(--nf-text-contrast)}
+.detail-meta .dv{width:1px;height:12px;background:var(--nf-border)}
+
+.detail-grid{display:grid;grid-template-columns:minmax(0,1fr) var(--nf-rail-w);gap:20px;align-items:start}
+.col-main,.col-rail{display:flex;flex-direction:column;gap:20px;min-width:0}
+
+.summary-row{display:flex;gap:16px;align-items:flex-start}
+.summary-row .grow{flex:1;min-width:0}
+.prod-name{font-size:16px;font-weight:600;color:var(--nf-text-primary)}
+.prod-sub{margin-top:4px;font-size:12px;font-weight:400;color:var(--nf-text-contrast)}
+.prod-price{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.kv{display:flex;flex-direction:column;gap:12px}
+.kv-row{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+.kv-k{font-size:12px;font-weight:500;color:var(--nf-text-contrast)}
+.kv-v{font-size:12px;font-weight:600;color:var(--nf-text-primary);font-variant-numeric:tabular-nums;text-align:right}
+.kv-rule{height:1px;background:var(--nf-border);margin:4px 0}
+.kv-total .kv-k{font-size:14px;font-weight:600;color:var(--nf-text-primary)}
+.kv-total .kv-v{font-size:20px;font-weight:600}
+
+.person{display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+  border-radius:8px;padding:8px;margin:-8px -8px 12px;
+  transition:background-color var(--nf-dur-instant) var(--nf-ease)}
+.person:hover{background:var(--nf-bg-ground)}
+.person:hover .person-name{color:var(--nf-text-brand)}
+.person-txt{flex:1;min-width:0}
+.person-name{display:block;font-size:16px;font-weight:600;color:var(--nf-text-primary);
+  transition:color var(--nf-dur-instant) var(--nf-ease)}
+.person-sub{display:block;margin-top:2px;font-size:12px;font-weight:400;color:var(--nf-text-contrast)}
+.person .ic{margin-left:auto;color:var(--nf-text-disabled);flex:none}
+
+.addr-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.addr h4{
+  font-size:12px;font-weight:600;color:var(--nf-text-contrast);
+  text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px;
+}
+.addr p{font-size:12px;font-weight:500;color:var(--nf-text-subtle);line-height:1.6}
+
+.items{display:flex;flex-direction:column}
+.item{display:flex;align-items:center;gap:16px;padding:16px 20px;border-bottom:1px solid var(--nf-border)}
+.item:last-child{border-bottom:0}
+.item .grow{flex:1;min-width:0}
+.item-vol{display:flex;gap:16px;margin-top:4px;font-size:12px;font-weight:400;color:var(--nf-text-contrast)}
+
+/* ══ PROFILE ═════════════════════════════════════════════════════════ */
+.hero{
+  position:relative;overflow:hidden;border-radius:16px;padding:24px;
+  background:var(--nf-bg-hero);box-shadow:var(--nf-ring-on-color);
+  display:flex;align-items:center;gap:20px;color:#fff;
+}
+.hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(265.9deg,rgba(255,255,255,0) 31.49%,rgba(255,255,255,.18) 99.86%);
+}
+.hero>*{position:relative;z-index:1}
+.hero-av{
+  width:72px;height:72px;border-radius:999px;flex:none;display:grid;place-items:center;
+  background:rgba(255,255,255,.14);box-shadow:var(--nf-ring-on-color);
+  font-size:24px;font-weight:600;color:#fff;
+}
+.hero-name{font-size:24px;font-weight:600;line-height:1.2}
+.hero-sub{margin-top:4px;font-size:14px;font-weight:400;color:rgba(255,255,255,.78);font-variant-numeric:tabular-nums}
+.hero-badges{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+.pill-oncolor{
+  display:inline-flex;align-items:center;gap:4px;height:24px;padding:2px 8px;border-radius:999px;
+  background:rgba(255,255,255,.14);box-shadow:var(--nf-ring-on-color);
+  font-size:12px;font-weight:500;color:#fff;
+}
+
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+.stat{background:var(--nf-bg-canvas);border-radius:12px;box-shadow:var(--nf-e1);padding:20px;display:flex;flex-direction:column;gap:12px}
+.stat-top{display:flex;align-items:center;gap:12px}
+.stat-tile{width:40px;height:40px;border-radius:8px;background:var(--nf-bg-brand-surface);color:var(--nf-on-brand-surface);display:grid;place-items:center;flex:none}
+.stat-k{font-size:14px;font-weight:500;color:var(--nf-text-subtle)}
+.stat-v{font-size:32px;font-weight:600;line-height:1.2;color:var(--nf-text-primary);font-variant-numeric:tabular-nums}
+.stat-v.sm{font-size:20px}
+.stat-d{font-size:12px;font-weight:500;color:var(--nf-text-contrast)}
+.stat-d.up{color:var(--nf-text-money-credit)}
+
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 32px}
+.info-item{display:flex;gap:12px;align-items:flex-start}
+.info-item .ic{color:var(--nf-text-contrast);margin-top:2px}
+.info-k{font-size:12px;font-weight:500;color:var(--nf-text-contrast)}
+.info-v{margin-top:2px;font-size:14px;font-weight:600;color:var(--nf-text-primary);overflow-wrap:anywhere}
+.info-v a:hover{color:var(--nf-text-brand)}
+
+.section-label{font-size:18px;font-weight:500;color:var(--nf-text-primary);margin:32px 0 16px}
+
+/* ══ BOTTOM NAV (mobile) ═════════════════════════════════════════════ */
+.botnav{display:none}
+
+/* ══ RESPONSIVE ══════════════════════════════════════════════════════ */
+@media (max-width:1199px){
+  .detail-grid{grid-template-columns:minmax(0,1fr)}
+  .col-main,.col-rail{display:contents}
+  #cardSummary{order:1}
+  #cardTotals{order:2}
+  #cardPayments{order:3}
+  #cardOrderedBy{order:4}
+  #cardAddresses{order:5}
+  #cardItems{order:6}
+}
+
+@media (max-width:959px){
+  .sidebar{
+    transform:translateX(-100%);
+    transition:transform var(--nf-dur-slow) var(--nf-ease);
+    box-shadow:var(--nf-e3);
+  }
+  .sidebar.is-open{transform:translateX(0)}
+  .icon-btn.drawer-close{display:inline-flex}
+  .main{margin-left:0}
+  .topbar{display:none}
+
+  .appbar{
+    position:sticky;top:0;z-index:40;flex:none;display:flex;align-items:center;gap:12px;
+    height:calc(var(--nf-header-h) + env(safe-area-inset-top,0px));
+    padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top,0px));
+    background:var(--nf-bg-canvas);border-bottom:1px solid var(--nf-border);
+    transition:box-shadow var(--nf-dur-fast) var(--nf-ease);
+  }
+  .appbar.is-stuck{box-shadow:var(--nf-e2)}
+  .appbar-mid{flex:1;min-width:0;display:flex;align-items:center;justify-content:center}
+  .appbar-title{font-size:16px;font-weight:600;color:var(--nf-text-primary);
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .appbar-end{display:flex;align-items:center;gap:8px;flex:none}
+  .appbar-spacer{width:36px;flex:none}
+
+  .content{padding:20px 16px calc(20px + 50px + env(safe-area-inset-bottom,0px))}
+
+  .page-title{font-size:20px}
+  .detail-title{font-size:20px}
+
+  .tabs{display:none}
+  .chips{
+    display:flex;gap:8px;margin-bottom:16px;overflow-x:auto;scrollbar-width:none;
+    padding-bottom:2px;
+  }
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    height:32px;padding:2px 12px;border-radius:999px;white-space:nowrap;
+    background:var(--nf-bg-canvas);box-shadow:var(--nf-e1);
+    font-size:12px;font-weight:500;color:var(--nf-text-subtle);
+    transition:background-color var(--nf-dur-instant) var(--nf-ease),color var(--nf-dur-instant) var(--nf-ease),box-shadow var(--nf-dur-instant) var(--nf-ease);
+  }
+  .chip[aria-selected="true"]{background:var(--nf-bg-primary);color:#fff;box-shadow:var(--nf-sheen)}
+
+  .toolbar{flex-direction:column;align-items:stretch;gap:12px}
+  .toolbar .field{width:100%}
+  .toolbar .btn-primary{margin-left:0;width:100%}
+
+  .panel{display:none}
+  .ocards{display:flex;flex-direction:column;gap:12px}
+  .ocards-empty.is-shown{display:block}
+  .hide-mobile{display:none!important}
+
+  .detail-head{margin-bottom:20px}
+  .detail-head .back-btn{display:none}
+  .crumbs{display:none}
+  .addr-grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat-v{font-size:24px}
+  .stat-v.sm{font-size:16px}
+  .info-grid{grid-template-columns:1fr}
+  .hero{padding:20px;gap:16px}
+  .hero-av{width:56px;height:56px;font-size:20px}
+  .hero-name{font-size:20px}
+  .card:not(.card-flush){padding:16px}
+  .card-flush .card-head{padding:16px 16px 0!important}
+  .item{padding:16px;flex-wrap:wrap}
+  .item .prod-price{width:100%;text-align:right}
+  .item .thumb-64{width:48px;height:48px}
+  .detail-meta{flex-direction:column;align-items:flex-start;gap:4px}
+  .detail-meta .dv{display:none}
+  .tbl-wide{min-width:480px}
+  .section-label{margin:24px 0 12px;font-size:16px;font-weight:600}
+
+  .botnav{
+    position:fixed;left:0;right:0;bottom:0;z-index:45;display:flex;
+    height:calc(50px + env(safe-area-inset-bottom,0px));
+    padding-bottom:env(safe-area-inset-bottom,0px);
+    background:var(--nf-bg-canvas);border-top:1px solid var(--nf-border);
+  }
+  .botnav-item{
+    flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    font-size:12px;font-weight:500;color:var(--nf-text-contrast);
+    transition:color var(--nf-dur-instant) var(--nf-ease);
+  }
+  .botnav-item .ic{width:18px;height:18px}
+  .botnav-item[aria-current="page"]{color:var(--nf-text-brand);font-weight:600}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:1ms!important;animation-duration:1ms!important}
+  .view{transform:none}
+}
+
+@media print{
+  .sidebar,.topbar,.appbar,.botnav,.scrim,.no-print{display:none!important}
+  .main{margin-left:0}
+  .content{padding:0}
+  .card,.panel{box-shadow:none;outline:1px solid #E3E8EF}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ ICON SPRITE ═══════════════════════════════════════════════════ -->
+<svg aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.2 10.4 12 3.3l8.8 7.1"/><path d="M5.4 9.3V20a1 1 0 0 0 1 1h11.2a1 1 0 0 0 1-1V9.3"/><path d="M9.6 21v-6.2h4.8V21"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M2.8 3.6h2.1l2.3 10.6a1.8 1.8 0 0 0 1.8 1.4h8a1.8 1.8 0 0 0 1.7-1.3l1.7-6.2H6"/><circle cx="9.5" cy="19.6" r="1.3"/><circle cx="17.2" cy="19.6" r="1.3"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path d="M14.6 8.8h-3.5a1.9 1.9 0 0 0 0 3.8h1.8a1.9 1.9 0 0 1 0 3.8H9.4"/><path d="M12 7v1.8M12 16.4v1.8"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9.2" cy="8.2" r="3.4"/><path d="M2.9 19.8a6.4 6.4 0 0 1 12.6 0"/><path d="M16.2 5.3a3.4 3.4 0 0 1 0 5.8"/><path d="M17.4 14.1a6.4 6.4 0 0 1 3.7 5.7"/></symbol>
+  <symbol id="i-sync" viewBox="0 0 24 24"><path d="M3.6 12a8.4 8.4 0 0 1 14.3-6l2.5 2.4"/><path d="M20.4 3.9v4.6h-4.6"/><path d="M20.4 12a8.4 8.4 0 0 1-14.3 6l-2.5-2.4"/><path d="M3.6 20.1v-4.6h4.6"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><path d="M4 11.4h16V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-8.6Z"/><path d="M2.8 7.6h18.4v3.8H2.8z"/><path d="M12 7.6V21"/><path d="M12 7.6H8.7a2.1 2.1 0 0 1 0-4.2c2.2 0 3.3 4.2 3.3 4.2Z"/><path d="M12 7.6h3.3a2.1 2.1 0 0 0 0-4.2C13.1 3.4 12 7.6 12 7.6Z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m15.6 15.6 4.6 4.6"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 9.3a6 6 0 1 0-12 0c0 5.3-2 6.9-2 6.9h16s-2-1.6-2-6.9Z"/><path d="M10.3 19.3a2 2 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-caret-r" viewBox="0 0 24 24"><path d="m9.5 4.8 7.2 7.2-7.2 7.2"/></symbol>
+  <symbol id="i-caret-l" viewBox="0 0 24 24"><path d="M14.5 4.8 7.3 12l7.2 7.2"/></symbol>
+  <symbol id="i-caret-d" viewBox="0 0 24 24"><path d="m4.8 9.5 7.2 7.2 7.2-7.2"/></symbol>
+  <symbol id="i-arrow-l" viewBox="0 0 24 24"><path d="M20 12H4.4"/><path d="m10.6 5.8-6.2 6.2 6.2 6.2"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3.5 7h17M3.5 12h17M3.5 17h17"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="17.8" cy="5.8" r="2.6"/><circle cx="6.2" cy="12" r="2.6"/><circle cx="17.8" cy="18.2" r="2.6"/><path d="m8.5 10.8 7-3.8M8.5 13.2l7 3.8"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M3.5 7.5h11M18.7 7.5h1.8M3.5 16.5h1.8M9.7 16.5h10.8"/><circle cx="16.5" cy="7.5" r="2.2"/><circle cx="7.5" cy="16.5" r="2.2"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.8"/><path d="M9.6 9.6a2.5 2.5 0 0 1 4.9.6c0 1.7-2.5 2.2-2.5 3.7"/><circle cx="12" cy="17.2" r=".9" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="m3.6 7.4 8.4-4.5 8.4 4.5v9.2L12 21.1l-8.4-4.5z"/><path d="m3.6 7.4 8.4 4.6 8.4-4.6"/><path d="M12 12v9.1"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5.4" width="18" height="13.2" rx="1.6"/><path d="m3.6 6.6 8.4 5.6 8.4-5.6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3.8 9 4.2l1 3.5-2 1.4a11.6 11.6 0 0 0 6.9 6.9l1.4-2 3.5 1 .4 2.4a2 2 0 0 1-2.1 2.3A16.4 16.4 0 0 1 4.3 5.9a2 2 0 0 1 2.3-2.1Z"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.4" y="5.2" width="17.2" height="15.4" rx="1.6"/><path d="M3.4 10h17.2"/><path d="M8.2 3.4v3.4M15.8 3.4v3.4"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="2.6" y="5.4" width="18.8" height="13.2" rx="1.6"/><path d="M2.6 9.8h18.8"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s6.6-5.4 6.6-10.2A6.6 6.6 0 0 0 5.4 10.8C5.4 15.6 12 21 12 21Z"/><circle cx="12" cy="10.6" r="2.4"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.6" r="3.8"/><path d="M4.6 20.2a7.8 7.8 0 0 1 14.8 0"/></symbol>
+  <symbol id="i-medal" viewBox="0 0 24 24"><circle cx="12" cy="14.8" r="5.6"/><path d="M8.6 9.7 5.6 3.4h12.8l-3 6.3"/><path d="m9.9 14.8 1.5 1.5 2.9-3"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M5.4 3.4h13.2v18l-2.2-1.4-2.2 1.4-2.2-1.4-2.2 1.4-2.2-1.4-2.2 1.4z"/><path d="M8.8 8.4h6.4M8.8 12.4h6.4"/></symbol>
+  <symbol id="i-dollar" viewBox="0 0 24 24"><path d="M12 3.4v17.2"/><path d="M15.8 7.6H10a2.7 2.7 0 0 0 0 5.4h4a2.7 2.7 0 0 1 0 5.4H7.6"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2.8 6.4h10.4v10H2.8z"/><path d="M13.2 9.6h3.6l3.4 3.4v3.4h-7z"/><circle cx="7" cy="18.4" r="1.8"/><circle cx="17" cy="18.4" r="1.8"/></symbol>
+  <symbol id="i-printer" viewBox="0 0 24 24"><path d="M6.4 9V3.6h11.2V9"/><rect x="3.4" y="9" width="17.2" height="7.6" rx="1.6"/><path d="M6.4 14h11.2v6.4H6.4z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4 7 7M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.4 13.6A8.8 8.8 0 1 1 10.4 3.6a7 7 0 0 0 10 10Z"/></symbol>
+</svg>
+
+<div class="app">
+
+  <!-- ══ SIDEBAR ═════════════════════════════════════════════════════ -->
+  <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+    <div class="brandrow">
+      <span class="logo">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 4.5v12.2a9 9 0 0 0 18 0V4.5" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>
+        <span class="logo-word">DASH</span>
+        <span class="sr">U DASH — New U Life back office</span>
+      </span>
+      <button class="icon-btn drawer-close" id="drawerClose" type="button" aria-label="Close navigation">
+        <svg class="ic ic-18" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+    </div>
+
+    <nav class="menu">
+      <ul class="menu-group">
+        <li><a class="nav-item" href="#"><svg class="ic ic-18" aria-hidden="true"><use href="#i-home"/></svg><span class="grow">Dashboard</span></a></li>
+        <li>
+          <button class="nav-item is-open" type="button" id="ordersToggle" aria-expanded="true" aria-controls="ordersSub">
+            <svg class="ic ic-18" aria-hidden="true"><use href="#i-cart"/></svg>
+            <span class="grow">Orders</span>
+            <span class="nav-count num">6</span>
+            <svg class="ic ic-16 caret" aria-hidden="true"><use href="#i-caret-d"/></svg>
+          </button>
+          <ul class="subnav" id="ordersSub">
+            <li><a class="subnav-item is-active" href="#" aria-current="page">Personal Orders</a></li>
+            <li><a class="subnav-item" href="#">Team Orders</a></li>
+            <li><a class="subnav-item" href="#">Order History</a></li>
+          </ul>
+        </li>
+        <li><a class="nav-item" href="#"><svg class="ic ic-18" aria-hidden="true"><use href="#i-coin"/></svg><span class="grow">Commission</span></a></li>
+        <li><a class="nav-item" href="#"><svg class="ic ic-18" aria-hidden="true"><use href="#i-users"/></svg><span class="grow">Team</span></a></li>
+        <li><a class="nav-item" href="#"><svg class="ic ic-18" aria-hidden="true"><use href="#i-sync"/></svg><span class="grow">Subscriptions</span></a></li>
+        <li><a class="nav-item" href="#"><svg class="ic ic-18" aria-hidden="true"><use href="#i-gift"/></svg><span class="grow">Rewards</span></a></li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-foot">
+      <a class="nav-item" href="#"><svg class="ic ic-18" aria-hidden="true"><use href="#i-help"/></svg><span class="grow">Help &amp; Support</span></a>
+      <a class="nav-item" href="#"><svg class="ic ic-18" aria-hidden="true"><use href="#i-sliders"/></svg><span class="grow">Settings</span></a>
+      <button class="nav-item" type="button" id="themeBtn" aria-pressed="false">
+        <svg class="ic ic-18" aria-hidden="true" id="themeIcon"><use href="#i-moon"/></svg>
+        <span class="grow" id="themeLabel">Dark theme</span>
+      </button>
+    </div>
+  </aside>
+
+  <div class="scrim" id="scrim" hidden></div>
+
+  <!-- ══ MAIN ════════════════════════════════════════════════════════ -->
+  <div class="main">
+
+    <!-- desktop header -->
+    <header class="topbar" id="topbar">
+      <label class="search">
+        <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+        <span class="sr">Search the back office</span>
+        <input type="search" placeholder="Search orders, products, distributors">
+      </label>
+      <div class="topbar-right">
+        <button class="icon-btn" type="button" aria-label="Notifications, 3 unread">
+          <svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg>
+          <span class="dot"></span>
+        </button>
+        <button class="userchip" type="button">
+          <span class="avatar"><span>MH</span></span>
+          <span class="userchip-txt">
+            <span class="userchip-name">Matt Hutka</span>
+            <span class="userchip-rank">Diamond Ambassador</span>
+          </span>
+          <svg class="ic ic-16" aria-hidden="true"><use href="#i-caret-r"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- mobile app bar -->
+    <header class="appbar" id="appbar">
+      <button class="icon-btn" type="button" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">
+        <svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg>
+      </button>
+      <button class="icon-btn" type="button" id="mBack" aria-label="Go back" hidden>
+        <svg class="ic" aria-hidden="true"><use href="#i-arrow-l"/></svg>
+      </button>
+
+      <div class="appbar-mid">
+        <span class="logo" id="mLogo">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 4.5v12.2a9 9 0 0 0 18 0V4.5" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>
+          <span class="logo-word">DASH</span>
+        </span>
+        <span class="appbar-title" id="mTitle" hidden></span>
+      </div>
+
+      <div class="appbar-end" id="mEndDefault">
+        <button class="icon-btn" type="button" aria-label="Notifications, 3 unread">
+          <svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg>
+          <span class="dot"></span>
+        </button>
+        <span class="avatar"><span>MH</span></span>
+      </div>
+      <div class="appbar-end" id="mEndShare" hidden>
+        <button class="icon-btn" type="button" aria-label="Share this order">
+          <svg class="ic" aria-hidden="true"><use href="#i-share"/></svg>
+        </button>
+      </div>
+      <div class="appbar-spacer" id="mEndSpacer" hidden></div>
+    </header>
+
+    <main class="content">
+      <div class="wrap">
+
+        <!-- ══════════════════ VIEW 1 — ORDERS LIST ══════════════════ -->
+        <section class="view is-in" id="view-list" aria-labelledby="listTitle" tabindex="-1">
+          <div class="page-head">
+            <h1 class="page-title" id="listTitle">Personal Orders</h1>
+            <p class="page-sub">Manage and track your orders</p>
+          </div>
+
+          <div class="tabs" role="tablist" aria-label="Filter orders by status" id="tabs">
+            <button class="tab" role="tab" type="button" data-filter="all" aria-selected="true">All Orders</button>
+            <button class="tab" role="tab" type="button" data-filter="Pending" aria-selected="false">Pending</button>
+            <button class="tab" role="tab" type="button" data-filter="Processing" aria-selected="false">Processing</button>
+            <button class="tab" role="tab" type="button" data-filter="Shipped" aria-selected="false">Shipped</button>
+            <button class="tab" role="tab" type="button" data-filter="Delivered" aria-selected="false">Delivered</button>
+            <button class="tab" role="tab" type="button" data-filter="Cancelled" aria-selected="false">Cancelled</button>
+          </div>
+
+          <div class="chips" role="tablist" aria-label="Filter orders by status" id="chips">
+            <button class="chip" role="tab" type="button" data-filter="all" aria-selected="true">All Orders</button>
+            <button class="chip" role="tab" type="button" data-filter="Pending" aria-selected="false">Pending</button>
+            <button class="chip" role="tab" type="button" data-filter="Processing" aria-selected="false">Processing</button>
+            <button class="chip" role="tab" type="button" data-filter="Shipped" aria-selected="false">Shipped</button>
+            <button class="chip" role="tab" type="button" data-filter="Delivered" aria-selected="false">Delivered</button>
+            <button class="chip" role="tab" type="button" data-filter="Cancelled" aria-selected="false">Cancelled</button>
+          </div>
+
+          <div class="toolbar">
+            <label class="field">
+              <svg class="ic ic-18" aria-hidden="true"><use href="#i-search"/></svg>
+              <span class="sr">Search your orders</span>
+              <input type="search" id="orderSearch" placeholder="Search by order number or product">
+            </label>
+            <button class="btn btn-md btn-primary" type="button">
+              <svg class="ic ic-18" aria-hidden="true"><use href="#i-plus"/></svg>
+              Place New Order
+            </button>
+          </div>
+
+          <!-- desktop table -->
+          <div class="panel">
+            <div class="tbl-scroll">
+              <table class="tbl">
+                <caption class="sr">Your personal orders</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Order #</th>
+                    <th scope="col">Date</th>
+                    <th scope="col">Product</th>
+                    <th scope="col">Status</th>
+                    <th scope="col" class="t-right">Total</th>
+                    <th scope="col" class="t-action">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="ordersBody"></tbody>
+              </table>
+            </div>
+            <div id="ordersEmpty" hidden>
+              <div class="empty">
+                <span class="empty-tile"><svg class="ic ic-24" aria-hidden="true"><use href="#i-receipt"/></svg></span>
+                <h3>No orders in this status</h3>
+                <p>Orders move through this stage as they are processed. Try another filter to see your full history.</p>
+              </div>
+            </div>
+            <div class="pager" id="pager">
+              <span class="pager-info num" id="pagerInfo">1 – 6 of 271 items</span>
+              <div class="pager-btns">
+                <button class="pg" type="button" disabled aria-label="Previous page"><svg class="ic ic-16" aria-hidden="true"><use href="#i-caret-l"/></svg></button>
+                <button class="pg" type="button" aria-current="page">1</button>
+                <button class="pg" type="button">2</button>
+                <button class="pg" type="button">3</button>
+                <button class="pg" type="button">4</button>
+                <button class="pg" type="button" aria-label="Next page"><svg class="ic ic-16" aria-hidden="true"><use href="#i-caret-r"/></svg></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- mobile cards -->
+          <div class="ocards" id="ordersCards"></div>
+          <div class="card ocards-empty" id="ordersCardsEmpty">
+            <div class="empty">
+              <span class="empty-tile"><svg class="ic ic-24" aria-hidden="true"><use href="#i-receipt"/></svg></span>
+              <h3>No orders in this status</h3>
+              <p>Try another filter to see your full order history.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ══════════════════ VIEW 2 — ORDER DETAIL ═════════════════ -->
+        <section class="view" id="view-detail" aria-labelledby="detailTitle" tabindex="-1" hidden>
+          <nav class="crumbs" aria-label="Breadcrumb">
+            <button type="button" data-go="list">Personal Orders</button>
+            <span class="sep" aria-hidden="true"><svg class="ic ic-12"><use href="#i-caret-r"/></svg></span>
+            <span class="cur num" id="crumbOrder">Order #5371380</span>
+          </nav>
+
+          <div class="detail-head">
+            <button class="back-btn" type="button" data-go="list" aria-label="Back to Personal Orders">
+              <svg class="ic ic-18" aria-hidden="true"><use href="#i-arrow-l"/></svg>
+            </button>
+            <div class="grow">
+              <h1 class="detail-title" id="detailTitle">Order #5371380</h1>
+              <div class="detail-meta">
+                <span id="detailDate">Monday, September 14, 2026</span>
+                <span class="dv" aria-hidden="true"></span>
+                <span id="detailShip">Standard Shipping · Estimated 5–8 business days</span>
+              </div>
+            </div>
+            <span class="badge badge-success" id="detailBadge">Delivered</span>
+            <button class="btn btn-sm btn-line no-print hide-mobile" type="button" onclick="window.print()">
+              <svg class="ic ic-16" aria-hidden="true"><use href="#i-printer"/></svg>
+              Print
+            </button>
+          </div>
+
+          <div class="detail-grid">
+            <div class="col-main">
+
+              <!-- Order summary -->
+              <div class="card" id="cardSummary">
+                <div class="card-head"><h2 class="card-title">Order Summary</h2></div>
+                <div class="summary-row">
+                  <span class="thumb thumb-64" aria-hidden="true"><svg class="ic ic-24"><use href="#i-box"/></svg></span>
+                  <div class="grow">
+                    <p class="prod-name" id="sumName">Cleanse Facial Wash</p>
+                    <p class="prod-sub"><span id="sumSku">SKU 10167</span> · Qty <span id="sumQty">1</span> · <span id="sumCv">20.00 CV</span></p>
+                  </div>
+                  <span class="prod-price" id="sumPrice">$32.00</span>
+                </div>
+                <div class="kv" style="margin-top:20px">
+                  <div class="kv-rule"></div>
+                  <div class="kv-row"><span class="kv-k">Subtotal</span><span class="kv-v num" id="sumSubtotal">$32.00</span></div>
+                </div>
+              </div>
+
+              <!-- Payment history -->
+              <div class="card card-flush" id="cardPayments">
+                <div class="card-head" style="padding:20px 20px 0;margin-bottom:16px"><h2 class="card-title">Payment History</h2></div>
+                <div class="tbl-scroll">
+                  <table class="tbl tbl-wide">
+                    <caption class="sr">Payments applied to this order</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Payment Date</th>
+                        <th scope="col">Method</th>
+                        <th scope="col" class="t-right">Amount</th>
+                        <th scope="col">Status</th>
+                      </tr>
+                    </thead>
+                    <tbody id="payBody"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Order items -->
+              <div class="card card-flush" id="cardItems">
+                <div class="card-head" style="padding:20px 20px 0;margin-bottom:8px"><h2 class="card-title">Order Items</h2></div>
+                <div class="items" id="itemsList"></div>
+              </div>
+
+            </div>
+
+            <div class="col-rail">
+
+              <!-- Totals -->
+              <div class="card" id="cardTotals">
+                <div class="card-head"><h2 class="card-title">Order Total</h2></div>
+                <div class="kv">
+                  <div class="kv-row"><span class="kv-k">Sub Total</span><span class="kv-v num" id="tSub">$32.00</span></div>
+                  <div class="kv-row"><span class="kv-k">Commissionable Volume</span><span class="kv-v num" id="tCv">20.00</span></div>
+                  <div class="kv-row"><span class="kv-k">Shipping Total</span><span class="kv-v num" id="tShip">$8.75</span></div>
+                  <div class="kv-row"><span class="kv-k">Tax Total</span><span class="kv-v num" id="tTax">$0.00</span></div>
+                  <div class="kv-rule"></div>
+                  <div class="kv-row kv-total"><span class="kv-k">Grand Total</span><span class="kv-v num" id="tGrand">$40.75</span></div>
+                </div>
+              </div>
+
+              <!-- Ordered by -->
+              <div class="card" id="cardOrderedBy">
+                <div class="card-head"><h2 class="card-title">Ordered By</h2></div>
+                <button class="person" type="button" data-go="profile">
+                  <span class="avatar avatar-40"><span>MH</span></span>
+                  <span class="person-txt">
+                    <span class="person-name">Matt Hutka</span>
+                    <span class="person-sub">D100 · Diamond Ambassador</span>
+                  </span>
+                  <svg class="ic ic-18" aria-hidden="true"><use href="#i-caret-r"/></svg>
+                  <span class="sr">View Matt Hutka's profile</span>
+                </button>
+                <div class="kv">
+                  <div class="kv-row"><span class="kv-k">Email</span><span class="kv-v" style="overflow-wrap:anywhere">matt.baros@newulife.com</span></div>
+                  <div class="kv-row"><span class="kv-k">Phone</span><span class="kv-v num">888-111-11111</span></div>
+                  <div class="kv-row"><span class="kv-k">Order Type</span><span class="kv-v">Personal</span></div>
+                </div>
+              </div>
+
+              <!-- Addresses -->
+              <div class="card" id="cardAddresses">
+                <div class="card-head"><h2 class="card-title">Addresses</h2></div>
+                <div class="addr-grid">
+                  <div class="addr">
+                    <h4>Bill To</h4>
+                    <p>Matt Hutka<br>2627 Pleasant Hill Road<br>Pleasant Hill, CA 94523<br>Contra Costa, USA</p>
+                  </div>
+                  <div class="addr">
+                    <h4>Ship To</h4>
+                    <p>Matt Hutka<br>2627 Pleasant Hill Road<br>Pleasant Hill, CA 94523<br>Contra Costa, USA</p>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+        <!-- ══════════════════ VIEW 3 — PROFILE ══════════════════════ -->
+        <section class="view" id="view-profile" aria-labelledby="profileTitle" tabindex="-1" hidden>
+          <nav class="crumbs" aria-label="Breadcrumb">
+            <button type="button" data-go="list">Personal Orders</button>
+            <span class="sep" aria-hidden="true"><svg class="ic ic-12"><use href="#i-caret-r"/></svg></span>
+            <button type="button" data-go="detail" class="num" id="crumbOrder2">Order #5371380</button>
+            <span class="sep" aria-hidden="true"><svg class="ic ic-12"><use href="#i-caret-r"/></svg></span>
+            <span class="cur">Matt Hutka</span>
+          </nav>
+
+          <div class="detail-head detail-head--slim hide-mobile">
+            <button class="back-btn" type="button" data-go="detail" aria-label="Back to order detail">
+              <svg class="ic ic-18" aria-hidden="true"><use href="#i-arrow-l"/></svg>
+            </button>
+            <button class="btn btn-sm btn-text" type="button" data-go="detail">Back to order</button>
+          </div>
+
+          <div class="hero">
+            <span class="hero-av" aria-hidden="true">MH</span>
+            <div>
+              <h1 class="hero-name" id="profileTitle">Matt Hutka</h1>
+              <p class="hero-sub">Distributor ID D100 · Joined May 7, 2019</p>
+              <div class="hero-badges">
+                <span class="pill-oncolor">Diamond Ambassador</span>
+                <span class="pill-oncolor">Current period: Associate</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="stats">
+            <div class="stat">
+              <div class="stat-top">
+                <span class="stat-tile" aria-hidden="true"><svg class="ic"><use href="#i-receipt"/></svg></span>
+                <span class="stat-k">Total Orders</span>
+              </div>
+              <div>
+                <p class="stat-v">271</p>
+                <p class="stat-d up">+4 this month</p>
+              </div>
+            </div>
+            <div class="stat">
+              <div class="stat-top">
+                <span class="stat-tile" aria-hidden="true"><svg class="ic"><use href="#i-dollar"/></svg></span>
+                <span class="stat-k">Total Spent</span>
+              </div>
+              <div>
+                <p class="stat-v">$18,420.65</p>
+                <p class="stat-d">Lifetime, all orders</p>
+              </div>
+            </div>
+            <div class="stat">
+              <div class="stat-top">
+                <span class="stat-tile" aria-hidden="true"><svg class="ic"><use href="#i-cal"/></svg></span>
+                <span class="stat-k">Active Since</span>
+              </div>
+              <div>
+                <p class="stat-v sm">May 2019</p>
+                <p class="stat-d">7 years, 4 months</p>
+              </div>
+            </div>
+            <div class="stat">
+              <div class="stat-top">
+                <span class="stat-tile" aria-hidden="true"><svg class="ic"><use href="#i-medal"/></svg></span>
+                <span class="stat-k">Rank</span>
+              </div>
+              <div>
+                <p class="stat-v sm">Diamond Ambassador</p>
+                <p class="stat-d">512 in downline</p>
+              </div>
+            </div>
+          </div>
+
+          <h2 class="section-label">Contact information</h2>
+          <div class="card">
+            <div class="info-grid">
+              <div class="info-item">
+                <svg class="ic ic-18" aria-hidden="true"><use href="#i-mail"/></svg>
+                <div><p class="info-k">Email</p><p class="info-v"><a href="mailto:matt.baros@newulife.com">matt.baros@newulife.com</a></p></div>
+              </div>
+              <div class="info-item">
+                <svg class="ic ic-18" aria-hidden="true"><use href="#i-phone"/></svg>
+                <div><p class="info-k">Phone</p><p class="info-v num">888-111-11111</p></div>
+              </div>
+              <div class="info-item">
+                <svg class="ic ic-18" aria-hidden="true"><use href="#i-pin"/></svg>
+                <div><p class="info-k">Shipping address</p><p class="info-v">2627 Pleasant Hill Road, Pleasant Hill, CA 94523</p></div>
+              </div>
+              <div class="info-item">
+                <svg class="ic ic-18" aria-hidden="true"><use href="#i-truck"/></svg>
+                <div><p class="info-k">Next shipment</p><p class="info-v num">September 25, 2026</p></div>
+              </div>
+              <div class="info-item">
+                <svg class="ic ic-18" aria-hidden="true"><use href="#i-user"/></svg>
+                <div><p class="info-k">Sponsor</p><p class="info-v">Cavedon Company (D100138)</p></div>
+              </div>
+              <div class="info-item">
+                <svg class="ic ic-18" aria-hidden="true"><use href="#i-users"/></svg>
+                <div><p class="info-k">Personally sponsored</p><p class="info-v num">345</p></div>
+              </div>
+            </div>
+          </div>
+
+          <h2 class="section-label">Recent orders</h2>
+          <div class="panel">
+            <div class="tbl-scroll">
+              <table class="tbl">
+                <caption class="sr">Matt Hutka's five most recent orders</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Order #</th>
+                    <th scope="col">Date</th>
+                    <th scope="col">Product</th>
+                    <th scope="col">Status</th>
+                    <th scope="col" class="t-right">Total</th>
+                  </tr>
+                </thead>
+                <tbody id="recentBody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="ocards" id="recentCards" style="margin-top:0"></div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ══ BOTTOM NAV (mobile) ═══════════════════════════════════════ -->
+  <nav class="botnav" aria-label="Primary">
+    <a class="botnav-item" href="#"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>Home</a>
+    <a class="botnav-item" href="#" aria-current="page"><svg class="ic" aria-hidden="true"><use href="#i-cart"/></svg>Orders</a>
+    <a class="botnav-item" href="#"><svg class="ic" aria-hidden="true"><use href="#i-coin"/></svg>Commission</a>
+    <a class="botnav-item" href="#"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg>Team</a>
+    <a class="botnav-item" href="#"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg>Settings</a>
+  </nav>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ── data ──────────────────────────────────────────────────────── */
+  var ORDERS = [
+    { id:"5371380", date:"Sep 14, 2026", dateLong:"Monday, September 14, 2026", product:"Cleanse Facial Wash", sku:"10167",
+      qty:1, price:32.00, cv:20.00, status:"Delivered", shipping:8.75, tax:0, subtotal:32.00, total:40.75,
+      shipMethod:"Standard Shipping · Estimated 5–8 business days",
+      payments:[{date:"Sep 14, 2026", method:"Credit Card •••• 1111", amount:40.75, status:"Posted"}] },
+
+    { id:"5367423", date:"Sep 11, 2026", dateLong:"Friday, September 11, 2026", product:"Intense Revive ADV Serum", sku:"10412",
+      qty:1, price:152.00, cv:95.00, status:"Processing", shipping:12.75, tax:0, subtotal:152.00, total:164.75,
+      shipMethod:"Standard Shipping · Estimated 5–8 business days",
+      payments:[{date:"Sep 11, 2026", method:"Credit Card •••• 1111", amount:164.75, status:"Posted"}] },
+
+    { id:"5366366", date:"Sep 10, 2026", dateLong:"Thursday, September 10, 2026", product:"Cleanse Facial Wash", sku:"10167",
+      qty:1, price:32.00, cv:20.00, status:"Shipped", shipping:8.75, tax:0, subtotal:32.00, total:40.75,
+      shipMethod:"Standard Shipping · Estimated 5–8 business days",
+      payments:[{date:"Sep 10, 2026", method:"Credit Card •••• 1111", amount:40.75, status:"Posted"}] },
+
+    { id:"5359150", date:"Aug 31, 2026", dateLong:"Monday, August 31, 2026", product:"Intense Revive ADV Serum", sku:"10412",
+      qty:1, price:62.50, cv:41.25, status:"Delivered", shipping:8.75, tax:0, subtotal:62.50, total:71.25,
+      shipMethod:"Standard Shipping · Estimated 5–8 business days",
+      payments:[{date:"Aug 31, 2026", method:"Credit Card •••• 1111", amount:71.25, status:"Posted"}] },
+
+    { id:"5351884", date:"Aug 19, 2026", dateLong:"Wednesday, August 19, 2026", product:"Rose & Cala Essentials", sku:"10820",
+      qty:1, price:117.00, cv:73.00, status:"Pending", shipping:12.75, tax:0, subtotal:117.00, total:129.75,
+      shipMethod:"Standard Shipping · Awaiting payment authorization",
+      payments:[{date:"Aug 19, 2026", method:"Credit Card •••• 1111", amount:129.75, status:"Pending"}] },
+
+    { id:"5341219", date:"Aug 5, 2026", dateLong:"Wednesday, August 5, 2026", product:"SomaDerm & SomaSlim Package", sku:"10945",
+      qty:1, price:191.98, cv:120.00, status:"Delivered", shipping:12.75, tax:0, subtotal:191.98, total:204.73,
+      shipMethod:"Standard Shipping · Estimated 5–8 business days",
+      payments:[{date:"Aug 5, 2026", method:"Credit Card •••• 1111", amount:204.73, status:"Posted"}] }
+  ];
+
+  var BADGE = {
+    Delivered:"badge-success",
+    Processing:"badge-info",
+    Shipped:"badge-yellow",
+    Pending:"badge-neutral",
+    Cancelled:"badge-error"
+  };
+
+  /* ── helpers ───────────────────────────────────────────────────── */
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function money(n) { return "$" + n.toLocaleString("en-US", { minimumFractionDigits:2, maximumFractionDigits:2 }); }
+  function vol(n) { return n.toLocaleString("en-US", { minimumFractionDigits:2, maximumFractionDigits:2 }); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]; }); }
+  function badge(status) { return '<span class="badge ' + BADGE[status] + '">' + esc(status) + "</span>"; }
+  function boxIcon(cls) { return '<span class="thumb ' + (cls || "") + '" aria-hidden="true"><svg class="ic ic-18"><use href="#i-box"/></svg></span>'; }
+
+  /* ── render: orders list ───────────────────────────────────────── */
+  var ordersBody   = $("#ordersBody");
+  var ordersCards  = $("#ordersCards");
+  var ordersEmpty  = $("#ordersEmpty");
+  var cardsEmpty   = $("#ordersCardsEmpty");
+  var pager        = $("#pager");
+  var pagerInfo    = $("#pagerInfo");
+
+  function rowHtml(o) {
+    return '' +
+      '<tr data-id="' + o.id + '">' +
+        '<td class="t-strong num">#' + o.id + "</td>" +
+        '<td class="num">' + esc(o.date) + "</td>" +
+        "<td>" +
+          '<span class="cell-prod">' + boxIcon() +
+            '<span class="nm"><span class="t-strong">' + esc(o.product) + "</span>" +
+            '<span class="sku num">SKU ' + esc(o.sku) + " · Qty " + o.qty + "</span></span>" +
+          "</span>" +
+        "</td>" +
+        "<td>" + badge(o.status) + "</td>" +
+        '<td class="t-right t-strong num">' + money(o.total) + "</td>" +
+        '<td class="t-action"><button class="btn btn-sm btn-line" type="button" data-detail="' + o.id + '">View Details</button></td>' +
+      "</tr>";
+  }
+
+  function cardHtml(o) {
+    return '' +
+      '<article class="ocard" data-id="' + o.id + '">' +
+        '<div class="ocard-top"><span class="ocard-id">#' + o.id + '</span><span class="ocard-date">' + esc(o.date) + "</span></div>" +
+        '<div class="ocard-body">' + boxIcon() +
+          '<div><p class="ocard-prod">' + esc(o.product) + '</p><p class="ocard-sku num">SKU ' + esc(o.sku) + " · Qty " + o.qty + "</p></div>" +
+        "</div>" +
+        '<div class="ocard-meta">' + badge(o.status) + '<span class="ocard-total">' + money(o.total) + "</span></div>" +
+        '<button class="btn btn-md btn-line btn-full" type="button" data-detail="' + o.id + '">View Details</button>' +
+      "</article>";
+  }
+
+  var filter = "all";
+  var query = "";
+
+  function matches(o) {
+    var okStatus = filter === "all" || o.status === filter;
+    if (!okStatus) return false;
+    if (!query) return true;
+    var q = query.toLowerCase();
+    return o.id.indexOf(q) > -1 || o.product.toLowerCase().indexOf(q) > -1 || o.sku.indexOf(q) > -1;
+  }
+
+  function renderList() {
+    var rows = ORDERS.filter(matches);
+    ordersBody.innerHTML = rows.map(rowHtml).join("");
+    ordersCards.innerHTML = rows.map(cardHtml).join("");
+
+    var none = rows.length === 0;
+    ordersEmpty.hidden = !none;
+    pager.hidden = none;
+    cardsEmpty.classList.toggle("is-shown", none);
+    if (!none) {
+      pagerInfo.textContent = "1 – " + rows.length + " of " + (filter === "all" && !query ? 271 : rows.length) + " items";
+    }
+  }
+
+  /* ── render: recent orders on profile ──────────────────────────── */
+  function renderRecent() {
+    var five = ORDERS.slice(0, 5);
+    $("#recentBody").innerHTML = five.map(function (o) {
+      return '' +
+        "<tr>" +
+          '<td class="t-strong num">#' + o.id + "</td>" +
+          '<td class="num">' + esc(o.date) + "</td>" +
+          "<td>" + esc(o.product) + "</td>" +
+          "<td>" + badge(o.status) + "</td>" +
+          '<td class="t-right t-strong num">' + money(o.total) + "</td>" +
+        "</tr>";
+    }).join("");
+
+    $("#recentCards").innerHTML = five.map(function (o) {
+      return '' +
+        '<article class="ocard">' +
+          '<div class="ocard-top"><span class="ocard-id">#' + o.id + '</span><span class="ocard-date">' + esc(o.date) + "</span></div>" +
+          '<div class="ocard-body">' + boxIcon() + '<div><p class="ocard-prod">' + esc(o.product) + "</p></div></div>" +
+          '<div class="ocard-meta">' + badge(o.status) + '<span class="ocard-total">' + money(o.total) + "</span></div>" +
+        "</article>";
+    }).join("");
+  }
+
+  /* ── render: order detail ──────────────────────────────────────── */
+  var currentOrder = ORDERS[0];
+
+  function renderDetail(o) {
+    currentOrder = o;
+
+    $("#crumbOrder").textContent  = "Order #" + o.id;
+    $("#crumbOrder2").textContent = "Order #" + o.id;
+    $("#detailTitle").textContent = "Order #" + o.id;
+    $("#detailDate").textContent  = o.dateLong;
+    $("#detailShip").textContent  = o.shipMethod;
+
+    var b = $("#detailBadge");
+    b.className = "badge " + BADGE[o.status];
+    b.textContent = o.status;
+
+    $("#sumName").textContent     = o.product;
+    $("#sumSku").textContent      = "SKU " + o.sku;
+    $("#sumQty").textContent      = o.qty;
+    $("#sumCv").textContent       = vol(o.cv) + " CV";
+    $("#sumPrice").textContent    = money(o.price);
+    $("#sumSubtotal").textContent = money(o.subtotal);
+
+    $("#tSub").textContent   = money(o.subtotal);
+    $("#tCv").textContent    = vol(o.cv);
+    $("#tShip").textContent  = money(o.shipping);
+    $("#tTax").textContent   = money(o.tax);
+    $("#tGrand").textContent = money(o.total);
+
+    $("#payBody").innerHTML = o.payments.map(function (p) {
+      return "<tr>" +
+        '<td class="num">' + esc(p.date) + "</td>" +
+        "<td>" + esc(p.method) + "</td>" +
+        '<td class="t-right t-strong num">' + money(p.amount) + "</td>" +
+        "<td>" + '<span class="badge ' + (p.status === "Posted" ? "badge-success" : "badge-neutral") + '">' + esc(p.status) + "</span></td>" +
+      "</tr>";
+    }).join("");
+
+    $("#itemsList").innerHTML =
+      '<div class="item">' + boxIcon("thumb-64") +
+        '<div class="grow">' +
+          '<p class="prod-name">' + esc(o.product) + "</p>" +
+          '<p class="prod-sub num">SKU ' + esc(o.sku) + " · Qty " + o.qty + "</p>" +
+          '<p class="item-vol num"><span>CV ' + vol(o.cv) + "</span><span>Total Volume " + vol(o.cv * o.qty) + "</span></p>" +
+        "</div>" +
+        '<span class="prod-price num">' + money(o.price * o.qty) + "</span>" +
+      "</div>";
+  }
+
+  /* ── view router ───────────────────────────────────────────────── */
+  var VIEWS = { list:"view-list", detail:"view-detail", profile:"view-profile" };
+  var TITLES = { list:"Personal Orders", detail:"Order Detail", profile:"Matt Hutka" };
+  var currentView = "list";
+
+  var mBack    = $("#mBack");
+  var menuBtn  = $("#menuBtn");
+  var mLogo    = $("#mLogo");
+  var mTitle   = $("#mTitle");
+  var mEndDef  = $("#mEndDefault");
+  var mEndShr  = $("#mEndShare");
+  var mEndSpc  = $("#mEndSpacer");
+
+  function syncAppbar(name) {
+    var isList = name === "list";
+    menuBtn.hidden = !isList;
+    mBack.hidden   = isList;
+    mLogo.hidden   = !isList;
+    mTitle.hidden  = isList;
+    mTitle.textContent = TITLES[name];
+    mEndDef.hidden = !isList;
+    mEndShr.hidden = name !== "detail";
+    mEndSpc.hidden = name !== "profile";
+    mBack.setAttribute("aria-label", name === "detail" ? "Back to Personal Orders" : "Back to order detail");
+  }
+
+  function show(name) {
+    if (name === currentView) return;
+    var from = document.getElementById(VIEWS[currentView]);
+    var to   = document.getElementById(VIEWS[name]);
+
+    from.classList.remove("is-in");
+    from.hidden = true;
+
+    to.hidden = false;
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { to.classList.add("is-in"); });
+    });
+
+    currentView = name;
+    syncAppbar(name);
+    window.scrollTo({ top:0, behavior:"auto" });
+    to.focus({ preventScroll:true });
+  }
+
+  /* ── events ────────────────────────────────────────────────────── */
+  document.addEventListener("click", function (e) {
+    var open = e.target.closest("[data-detail]");
+    if (open) {
+      var o = ORDERS.filter(function (x) { return x.id === open.getAttribute("data-detail"); })[0];
+      if (o) { renderDetail(o); show("detail"); }
+      return;
+    }
+    var go = e.target.closest("[data-go]");
+    if (go) { show(go.getAttribute("data-go")); }
+  });
+
+  // back button in the mobile app bar
+  mBack.addEventListener("click", function () {
+    show(currentView === "profile" ? "detail" : "list");
+  });
+
+  // filter tabs + chips stay in sync
+  function setFilter(value) {
+    filter = value;
+    $$("#tabs .tab, #chips .chip").forEach(function (el) {
+      el.setAttribute("aria-selected", el.getAttribute("data-filter") === value ? "true" : "false");
+    });
+    renderList();
+  }
+  $$("#tabs .tab, #chips .chip").forEach(function (el) {
+    el.addEventListener("click", function () { setFilter(el.getAttribute("data-filter")); });
+  });
+
+  $("#orderSearch").addEventListener("input", function (e) {
+    query = e.target.value.trim();
+    renderList();
+  });
+
+  // orders group expand / collapse
+  var ordersToggle = $("#ordersToggle");
+  var ordersSub = $("#ordersSub");
+  ordersToggle.addEventListener("click", function () {
+    var open = ordersToggle.getAttribute("aria-expanded") === "true";
+    ordersToggle.setAttribute("aria-expanded", String(!open));
+    ordersToggle.classList.toggle("is-open", !open);
+    ordersSub.hidden = open;
+  });
+
+  // mobile drawer
+  var sidebar = $("#sidebar");
+  var scrim = $("#scrim");
+  function setDrawer(open) {
+    sidebar.classList.toggle("is-open", open);
+    scrim.hidden = false;
+    scrim.classList.toggle("is-open", open);
+    menuBtn.setAttribute("aria-expanded", String(open));
+    document.body.style.overflow = open ? "hidden" : "";
+    if (open) { $(".drawer-close").focus(); } else { menuBtn.focus(); }
+  }
+  menuBtn.addEventListener("click", function () { setDrawer(true); });
+  $("#drawerClose").addEventListener("click", function () { setDrawer(false); });
+  scrim.addEventListener("click", function () { setDrawer(false); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && sidebar.classList.contains("is-open")) setDrawer(false);
+  });
+  $$("#sidebar a").forEach(function (a) {
+    a.addEventListener("click", function () {
+      if (window.matchMedia("(max-width: 959px)").matches) setDrawer(false);
+    });
+  });
+
+  // sticky header shadow
+  var topbar = $("#topbar");
+  var appbar = $("#appbar");
+  function onScroll() {
+    var stuck = window.scrollY > 4;
+    topbar.classList.toggle("is-stuck", stuck);
+    appbar.classList.toggle("is-stuck", stuck);
+  }
+  window.addEventListener("scroll", onScroll, { passive:true });
+
+  // theme toggle
+  var themeBtn = $("#themeBtn");
+  var themeIcon = $("#themeIcon");
+  var themeLabel = $("#themeLabel");
+  function applyTheme(mode) {
+    if (mode) { document.documentElement.setAttribute("data-theme", mode); }
+    else { document.documentElement.removeAttribute("data-theme"); }
+    var dark = mode === "dark" ||
+      (!mode && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    themeIcon.firstElementChild.setAttribute("href", dark ? "#i-sun" : "#i-moon");
+    themeLabel.textContent = dark ? "Light theme" : "Dark theme";
+    themeBtn.setAttribute("aria-pressed", String(dark));
+  }
+  var stored = null;
+  try { stored = localStorage.getItem("nf-theme"); } catch (err) { stored = null; }
+  applyTheme(stored);
+  themeBtn.addEventListener("click", function () {
+    var dark = document.documentElement.getAttribute("data-theme") === "dark" ||
+      (!document.documentElement.getAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    var next = dark ? "light" : "dark";
+    applyTheme(next);
+    try { localStorage.setItem("nf-theme", next); } catch (err) { /* storage unavailable */ }
+  });
+
+  /* ── boot ──────────────────────────────────────────────────────── */
+  renderList();
+  renderRecent();
+  renderDetail(ORDERS[0]);
+  syncAppbar("list");
+  onScroll();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;800&display=swap" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/bold/style.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css" />
+<style>
+  body { margin:0; background:#F8FAFC; font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif; -webkit-font-smoothing:antialiased; }
+  * { box-sizing:border-box; }
+  a { color:#0F60F4; text-decoration:none; }
+  a:hover { color:#0B50DB; }
+  input, button { font-family:inherit; }
+  /* Horizontal rails: momentum scrolling, no visible scrollbar. */
+  .nul-rail { overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; scroll-snap-type:x proximity; }
+  .nul-rail::-webkit-scrollbar { display:none; }
+  .nul-snap { scroll-snap-align:start; }
+</style>
+</helmet>
+
+<div style="width:100%;max-width:430px;margin:0 auto;min-height:100vh;background:#F8FAFC;color:#111729;position:relative;">
+
+  <header style="position:sticky;top:0;z-index:40;background:rgba(255,255,255,0.94);backdrop-filter:blur(12px);border-bottom:1px solid #E3E8EF;">
+    <div style="height:56px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;">
+      <div style="display:flex;align-items:center;gap:4px;min-width:0;">
+        <div onClick="{{ openNav }}" style="width:44px;height:44px;margin-left:-10px;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;" style-active="background:#F1F4F8;"><i class="ph ph-squares-four" style="font-size:24px;color:#364153;line-height:1;"></i></div>
+        <span style="display:flex;align-items:center;gap:7px;min-width:0;">
+          <img src="assets/newulife-logomark-plain.svg" alt="New U Life" style="display:block;height:24px;width:auto;flex-shrink:0;" />
+          <span style="display:flex;flex-direction:column;gap:1px;min-width:0;">
+            <span style="font-weight:800;font-size:15px;line-height:1;color:#111729;letter-spacing:-0.01em;">DASH</span>
+            <span style="font-weight:500;font-size:9px;line-height:1;color:#97A3B6;letter-spacing:0.04em;">New U Life</span>
+          </span>
+        </span>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <div onClick="{{ toggleSearch }}" style="width:44px;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;" style-active="background:#F1F4F8;"><i class="ph ph-magnifying-glass" style="font-size:22px;color:#364153;line-height:1;"></i></div>
+        <div style="position:relative;width:44px;height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;" style-active="background:#F1F4F8;"><i class="ph ph-bell-simple" style="font-size:22px;color:#364153;line-height:1;"></i><span style="position:absolute;top:10px;right:11px;width:8px;height:8px;border-radius:999px;background:#F15B50;box-shadow:0 0 0 2px #FFFFFF;"></span></div>
+        <div style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;"><span style="{{ headerAvatarStyle }}">{{ headerAvatarContent }}</span></div>
+      </div>
+    </div>
+    <sc-if value="{{ searchOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:0 16px 12px;display:flex;flex-direction:column;gap:8px;">
+        <div style="height:44px;border-radius:8px;background:#F1F4F8;padding:0 12px;display:flex;align-items:center;gap:10px;">
+          <i class="ph ph-magnifying-glass" style="font-size:20px;color:#677489;line-height:1;flex-shrink:0;"></i>
+          <input value="{{ search }}" onChange="{{ setSearch }}" placeholder="Name or distributor ID" style="flex:1 1 auto;min-width:0;border:none;outline:none;background:transparent;font-weight:500;font-size:16px;line-height:1.4;color:#111729;" />
+          <sc-if value="{{ hasSearch }}" hint-placeholder-val="{{ false }}"><span onClick="{{ clearSearch }}" style="width:44px;height:44px;margin-right:-12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer;"><i class="ph ph-x-circle" style="font-size:20px;color:#97A3B6;line-height:1;"></i></span></sc-if>
+        </div>
+        <sc-if value="{{ hasSearch }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-direction:column;gap:2px;">
+            <sc-for list="{{ searchResults }}" as="s" hint-placeholder-count="3">
+              <div style="min-height:56px;border-radius:8px;padding:8px 10px;display:flex;align-items:center;gap:12px;cursor:pointer;" style-active="background:#F1F4F8;">
+                <span style="{{ s.avatarStyle }}">{{ s.initials }}</span>
+                <span style="display:flex;flex-direction:column;flex:1 1 auto;min-width:0;"><span style="font-weight:600;font-size:14px;line-height:1.4;color:#111729;">{{ s.name }}</span><span style="font-weight:400;font-size:12px;line-height:1.4;color:#677489;">{{ s.meta }}</span></span>
+                <i class="ph ph-caret-right" style="font-size:16px;color:#CDD5E0;line-height:1;flex-shrink:0;"></i>
+              </div>
+            </sc-for>
+            <sc-if value="{{ searchEmpty }}" hint-placeholder-val="{{ false }}">
+              <div style="padding:16px 10px;"><span style="font-weight:400;font-size:13px;line-height:1.5;color:#677489;">No distributors match that. Try a full ID or part of a name.</span></div>
+            </sc-if>
+          </div>
+        </sc-if>
+      </div>
+    </sc-if>
+  </header>
+
+  <main style="padding:16px 16px 96px;display:flex;flex-direction:column;gap:16px;">
+
+    <div style="border-radius:16px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8EF, 0 1px 3px 0 rgba(12,17,28,0.04), 0 1px 2px 0 rgba(12,17,28,0.05);padding:16px;display:flex;flex-direction:column;gap:14px;">
+      <div style="display:flex;align-items:center;gap:14px;">
+        <div style="position:relative;width:56px;height:56px;flex-shrink:0;">
+          <span style="{{ profileAvatarStyle }}">{{ profileAvatarContent }}</span>
+          <label style="position:absolute;right:-12px;bottom:-12px;width:44px;height:44px;display:flex;align-items:flex-end;justify-content:flex-end;padding:10px;cursor:pointer;">
+            <span style="width:24px;height:24px;border-radius:999px;background:#0F60F4;box-shadow:0 0 0 2px #FFFFFF;display:flex;align-items:center;justify-content:center;"><i class="ph ph-camera" style="font-size:13px;color:#FFFFFF;line-height:1;"></i></span>
+            <input type="file" accept="image/*" onChange="{{ onPhoto }}" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;" />
+          </label>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:4px;min-width:0;flex:1 1 auto;">
+          <span style="font-weight:600;font-size:20px;line-height:1.3;color:#111729;">{{ repName }}</span>
+          <span style="display:flex;align-items:center;gap:4px;min-height:36px;margin-bottom:-8px;">
+            <span style="font-weight:400;font-size:12px;line-height:1.4;color:#677489;font-variant-numeric:tabular-nums;">ID 4468120</span>
+            <span onClick="{{ copyId }}" style="align-self:stretch;display:inline-flex;align-items:center;min-height:36px;padding:0 10px 8px;font-weight:500;font-size:12px;line-height:1.4;color:#0F60F4;cursor:pointer;">Copy</span>
+          </span>
+        </div>
+      </div>
+      <span style="display:inline-flex;align-self:flex-start;align-items:center;gap:6px;height:28px;padding:2px 10px;border-radius:999px;background:#DCFFF1;"><span style="width:6px;height:6px;border-radius:999px;background:#2ABB7F;"></span><span style="font-weight:500;font-size:12px;line-height:1.4;color:#22A06B;">Active &amp; binary qualified</span></span>
+      <div class="nul-rail" style="display:flex;gap:8px;margin:0 -16px;padding:0 16px;">
+        <sc-for list="{{ rankChips }}" as="rc" hint-placeholder-count="3">
+          <div class="nul-snap" style="flex:0 0 auto;min-width:148px;border-radius:8px;background:#F8FAFC;box-shadow:inset 0 0 0 1px #E3E8EF;padding:10px 12px;display:flex;flex-direction:column;gap:3px;">
+            <span style="font-weight:400;font-size:11px;line-height:1.4;color:#677489;">{{ rc.label }}</span>
+            <span style="display:flex;align-items:center;gap:5px;"><i class="{{ rc.iconClass }}" style="{{ rc.iconStyle }}"></i><span style="font-weight:600;font-size:14px;line-height:1.4;color:#111729;white-space:nowrap;">{{ rc.value }}</span></span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <sc-if value="{{ promoOpen }}" hint-placeholder-val="{{ true }}">
+      <div style="position:relative;border-radius:16px;overflow:hidden;box-shadow:inset 0 0 0 1px #E3E8EF, 0 1px 3px 0 rgba(12,17,28,0.04);min-height:260px;display:flex;flex-direction:column;justify-content:flex-end;">
+        <div style="{{ promoImageStyle }}"></div>
+        <div style="position:absolute;inset:0;background:linear-gradient(180deg, rgba(0,52,96,0.15) 0%, rgba(0,52,96,0.55) 42%, rgba(0,52,96,0.95) 100%);"></div>
+        <div style="position:relative;z-index:1;padding:16px;display:flex;flex-direction:column;gap:10px;">
+          <span style="display:inline-flex;align-self:flex-start;align-items:center;gap:5px;height:24px;padding:2px 9px;border-radius:999px;background:rgba(255,255,255,0.2);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.3);">
+            <i class="{{ promoIconClass }}" style="font-size:13px;color:#FFFFFF;line-height:1;"></i>
+            <span style="font-weight:600;font-size:10px;line-height:1.4;color:#FFFFFF;letter-spacing:0.05em;text-transform:uppercase;">{{ promoTag }}</span>
+          </span>
+          <span style="font-weight:600;font-size:20px;line-height:1.25;color:#FFFFFF;text-wrap:pretty;">{{ promoTitle }}</span>
+          <span style="font-weight:400;font-size:13px;line-height:1.55;color:rgba(255,255,255,0.88);text-wrap:pretty;">{{ promoBody }}</span>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:4px;">
+            <div style="display:inline-flex;height:44px;align-items:center;gap:4px;padding:0 16px;border-radius:8px;background:#FFFFFF;cursor:pointer;"><span style="font-weight:600;font-size:14px;line-height:1.4;color:#003460;">{{ promoCta }}</span><i class="ph ph-arrow-up-right" style="font-size:18px;color:#003460;line-height:1;"></i></div>
+            <div style="display:flex;align-items:center;gap:0;margin:-14px -8px -14px 0;">
+              <sc-for list="{{ promoDots }}" as="d" hint-placeholder-count="3">
+                <span onClick="{{ d.go }}" style="flex:0 0 auto;width:44px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;"><span style="{{ d.style }}"></span></span>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+        <span onClick="{{ closePromo }}" style="position:absolute;top:4px;right:4px;z-index:2;width:44px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;"><i class="ph ph-x" style="font-size:20px;color:#FFFFFF;line-height:1;opacity:0.85;"></i></span>
+      </div>
+    </sc-if>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <span style="font-weight:600;font-size:14px;line-height:1.4;color:#111729;padding:0 2px;">Quick links</span>
+      <div class="nul-rail" style="display:flex;gap:8px;padding:0 2px 2px;">
+        <sc-for list="{{ quickLinks }}" as="q" hint-placeholder-count="9">
+          <div onClick="{{ q.go }}" style="width:96px;flex-shrink:0;min-height:92px;border-radius:12px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8EF;padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;" style-active="background:#F8FAFC;">
+            <span style="{{ q.tileStyle }}"><i class="{{ q.iconClass }}" style="{{ q.iconStyle }}"></i></span>
+            <span style="font-weight:600;font-size:11px;line-height:1.35;color:#111729;text-align:center;text-wrap:pretty;">{{ q.label }}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+
+    <div style="position:relative;overflow:hidden;border-radius:16px;background:#1174C6;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.2);padding:16px;display:flex;flex-direction:column;gap:16px;">
+      <div style="position:absolute;right:-90px;top:-120px;width:340px;height:260px;border-radius:999px;background:linear-gradient(265.9deg, rgba(255,255,255,0) 31.49%, rgba(255,255,255,0.2) 99.86%);pointer-events:none;"></div>
+      <div style="position:relative;display:flex;flex-direction:column;gap:4px;">
+        <span style="font-weight:500;font-size:13px;line-height:1.4;color:rgba(255,255,255,0.85);">This week's team commission</span>
+        <span style="font-weight:600;font-size:32px;line-height:1.15;color:#FFFFFF;font-variant-numeric:tabular-nums;">{{ cycleEarnings }}</span>
+        <span style="font-weight:400;font-size:12px;line-height:1.4;color:rgba(255,255,255,0.85);">{{ cycleCountLabel }}</span>
+      </div>
+
+      <div style="position:relative;border-radius:10px;background:rgba(255,255,255,0.15);box-shadow:inset 0 0 0 1px rgba(255,255,255,0.24);padding:12px;display:flex;align-items:flex-start;gap:10px;">
+        <i class="ph ph-target" style="font-size:20px;color:#FFFFFF;line-height:1.3;flex-shrink:0;"></i>
+        <span style="display:flex;flex-direction:column;gap:2px;min-width:0;">
+          <span style="font-weight:600;font-size:14px;line-height:1.4;color:#FFFFFF;text-wrap:pretty;">{{ nextCycleHeadline }}</span>
+          <span style="font-weight:400;font-size:12px;line-height:1.5;color:rgba(255,255,255,0.85);">{{ nextCycleBody }}</span>
+        </span>
+      </div>
+
+      <div style="position:relative;height:1px;background:rgba(255,255,255,0.25);"></div>
+
+      <div style="position:relative;display:flex;flex-direction:column;gap:14px;">
+        <span style="font-weight:400;font-size:11px;line-height:1.4;color:rgba(255,255,255,0.8);">Each cycle takes 600 from the strong leg and 400 from the weak leg</span>
+        <sc-for list="{{ legBars }}" as="lb" hint-placeholder-count="2">
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;">
+              <span style="font-weight:600;font-size:13px;line-height:1.4;color:#FFFFFF;">{{ lb.label }}</span>
+              <span style="font-weight:600;font-size:15px;line-height:1.4;color:#FFFFFF;font-variant-numeric:tabular-nums;">{{ lb.total }}</span>
+            </div>
+            <div style="position:relative;height:24px;border-radius:6px;background:rgba(255,255,255,0.14);overflow:hidden;">
+              <div style="{{ lb.usedStyle }}"></div>
+              <div style="{{ lb.remainderStyle }}"></div>
+            </div>
+            <span style="{{ lb.tagStyle }}">{{ lb.tag }}</span>
+          </div>
+        </sc-for>
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+          <span style="display:flex;align-items:center;gap:5px;"><span style="width:8px;height:8px;border-radius:2px;background:#FFFFFF;"></span><span style="font-weight:400;font-size:11px;line-height:1.4;color:rgba(255,255,255,0.85);">Spent on cycles</span></span>
+          <span style="display:flex;align-items:center;gap:5px;"><span style="width:8px;height:8px;border-radius:2px;background:rgba(255,255,255,0.45);"></span><span style="font-weight:400;font-size:11px;line-height:1.4;color:rgba(255,255,255,0.85);">Carries to next week</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div style="border-radius:16px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8EF, 0 1px 3px 0 rgba(12,17,28,0.04), 0 1px 2px 0 rgba(12,17,28,0.05);padding:16px;display:flex;flex-direction:column;gap:16px;">
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span onClick="{{ rankPrev }}" style="{{ rankPrevStyle }}"><i class="ph ph-caret-left" style="font-size:15px;line-height:1;"></i></span>
+          <span style="display:flex;flex-direction:column;gap:1px;flex:1 1 auto;min-width:0;text-align:center;">
+            <span style="font-weight:600;font-size:16px;line-height:1.3;color:#111729;">Your climb to {{ targetRankName }}</span>
+            <span style="font-weight:400;font-size:11px;line-height:1.4;color:#677489;">Paid as {{ paidRankName }}</span>
+          </span>
+          <span onClick="{{ rankNext }}" style="{{ rankNextStyle }}"><i class="ph ph-caret-right" style="font-size:15px;line-height:1;"></i></span>
+        </div>
+        <span style="font-weight:400;font-size:12px;line-height:1.55;color:#677489;text-wrap:pretty;">Rank follows your <strong style="font-weight:600;color:#364153;">weaker leg</strong> over a rolling five weeks. Only the smaller number counts.</span>
+        <span style="font-weight:500;font-size:11px;line-height:1.4;color:#97A3B6;">{{ lifetimeRankNote }}</span>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div style="display:flex;align-items:baseline;gap:8px;">
+          <span style="font-weight:600;font-size:28px;line-height:1.2;color:#111729;font-variant-numeric:tabular-nums;">{{ weakerRolling }}</span>
+          <span style="font-weight:500;font-size:12px;line-height:1.4;color:#677489;">weaker-leg QV</span>
+        </div>
+        <div style="position:relative;height:10px;border-radius:999px;background:#F1F4F8;overflow:hidden;"><div style="{{ rankFillStyle }}"></div></div>
+        <div style="display:flex;justify-content:space-between;gap:8px;">
+          <span style="font-weight:500;font-size:11px;line-height:1.4;color:#677489;">{{ rankFloorLabel }}</span>
+          <span style="font-weight:600;font-size:11px;line-height:1.4;color:#111729;">{{ rankCeilLabel }}</span>
+        </div>
+        <span style="font-weight:500;font-size:13px;line-height:1.4;color:#F97316;">{{ rankGapLabel }}</span>
+      </div>
+
+      <div style="height:0;border-top:1px dashed #E3E8EF;"></div>
+
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <span style="font-weight:600;font-size:13px;line-height:1.4;color:#111729;">What {{ targetRankName }} needs</span>
+        <sc-for list="{{ rankRequirements }}" as="rq" hint-placeholder-count="3">
+          <div style="display:flex;align-items:flex-start;gap:10px;">
+            <i class="{{ rq.iconClass }}" style="{{ rq.iconStyle }}"></i>
+            <span style="display:flex;flex-direction:column;gap:5px;flex:1 1 auto;min-width:0;">
+              <span style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;">
+                <span style="font-weight:500;font-size:13px;line-height:1.4;color:#364153;text-wrap:pretty;">{{ rq.label }}</span>
+                <span style="{{ rq.valueStyle }}">{{ rq.value }}</span>
+              </span>
+              <span style="height:6px;border-radius:999px;background:#F1F4F8;overflow:hidden;"><span style="{{ rq.fillStyle }}"></span></span>
+            </span>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="border-radius:10px;background:#FFF7ED;box-shadow:inset 0 0 0 1px #FED7AA;padding:12px;display:flex;gap:10px;align-items:flex-start;">
+        <i class="ph ph-lightbulb" style="font-size:18px;color:#F97316;line-height:1.4;flex-shrink:0;"></i>
+        <span style="font-weight:400;font-size:12px;line-height:1.6;color:#364153;text-wrap:pretty;">{{ rankAdvice }}</span>
+      </div>
+
+      <div style="height:0;border-top:1px dashed #E3E8EF;"></div>
+
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <span style="font-weight:600;font-size:13px;line-height:1.4;color:#111729;">Rolling five-week window</span>
+        <div style="display:flex;align-items:flex-end;gap:20px;padding-top:2px;">
+          <sc-for list="{{ legStacks }}" as="ls" hint-placeholder-count="2">
+            <span style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;">
+              <span style="{{ ls.trackStyle }}">
+                <sc-for list="{{ ls.bands }}" as="bd" hint-placeholder-count="5">
+                  <span style="{{ bd.bandStyle }}"><span style="{{ bd.labelStyle }}">{{ bd.label }}</span></span>
+                </sc-for>
+              </span>
+              <span style="display:flex;flex-direction:column;align-items:center;gap:1px;">
+                <span style="{{ ls.totalStyle }}">{{ ls.total }}</span>
+                <span style="{{ ls.nameStyle }}">{{ ls.name }}</span>
+              </span>
+            </span>
+          </sc-for>
+        </div>
+        <span style="font-weight:400;font-size:11px;line-height:1.6;color:#677489;text-wrap:pretty;">{{ stackNote }}</span>
+      </div>
+    </div>
+
+    <div style="border-radius:16px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8EF, 0 1px 3px 0 rgba(12,17,28,0.04), 0 1px 2px 0 rgba(12,17,28,0.05);padding:16px;display:flex;flex-direction:column;gap:14px;">
+      <div style="display:flex;flex-direction:column;gap:2px;">
+        <span style="font-weight:600;font-size:16px;line-height:1.4;color:#111729;">Staying qualified</span>
+        <span style="font-weight:400;font-size:12px;line-height:1.4;color:#677489;">Two thresholds decide if this week pays.</span>
+      </div>
+      <sc-for list="{{ gates }}" as="gt" hint-placeholder-count="3">
+        <div style="display:flex;flex-direction:column;gap:5px;">
+          <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;">
+            <span style="display:flex;align-items:center;gap:6px;min-width:0;"><i class="{{ gt.iconClass }}" style="{{ gt.iconStyle }}"></i><span style="font-weight:500;font-size:13px;line-height:1.4;color:#364153;">{{ gt.label }}</span></span>
+            <span style="{{ gt.valueStyle }}">{{ gt.value }}</span>
+          </div>
+          <span style="height:6px;border-radius:999px;background:#F1F4F8;overflow:hidden;"><span style="{{ gt.fillStyle }}"></span></span>
+        </div>
+      </sc-for>
+      <div style="border-radius:10px;background:#F0FDF4;box-shadow:inset 0 0 0 1px #BAF3DB;padding:12px;display:flex;gap:10px;align-items:flex-start;">
+        <i class="ph ph-check-circle" style="font-size:18px;color:#22A06B;line-height:1.4;flex-shrink:0;"></i>
+        <span style="font-weight:400;font-size:12px;line-height:1.6;color:#364153;">You're clear on every gate. Nothing will flush this week.</span>
+      </div>
+    </div>
+
+
+    <div style="border-radius:16px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8EF, 0 1px 3px 0 rgba(12,17,28,0.04), 0 1px 2px 0 rgba(12,17,28,0.05);overflow:hidden;">
+      <div style="padding:16px 16px 12px;display:flex;flex-direction:column;gap:12px;">
+        <div style="display:flex;flex-direction:column;gap:2px;">
+          <span style="font-weight:600;font-size:16px;line-height:1.4;color:#111729;">Business snapshot</span>
+          <span style="font-weight:400;font-size:12px;line-height:1.4;color:#677489;">{{ compareCaption }}</span>
+        </div>
+        <div class="nul-rail" style="display:flex;gap:6px;margin:0 -16px;padding:0 16px;">
+          <sc-for list="{{ weekChoices }}" as="wc" hint-placeholder-count="6">
+            <div onClick="{{ wc.go }}" style="{{ wc.style }}"><span style="{{ wc.labelStyle }}">{{ wc.label }}</span></div>
+          </sc-for>
+        </div>
+      </div>
+
+      <sc-for list="{{ snapshotGroups }}" as="g" hint-placeholder-count="3">
+        <div style="{{ g.wrapStyle }}">
+          <div onClick="{{ g.toggle }}" style="min-height:56px;padding:14px 16px;display:flex;align-items:center;gap:10px;cursor:pointer;" style-active="background:#F8FAFC;">
+            <i class="{{ g.iconClass }}" style="font-size:18px;color:#0F60F4;line-height:1;flex-shrink:0;"></i>
+            <span style="display:flex;flex-direction:column;gap:1px;flex:1 1 auto;min-width:0;">
+              <span style="font-weight:600;font-size:14px;line-height:1.4;color:#111729;">{{ g.title }}</span>
+              <span style="font-weight:400;font-size:11px;line-height:1.4;color:#677489;">{{ g.subtitle }}</span>
+            </span>
+            <i class="{{ g.caretClass }}" style="font-size:18px;color:#677489;line-height:1;flex-shrink:0;"></i>
+          </div>
+          <sc-if value="{{ g.open }}" hint-placeholder-val="{{ true }}">
+            <div style="padding:0 16px 16px;display:flex;flex-direction:column;gap:8px;">
+              <sc-for list="{{ g.metrics }}" as="m" hint-placeholder-count="4">
+                <div style="border-radius:10px;background:#F8FAFC;box-shadow:inset 0 0 0 1px #E3E8EF;padding:12px;display:flex;flex-direction:column;gap:8px;">
+                  <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;">
+                    <span style="font-weight:400;font-size:12px;line-height:1.4;color:#677489;min-width:0;text-wrap:pretty;">{{ m.label }}</span>
+                    <sc-if value="{{ m.delta }}" hint-placeholder-val="{{ false }}"><span style="{{ m.deltaStyle }}">{{ m.delta }}</span></sc-if>
+                  </div>
+                  <span style="display:flex;align-items:baseline;gap:6px;">
+                    <span style="{{ m.valueStyle }}">{{ m.value }}</span>
+                    <span style="font-weight:400;font-size:11px;line-height:1.4;color:#97A3B6;">{{ m.unit }}</span>
+                  </span>
+                  <sc-if value="{{ m.hasBar }}" hint-placeholder-val="{{ false }}">
+                    <span style="height:6px;border-radius:999px;background:#E3E8EF;overflow:hidden;"><span style="{{ m.fillStyle }}"></span></span>
+                  </sc-if>
+                  <span style="{{ m.meaningStyle }}">{{ m.meaning }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
+      </sc-for>
+
+      <div style="padding:14px 16px;border-top:1px solid #E3E8EF;display:flex;gap:8px;">
+        <div style="flex:1;min-height:44px;border-radius:8px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8EF;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;" style-active="background:#F1F4F8;"><i class="ph ph-arrow-line-left" style="font-size:16px;color:#111729;line-height:1;"></i><span style="font-weight:500;font-size:12px;line-height:1.4;color:#111729;">Left leg</span></div>
+        <div style="flex:1;min-height:44px;border-radius:8px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8EF;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;" style-active="background:#F1F4F8;"><i class="ph ph-arrow-line-right" style="font-size:16px;color:#111729;line-height:1;"></i><span style="font-weight:500;font-size:12px;line-height:1.4;color:#111729;">Right leg</span></div>
+      </div>
+    </div>
+
+    <div style="border-radius:16px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8EF, 0 1px 3px 0 rgba(12,17,28,0.04), 0 1px 2px 0 rgba(12,17,28,0.05);padding:16px;display:flex;flex-direction:column;gap:14px;">
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <span style="font-weight:600;font-size:16px;line-height:1.4;color:#111729;">Team growth</span>
+        <div style="display:flex;padding:2px;gap:2px;border-radius:8px;background:#F1F4F8;">
+          <sc-for list="{{ growthWindows }}" as="gw" hint-placeholder-count="3">
+            <div onClick="{{ gw.go }}" style="{{ gw.style }}"><span style="{{ gw.labelStyle }}">{{ gw.label }}</span></div>
+          </sc-for>
+        </div>
+        <span style="font-weight:400;font-size:11px;line-height:1.4;color:#677489;">{{ growthCaption }}</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <sc-for list="{{ growthStats }}" as="g" hint-placeholder-count="6">
+          <div style="border-radius:10px;background:#F8FAFC;box-shadow:inset 0 0 0 1px #E3E8EF;padding:12px;display:flex;flex-direction:column;gap:6px;">
+            <span style="font-weight:400;font-size:11px;line-height:1.4;color:#677489;text-wrap:pretty;">{{ g.label }}</span>
+            <span style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;">
+              <span style="font-weight:600;font-size:18px;line-height:1.3;color:#111729;font-variant-numeric:tabular-nums;">{{ g.value }}</span>
+              <span style="{{ g.deltaStyle }}">{{ g.delta }}</span>
+            </span>
+            <span style="display:flex;align-items:flex-end;gap:2px;height:20px;">
+              <sc-for list="{{ g.spark }}" as="s" hint-placeholder-count="6">
+                <span style="{{ s.style }}"></span>
+              </sc-for>
+            </span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 2px;">
+        <span style="font-weight:600;font-size:16px;line-height:1.4;color:#111729;">Notifications</span>
+        <span style="display:inline-flex;align-items:center;min-height:44px;margin:-14px -8px;padding:0 8px;font-weight:500;font-size:13px;line-height:1.4;color:#0F60F4;cursor:pointer;">See all</span>
+      </div>
+      <sc-for list="{{ notifications }}" as="n" hint-placeholder-count="3">
+        <div style="border-radius:12px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8EF;padding:14px;display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;align-items:flex-start;gap:10px;">
+            <span style="{{ n.tileStyle }}"><i class="{{ n.iconClass }}" style="{{ n.iconStyle }}"></i></span>
+            <span style="display:flex;flex-direction:column;gap:3px;flex:1 1 auto;min-width:0;">
+              <span style="font-weight:600;font-size:13px;line-height:1.4;color:#111729;text-wrap:pretty;">{{ n.title }}</span>
+              <span style="font-weight:400;font-size:12px;line-height:1.55;color:#677489;text-wrap:pretty;">{{ n.body }}</span>
+              <span style="font-weight:400;font-size:11px;line-height:1.4;color:#97A3B6;">{{ n.when }}</span>
+            </span>
+          </div>
+          <div style="height:1px;background:#F1F4F8;"></div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span style="{{ n.avatarStyle }}">{{ n.initials }}</span>
+            <span style="display:flex;flex-direction:column;flex:1 1 auto;min-width:0;"><span style="font-weight:600;font-size:12px;line-height:1.4;color:#364153;">{{ n.person }}</span><span style="font-weight:400;font-size:11px;line-height:1.4;color:#677489;">{{ n.personMeta }}</span></span>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <div onClick="{{ n.text }}" style="flex:1;min-height:44px;border-radius:8px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8EF;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;" style-active="background:#F1F4F8;"><i class="ph ph-chat-circle-text" style="font-size:17px;color:#364153;line-height:1;"></i><span style="font-weight:500;font-size:12px;line-height:1.4;color:#364153;">Text</span></div>
+            <div onClick="{{ n.email }}" style="flex:1;min-height:44px;border-radius:8px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8EF;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;" style-active="background:#F1F4F8;"><i class="ph ph-envelope" style="font-size:17px;color:#364153;line-height:1;"></i><span style="font-weight:500;font-size:12px;line-height:1.4;color:#364153;">Email</span></div>
+            <div onClick="{{ n.call }}" style="flex:1;min-height:44px;border-radius:8px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8EF;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;" style-active="background:#F1F4F8;"><i class="ph ph-phone" style="font-size:17px;color:#364153;line-height:1;"></i><span style="font-weight:500;font-size:12px;line-height:1.4;color:#364153;">Call</span></div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="border-radius:16px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8EF, 0 1px 3px 0 rgba(12,17,28,0.04), 0 1px 2px 0 rgba(12,17,28,0.05);padding:16px;display:flex;flex-direction:column;gap:14px;">
+      <div style="display:flex;flex-direction:column;gap:2px;">
+        <span style="font-weight:600;font-size:16px;line-height:1.4;color:#111729;">Volume already committed</span>
+        <span style="font-weight:400;font-size:12px;line-height:1.4;color:#677489;">From active subscriptions, next four weeks</span>
+      </div>
+      <div style="border-radius:10px;background:#F8FAFC;box-shadow:inset 0 0 0 1px #E3E8EF;padding:12px;display:flex;flex-direction:column;gap:3px;">
+        <span style="font-weight:400;font-size:11px;line-height:1.4;color:#677489;">If nothing changes, your weaker leg lands at</span>
+        <span style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;">
+          <span style="font-weight:600;font-size:22px;line-height:1.2;color:#111729;font-variant-numeric:tabular-nums;">3,180 QV</span>
+          <span style="font-weight:500;font-size:12px;line-height:1.4;color:#2ABB7F;">≈ 7 cycles · $210</span>
+        </span>
+      </div>
+      <sc-for list="{{ projectedLegs }}" as="pl" hint-placeholder-count="2">
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;">
+            <span style="display:flex;align-items:center;gap:6px;"><i class="{{ pl.iconClass }}" style="font-size:15px;color:#0F60F4;line-height:1;"></i><span style="font-weight:600;font-size:13px;line-height:1.4;color:#111729;">{{ pl.label }}</span></span>
+            <span style="font-weight:600;font-size:15px;line-height:1.4;color:#111729;font-variant-numeric:tabular-nums;">{{ pl.total }}</span>
+          </div>
+          <div style="display:flex;align-items:flex-end;gap:6px;">
+            <sc-for list="{{ pl.weeks }}" as="w" hint-placeholder-count="4">
+              <span style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:4px;">
+                <span style="height:48px;display:flex;flex-direction:column;justify-content:flex-end;"><span style="{{ w.barStyle }}"></span></span>
+                <span style="font-weight:400;font-size:10px;line-height:1.3;color:#97A3B6;text-align:center;">{{ w.label }}</span>
+              </span>
+            </sc-for>
+          </div>
+          <span style="font-weight:400;font-size:11px;line-height:1.5;color:#677489;text-wrap:pretty;">{{ pl.note }}</span>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <div style="display:flex;flex-direction:column;gap:10px;padding:0 2px;">
+        <span style="font-weight:600;font-size:16px;line-height:1.4;color:#111729;">Who's building your legs</span>
+        <div style="display:flex;padding:2px;gap:2px;border-radius:8px;background:#F1F4F8;">
+          <sc-for list="{{ legTabs }}" as="lt" hint-placeholder-count="2">
+            <div onClick="{{ lt.go }}" style="{{ lt.style }}"><span style="{{ lt.labelStyle }}">{{ lt.label }}</span></div>
+          </sc-for>
+        </div>
+      </div>
+      <sc-for list="{{ binaryRows }}" as="b" hint-placeholder-count="6">
+        <div style="border-radius:12px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8EF;padding:14px;display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <span style="{{ b.avatarStyle }}">{{ b.initials }}</span>
+            <span style="display:flex;flex-direction:column;gap:2px;flex:1 1 auto;min-width:0;">
+              <span style="font-weight:600;font-size:14px;line-height:1.4;color:#111729;">{{ b.name }}</span>
+              <span style="font-weight:400;font-size:11px;line-height:1.4;color:#677489;">{{ b.id }} · {{ b.rank }} · Level {{ b.level }}</span>
+            </span>
+            <span style="display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex-shrink:0;">
+              <span style="font-weight:600;font-size:15px;line-height:1.4;color:#111729;font-variant-numeric:tabular-nums;">{{ b.total }}</span>
+              <span style="{{ b.deltaStyle }}">{{ b.delta }}</span>
+            </span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:5px;">
+            <span style="display:flex;height:8px;border-radius:999px;overflow:hidden;background:#F1F4F8;">
+              <span style="{{ b.leftBarStyle }}"></span>
+              <span style="{{ b.rightBarStyle }}"></span>
+            </span>
+            <span style="display:flex;justify-content:space-between;gap:8px;">
+              <span style="font-weight:400;font-size:11px;line-height:1.4;color:#677489;font-variant-numeric:tabular-nums;">Left {{ b.left }}</span>
+              <span style="font-weight:400;font-size:11px;line-height:1.4;color:#677489;font-variant-numeric:tabular-nums;">Right {{ b.right }} <span style="color:#97A3B6;">(was {{ b.lastRight }})</span></span>
+            </span>
+          </div>
+        </div>
+      </sc-for>
+      <div style="min-height:44px;border-radius:8px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8EF;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;" style-active="background:#F1F4F8;"><span style="font-weight:500;font-size:13px;line-height:1.4;color:#0F60F4;">{{ binaryCount }} — open full report</span></div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:0 2px;">
+        <span style="font-weight:600;font-size:16px;line-height:1.4;color:#111729;">Commissions</span>
+        <span style="display:inline-flex;align-items:center;min-height:44px;margin:-14px -8px;padding:0 8px;font-weight:500;font-size:13px;line-height:1.4;color:#0F60F4;cursor:pointer;">All statements</span>
+      </div>
+
+      <div style="border-radius:16px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8EF, 0 1px 3px 0 rgba(12,17,28,0.04), 0 1px 2px 0 rgba(12,17,28,0.05);padding:16px;display:flex;flex-direction:column;gap:14px;">
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px;">
+          <span style="display:flex;flex-direction:column;gap:2px;"><span style="font-weight:600;font-size:13px;line-height:1.4;color:#111729;">Last eight weeks</span><span style="font-weight:400;font-size:11px;line-height:1.4;color:#677489;">288 cycles</span></span>
+          <span style="font-weight:600;font-size:20px;line-height:1.3;color:#111729;font-variant-numeric:tabular-nums;">$8,634</span>
+        </div>
+        <div style="display:flex;align-items:flex-end;gap:4px;">
+          <sc-for list="{{ historyWeeks }}" as="h" hint-placeholder-count="8">
+            <span style="flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:4px;">
+              <span style="height:72px;display:flex;flex-direction:column;justify-content:flex-end;"><span style="{{ h.barStyle }}"></span></span>
+              <span style="font-weight:400;font-size:9px;line-height:1.3;color:#97A3B6;text-align:center;">{{ h.label }}</span>
+            </span>
+          </sc-for>
+        </div>
+        <span style="font-weight:400;font-size:11px;line-height:1.5;color:#677489;">Best week {{ bestWeekLabel }} at {{ bestWeekAmount }}. Four-week average {{ avgWeek }}.</span>
+      </div>
+
+      <sc-for list="{{ commissionRows }}" as="c" hint-placeholder-count="5">
+        <div style="border-radius:12px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8EF;padding:14px;display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
+            <span style="display:flex;flex-direction:column;gap:2px;min-width:0;">
+              <span style="font-weight:600;font-size:13px;line-height:1.4;color:#111729;font-variant-numeric:tabular-nums;">{{ c.range }}</span>
+              <span style="font-weight:400;font-size:11px;line-height:1.4;color:#677489;">Qualifying {{ c.qualifying }} · {{ c.cycles }}</span>
+            </span>
+            <span style="width:44px;height:44px;margin:-11px -11px -11px 0;display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer;"><i class="ph ph-file-text" style="font-size:20px;color:#0F60F4;line-height:1;"></i></span>
+          </div>
+          <div style="height:1px;background:#F1F4F8;"></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+            <span style="display:flex;flex-direction:column;gap:2px;"><span style="font-weight:400;font-size:11px;line-height:1.4;color:#677489;">Commission</span><span style="font-weight:600;font-size:14px;line-height:1.4;color:#364153;font-variant-numeric:tabular-nums;">{{ c.commission }}</span></span>
+            <i class="ph ph-arrow-right" style="font-size:14px;color:#CDD5E0;line-height:1;"></i>
+            <span style="display:flex;flex-direction:column;gap:2px;align-items:flex-end;"><span style="font-weight:400;font-size:11px;line-height:1.4;color:#677489;">Payout</span><span style="{{ c.payoutStyle }}">{{ c.payout }}</span></span>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="border-radius:16px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8EF, 0 1px 3px 0 rgba(12,17,28,0.04), 0 1px 2px 0 rgba(12,17,28,0.05);padding:16px;display:flex;flex-direction:column;gap:14px;">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <i class="ph ph-gift" style="font-size:18px;color:#0F60F4;line-height:1;"></i>
+        <span style="font-weight:600;font-size:16px;line-height:1.4;color:#111729;">New U Rewards</span>
+      </div>
+      <span style="font-weight:400;font-size:12px;line-height:1.5;color:#677489;">18 consecutive months on subscription — 6 to go for Platinum.</span>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div style="position:relative;height:10px;border-radius:999px;background:#F1F4F8;overflow:hidden;"><div style="width:75%;height:100%;border-radius:999px;background:#0F60F4;"></div></div>
+        <div style="display:flex;justify-content:space-between;gap:4px;">
+          <sc-for list="{{ tierMarks }}" as="tm" hint-placeholder-count="4">
+            <span style="display:flex;flex-direction:column;gap:1px;align-items:{{ tm.align }};">
+              <span style="{{ tm.labelStyle }}">{{ tm.label }}</span>
+              <span style="font-weight:400;font-size:9px;line-height:1.3;color:#97A3B6;">{{ tm.months }}</span>
+            </span>
+          </sc-for>
+        </div>
+      </div>
+      <div style="border-radius:10px;background:#F8FAFC;box-shadow:inset 0 0 0 1px #E3E8EF;padding:12px;display:flex;flex-direction:column;gap:8px;">
+        <span style="display:flex;align-items:center;gap:6px;"><i class="ph-fill ph-medal" style="font-size:14px;color:#946F00;line-height:1;"></i><span style="font-weight:600;font-size:12px;line-height:1.4;color:#111729;">Gold — today</span></span>
+        <sc-for list="{{ currentPerks }}" as="p" hint-placeholder-count="3">
+          <span style="display:flex;gap:6px;align-items:flex-start;"><i class="ph ph-check" style="font-size:13px;color:#2ABB7F;line-height:1.6;flex-shrink:0;"></i><span style="font-weight:400;font-size:12px;line-height:1.6;color:#364153;">{{ p }}</span></span>
+        </sc-for>
+      </div>
+      <div style="border-radius:10px;background:#EFF6FF;box-shadow:inset 0 0 0 1px #A0C7E8;padding:12px;display:flex;flex-direction:column;gap:8px;">
+        <span style="display:flex;align-items:center;gap:6px;"><i class="ph ph-lock-simple-open" style="font-size:14px;color:#0F60F4;line-height:1;"></i><span style="font-weight:600;font-size:12px;line-height:1.4;color:#111729;">Platinum — 6 months away</span></span>
+        <sc-for list="{{ nextPerks }}" as="p" hint-placeholder-count="3">
+          <span style="display:flex;gap:6px;align-items:flex-start;"><i class="ph ph-plus" style="font-size:13px;color:#0F60F4;line-height:1.6;flex-shrink:0;"></i><span style="font-weight:400;font-size:12px;line-height:1.6;color:#364153;">{{ p }}</span></span>
+        </sc-for>
+      </div>
+      <div style="min-height:44px;border-radius:8px;background:#0F60F4;box-shadow:inset 0 0 0 1px #0B50DB, inset 0 1.6px 3.2px 0 rgba(255,255,255,0.3), inset 0 -6.4px 12.8px 0 rgba(255,255,255,0.5);display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;"><i class="ph ph-shuffle-angular" style="font-size:17px;color:#FFFFFF;line-height:1;"></i><span style="font-weight:500;font-size:14px;line-height:1.4;color:#FFFFFF;">Manage subscription</span></div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <div style="display:flex;flex-direction:column;gap:10px;padding:0 2px;">
+        <span style="font-weight:600;font-size:16px;line-height:1.4;color:#111729;">Corporate social feeds</span>
+        <div class="nul-rail" style="display:flex;gap:6px;margin:0 -16px;padding:0 16px;">
+          <sc-for list="{{ socials }}" as="s" hint-placeholder-count="5">
+            <div onClick="{{ s.go }}" style="{{ s.style }}"><i class="{{ s.iconClass }}" style="{{ s.iconStyle }}"></i><span style="{{ s.labelStyle }}">{{ s.label }}</span></div>
+          </sc-for>
+        </div>
+      </div>
+      <sc-for list="{{ socialPosts }}" as="p" hint-placeholder-count="3">
+        <div style="border-radius:12px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8EF;overflow:hidden;display:flex;flex-direction:column;">
+          <span style="{{ p.mediaStyle }}">
+            <sc-if value="{{ p.badge }}" hint-placeholder-val="{{ false }}">
+              <span style="position:absolute;left:12px;top:12px;display:inline-flex;align-items:center;height:24px;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,0.92);font-weight:600;font-size:11px;line-height:1.4;color:#111729;">{{ p.badge }}</span>
+            </sc-if>
+            <sc-if value="{{ p.isVideo }}" hint-placeholder-val="{{ false }}">
+              <span style="width:48px;height:48px;border-radius:999px;background:rgba(255,255,255,0.92);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px 0 rgba(0,0,0,0.12);"><i class="ph-fill ph-play" style="font-size:20px;color:#111729;line-height:1;"></i></span>
+            </sc-if>
+          </span>
+          <span style="padding:14px;display:flex;flex-direction:column;gap:10px;">
+            <span style="display:flex;align-items:center;gap:8px;">
+              <span style="width:24px;height:24px;border-radius:999px;background:#EFF6FF;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="{{ activeSocialIcon }}" style="font-size:12px;color:#0F60F4;line-height:1;"></i></span>
+              <span style="font-weight:600;font-size:12px;line-height:1.4;color:#364153;">{{ activeSocialHandle }}</span>
+              <span style="margin-left:auto;font-weight:400;font-size:11px;line-height:1.4;color:#97A3B6;">{{ p.when }}</span>
+            </span>
+            <span style="font-weight:400;font-size:13px;line-height:1.6;color:#364153;text-wrap:pretty;">{{ p.body }}</span>
+            <span style="display:flex;align-items:center;gap:14px;">
+              <span style="display:inline-flex;align-items:center;gap:4px;"><i class="ph ph-heart" style="font-size:14px;color:#97A3B6;line-height:1;"></i><span style="font-weight:400;font-size:11px;line-height:1.4;color:#677489;">{{ p.likes }}</span></span>
+              <span style="display:inline-flex;align-items:center;gap:4px;"><i class="ph ph-chat-circle" style="font-size:14px;color:#97A3B6;line-height:1;"></i><span style="font-weight:400;font-size:11px;line-height:1.4;color:#677489;">{{ p.comments }}</span></span>
+              <span style="margin-left:auto;display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:0 14px;border-radius:8px;box-shadow:inset 0 0 0 1px #E3E8EF;cursor:pointer;"><i class="ph ph-share-network" style="font-size:14px;color:#0F60F4;line-height:1;"></i><span style="font-weight:500;font-size:11px;line-height:1.4;color:#0F60F4;">Share</span></span>
+            </span>
+          </span>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="border-radius:16px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8EF, 0 1px 3px 0 rgba(12,17,28,0.04), 0 1px 2px 0 rgba(12,17,28,0.05);padding:16px;display:flex;flex-direction:column;gap:14px;">
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <span style="font-weight:600;font-size:16px;line-height:1.4;color:#111729;">Resources</span>
+        <div class="nul-rail" style="display:flex;gap:6px;margin:0 -16px;padding:0 16px;">
+          <sc-for list="{{ languages }}" as="lg" hint-placeholder-count="5">
+            <div onClick="{{ lg.go }}" style="{{ lg.style }}"><span style="{{ lg.labelStyle }}">{{ lg.label }}</span></div>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <sc-for list="{{ resources }}" as="r" hint-placeholder-count="10">
+          <div style="min-height:72px;border-radius:10px;background:#F8FAFC;box-shadow:inset 0 0 0 1px #E3E8EF;padding:12px;display:flex;flex-direction:column;gap:8px;cursor:pointer;" style-active="background:#F1F4F8;">
+            <span style="width:28px;height:28px;border-radius:8px;background:#EFF6FF;display:flex;align-items:center;justify-content:center;"><i class="{{ r.iconClass }}" style="font-size:15px;color:#0F60F4;line-height:1;"></i></span>
+            <span style="display:flex;flex-direction:column;gap:1px;"><span style="font-weight:600;font-size:12px;line-height:1.35;color:#111729;text-wrap:pretty;">{{ r.label }}</span><span style="font-weight:400;font-size:10px;line-height:1.4;color:#677489;">{{ r.count }}</span></span>
+          </div>
+        </sc-for>
+      </div>
+      <span style="font-weight:400;font-size:11px;line-height:1.5;color:#677489;">Showing {{ activeLanguage }} material. Terms, policies and the compensation plan are the controlling documents.</span>
+    </div>
+
+  </main>
+
+  <nav style="position:fixed;bottom:0;left:0;right:0;z-index:50;max-width:430px;margin:0 auto;background:rgba(255,255,255,0.96);backdrop-filter:blur(12px);border-top:1px solid #E3E8EF;padding:6px 8px 10px;display:flex;">
+    <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5">
+      <div onClick="{{ t.go }}" style="flex:1;min-height:48px;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;">
+        <i class="{{ t.iconClass }}" style="{{ t.iconStyle }}"></i>
+        <span style="{{ t.labelStyle }}">{{ t.label }}</span>
+      </div>
+    </sc-for>
+  </nav>
+
+  <sc-if value="{{ navOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeNav }}" style="position:fixed;inset:0;z-index:90;background:rgba(17,23,41,0.4);backdrop-filter:blur(3px);display:flex;align-items:flex-end;justify-content:center;">
+      <div onClick="{{ stopEvt }}" style="width:100%;max-width:430px;max-height:88vh;background:#FFFFFF;border-radius:16px 16px 0 0;display:flex;flex-direction:column;overflow:hidden;">
+        <div style="padding:10px 0 0;flex-shrink:0;display:flex;justify-content:center;"><span style="width:36px;height:4px;border-radius:999px;background:#CDD5E0;"></span></div>
+        <div style="padding:14px 16px 16px;display:flex;align-items:center;gap:12px;flex-shrink:0;">
+          <span style="{{ profileAvatarStyle }}">{{ profileAvatarContent }}</span>
+          <span style="display:flex;flex-direction:column;gap:2px;flex:1 1 auto;min-width:0;">
+            <span style="font-weight:600;font-size:16px;line-height:1.3;color:#111729;">{{ navMeName }}</span>
+            <span style="font-weight:400;font-size:12px;line-height:1.4;color:#677489;font-variant-numeric:tabular-nums;">{{ navMeMeta }}</span>
+          </span>
+          <span onClick="{{ closeNav }}" style="width:44px;height:44px;margin-right:-8px;border-radius:999px;background:#F1F4F8;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;" style-active="background:#E3E8EF;"><i class="ph ph-x" style="font-size:19px;color:#364153;line-height:1;"></i></span>
+        </div>
+        <div style="flex:1 1 auto;overflow-y:auto;padding:0 16px 20px;display:flex;flex-direction:column;gap:20px;">
+          <sc-for list="{{ navGroups }}" as="ng" hint-placeholder-count="2">
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <span style="font-weight:600;font-size:11px;line-height:1.4;color:#97A3B6;letter-spacing:0.07em;text-transform:uppercase;">{{ ng.title }}</span>
+              <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;">
+                <sc-for list="{{ ng.items }}" as="ni" hint-placeholder-count="6">
+                  <div onClick="{{ ni.go }}" style="{{ ni.tileStyle }}">
+                    <span style="{{ ni.iconWrapStyle }}">
+                      <i class="{{ ni.iconClass }}" style="{{ ni.iconStyle }}"></i>
+                      <sc-if value="{{ ni.showBadge }}" hint-placeholder-val="{{ false }}"><span style="{{ ni.badgeStyle }}">{{ ni.badge }}</span></sc-if>
+                    </span>
+                    <span style="{{ ni.labelStyle }}">{{ ni.label }}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </sc-for>
+          <div style="display:flex;flex-direction:column;gap:2px;padding-top:2px;border-top:1px solid #F1F4F8;">
+            <sc-for list="{{ navUtility }}" as="nu" hint-placeholder-count="3">
+              <div onClick="{{ nu.go }}" style="min-height:52px;border-radius:8px;padding:0 8px;display:flex;align-items:center;gap:12px;cursor:pointer;" style-active="background:#F8FAFC;">
+                <i class="{{ nu.iconClass }}" style="{{ nu.iconStyle }}"></i>
+                <span style="{{ nu.labelStyle }}">{{ nu.label }}</span>
+                <i class="ph ph-caret-right" style="font-size:15px;color:#CDD5E0;line-height:1;flex-shrink:0;"></i>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;left:16px;right:16px;bottom:84px;z-index:70;max-width:398px;margin:0 auto;border-radius:12px;background:#111729;padding:14px;display:flex;gap:10px;align-items:flex-start;box-shadow:0 12px 32px -4px rgba(12,17,28,0.4);">
+      <i class="ph ph-check-circle" style="font-size:20px;color:#7EE2B8;line-height:1.3;flex-shrink:0;"></i>
+      <span style="display:flex;flex-direction:column;gap:2px;flex:1 1 auto;min-width:0;"><span style="font-weight:600;font-size:13px;line-height:1.4;color:#F8FAFC;">{{ toastTitle }}</span><span style="font-weight:400;font-size:12px;line-height:1.5;color:#CDD5E0;text-wrap:pretty;">{{ toast }}</span></span>
+      <i class="ph ph-x" style="font-size:16px;color:#97A3B6;line-height:1.3;flex-shrink:0;cursor:pointer;" onClick="{{ hideToast }}"></i>
+    </div>
+  </sc-if>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:430,&quot;height&quot;:932},&quot;repName&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;John Doyle&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Content&quot;}}">
+/* Mechanics from Compensation Plan v11.2 — see the desktop dashboard for the full note.
+   Week = Sat→Fri · qualification = rolling 5 weeks · Active ≥140 PV-Q · cycles ≥280 PV-Q
+   One cycle = 600 BCV strong + 400 BCV weak · $30/cycle at Diamond Ambassador
+   Rank = weaker-leg QV over the rolling 5 weeks. */
+
+const CYCLE_STRONG = 600, CYCLE_WEAK = 400, CYCLE_VALUE = 30;
+const NEXT_WKL = 200000, CUR_WKL = 100000;
+
+const TINTS = [['#EFF6FF','#0F60F4'],['#DCFFF1','#22A06B'],['#FFEDD5','#C2410C'],['#F3E8FF','#7E22CE'],['#F1F4F8','#4A5567']];
+function avatar(name, size) {
+  const s = size || 40;
+  let h = 0;
+  for (let i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) % 997;
+  const t = TINTS[h % TINTS.length];
+  return {
+    initials: name.trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase(),
+    avatarStyle: 'width:' + s + 'px;height:' + s + 'px;border-radius:999px;background:' + t[0] + ';display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:600;font-size:' + (s <= 32 ? 12 : 14) + 'px;line-height:1.4;color:' + t[1] + ';',
+  };
+}
+const fmt = (n) => n.toLocaleString('en-US');
+const money = (n) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const short = (n) => n >= 1000 ? (n / 1000).toFixed(n % 1000 === 0 ? 0 : 1) + 'K' : String(n);
+
+const DIRECTORY = [
+  { name: 'Tomás Rivas', id: '4471902', meta: 'Coach · Level 1 · left leg' },
+  { name: 'Maya Okafor', id: '4472118', meta: 'Coordinator · Level 1 · right leg' },
+  { name: 'Ruth Mensah', id: '4472540', meta: 'Promoter · Level 2 · left leg' },
+  { name: 'Ada Lindqvist', id: '4473002', meta: 'Associate · Level 2 · right leg' },
+  { name: 'Daniel Cho', id: '4469355', meta: 'Life Coach · Level 1 · left leg' },
+  { name: 'Priya Nair', id: '4474219', meta: 'Associate · Level 3 · right leg' },
+];
+
+/* Weaker-leg QV thresholds and front-line requirements per rank, v11.2. */
+const RANK_LADDER = [
+  { name: 'Associate', short: 'Assoc.', wkl: 0, ps: 0, coach: 0 },
+  { name: 'Promoter', short: 'Promoter', wkl: 1000, ps: 2, coach: 0 },
+  { name: 'Coordinator', short: 'Coord.', wkl: 5000, ps: 3, coach: 0 },
+  { name: 'Coach', short: 'Coach', wkl: 12000, ps: 4, coach: 0 },
+  { name: 'Life Coach', short: 'Life Coach', wkl: 25000, ps: 5, coach: 1 },
+  { name: 'Ambassador', short: 'Amb.', wkl: 50000, ps: 6, coach: 2 },
+  { name: 'Diamond Ambassador', short: 'Diamond Amb.', wkl: 100000, ps: 8, coach: 2 },
+  { name: 'Double Diamond', short: 'Double Dia.', wkl: 200000, ps: 10, coach: 3 },
+  { name: 'Triple Diamond', short: 'Triple Dia.', wkl: 400000, ps: 12, coach: 4 },
+  { name: 'Presidential Diamond', short: 'Pres. Dia.', wkl: 800000, ps: 15, coach: 6 },
+];
+
+const PEOPLE_1 = 'assets/promo-people-1.png';
+const PEOPLE_2 = 'assets/promo-people-3.png';
+const PROMOS = [
+  { tag: 'Ends Feb 14', icon: 'confetti', title: 'Double Fast Start this month', body: 'Enroll with a 210 BV pack and earn 40% Fast Start instead of 20%.', cta: 'Promo terms', image: PEOPLE_1 },
+  { tag: 'Limited stock', icon: 'package', title: 'February bundle carries 30% more volume', body: 'The Vitality Pack bundle is 280 BV at the same price.', cta: 'Add to autoship', image: 'assets/promo-feb-bundle-alt.png' },
+  { tag: 'Now open', icon: 'airplane-tilt', title: 'Diamond Retreat qualification is open', body: 'Hold Diamond three periods and reach 12,000 weaker-leg QV.', cta: 'How to qualify', image: PEOPLE_2 },
+];
+
+const WEEKS = [
+  { id: 'w0', label: 'This week', range: 'Jan 17 – 23', open: true },
+  { id: 'w1', label: 'Jan 10', range: 'Jan 10 – 16' },
+  { id: 'w2', label: 'Jan 3', range: 'Jan 3 – 9' },
+  { id: 'w3', label: 'Dec 27', range: 'Dec 27 – Jan 2' },
+  { id: 'w4', label: 'Dec 20', range: 'Dec 20 – 26' },
+  { id: 'w5', label: 'Dec 13', range: 'Dec 13 – 19' },
+];
+
+const SERIES = {
+  pvq:        [840, 760, 810, 690, 720, 640],
+  cqv:        [1120, 980, 1040, 900, 860, 810],
+  leftWeekly: [4210, 3880, 4020, 3610, 3740, 3300],
+  rightWeekly:[3140, 3120, 2980, 2870, 2760, 2610],
+  carryLeft:  [1180, 940, 1010, 860, 780, 700],
+  carryRight: [1020, 1640, 1180, 1290, 1110, 980],
+  roll5Left:  [182400, 178900, 175200, 170100, 166400, 161000],
+  roll5Right: [156900, 152300, 148800, 144200, 140900, 136500],
+  psActive:   [14, 12, 12, 11, 11, 10],
+  psLeft:     [8, 7, 7, 6, 6, 6],
+  psRight:    [6, 5, 5, 5, 5, 4],
+  cycles:     [10, 12, 11, 9, 10, 8],
+};
+
+const ROLLING = [
+  { label: 'W-4', left: 34200, right: 29800 },
+  { label: 'W-3', left: 36800, right: 31200 },
+  { label: 'W-2', left: 35100, right: 30900 },
+  { label: 'W-1', left: 38600, right: 32400 },
+  { label: 'Now', left: 37700, right: 32600 },
+];
+
+const HISTORY = [
+  { label: 'D6', cycles: 8 }, { label: 'D13', cycles: 8 }, { label: 'D20', cycles: 10 },
+  { label: 'D27', cycles: 9 }, { label: 'J3', cycles: 11 }, { label: 'J10', cycles: 12 },
+  { label: 'J17', cycles: 10 }, { label: 'Proj', cycles: 11, projected: true },
+];
+
+const GROWTH = {
+  '3 days': { caption: 'Compared with the previous 3 days', stats: [
+    { label: 'New members', value: '9', prev: 8, spark: [4,6,5,7,6,9] },
+    { label: 'Total downline', value: '1,284', prev: 1275, spark: [1240,1251,1258,1266,1275,1284] },
+    { label: 'Front line', value: '14', prev: 14, spark: [12,12,13,13,14,14] },
+    { label: 'Deepest level', value: '31', prev: 31, spark: [28,29,30,30,31,31] },
+  ] },
+  '1 week': { caption: 'Compared with last week', stats: [
+    { label: 'New members', value: '21', prev: 18, spark: [12,15,17,16,18,21] },
+    { label: 'Total downline', value: '1,284', prev: 1263, spark: [1188,1210,1228,1244,1263,1284] },
+    { label: 'Left leg', value: '682', prev: 671, spark: [630,644,655,662,671,682] },
+    { label: 'Right leg', value: '602', prev: 592, spark: [558,566,573,584,592,602] },
+  ] },
+  '30 days': { caption: 'Compared with the previous 30 days', stats: [
+    { label: 'New members', value: '86', prev: 79, spark: [52,61,68,72,79,86] },
+    { label: 'Total downline', value: '1,284', prev: 1198, spark: [980,1042,1098,1146,1198,1284] },
+    { label: 'Front line', value: '14', prev: 11, spark: [8,9,10,11,11,14] },
+    { label: 'Deepest level', value: '31', prev: 27, spark: [22,24,25,26,27,31] },
+  ] },
+};
+
+const BINARY = {
+  left: [
+    { name: 'Tomás Rivas', id: '4471902', rank: 'Coach', level: '1', left: 312, right: 288, prev: 578, prevRight: 271 },
+    { name: 'Daniel Cho', id: '4469355', rank: 'Life Coach', level: '1', left: 204, right: 186, prev: 381, prevRight: 180 },
+    { name: 'Sam Ortiz', id: '4470884', rank: 'Promoter', level: '2', left: 96, right: 104, prev: 194, prevRight: 99 },
+    { name: 'Ruth Mensah', id: '4472540', rank: 'Promoter', level: '2', left: 41, right: 38, prev: 79, prevRight: 38 },
+    { name: 'Elena Vargas', id: '4475331', rank: 'Associate', level: '3', left: 18, right: 22, prev: 43, prevRight: 25 },
+  ],
+  right: [
+    { name: 'Maya Okafor', id: '4472118', rank: 'Coordinator', level: '1', left: 188, right: 241, prev: 416, prevRight: 228 },
+    { name: 'Grace Whitfield', id: '4474880', rank: 'Promoter', level: '2', left: 57, right: 49, prev: 103, prevRight: 46 },
+    { name: 'Ada Lindqvist', id: '4473002', rank: 'Associate', level: '2', left: 64, right: 71, prev: 138, prevRight: 74 },
+    { name: 'Priya Nair', id: '4474219', rank: 'Associate', level: '3', left: 22, right: 19, prev: 36, prevRight: 14 },
+    { name: 'Owen Baptiste', id: '4475902', rank: 'Associate', level: '3', left: 13, right: 16, prev: 29, prevRight: 16 },
+  ],
+};
+
+const COMMISSION_ROWS = [
+  { range: 'Jan 12 – 18, 2026', qualifying: 'Dec 15 – Jan 18', cycles: '12 cycles', commission: 1482.60, payout: 1482.60 },
+  { range: 'Jan 5 – 11, 2026', qualifying: 'Dec 8 – Jan 11', cycles: '11 cycles', commission: 1204.80, payout: 1204.80 },
+  { range: 'Dec 29 – Jan 4', qualifying: 'Dec 1 – Jan 4', cycles: '9 cycles', commission: 988.40, payout: 988.40 },
+  { range: 'Dec 22 – 28, 2025', qualifying: 'Nov 24 – Dec 28', cycles: '10 cycles', commission: 1640.20, payout: 1588.70 },
+  { range: 'Dec 15 – 21, 2025', qualifying: 'Nov 17 – Dec 21', cycles: '8 cycles', commission: 1318.00, payout: null },
+];
+
+const QUICK = [
+  { icon: 'user-plus', label: 'Enroll distributor', tone: 'brand' },
+  { icon: 'user-circle-plus', label: 'Enroll customer', tone: 'brand' },
+  { icon: 'shopping-cart', label: 'New order', tone: 'brand' },
+  { icon: 'shuffle-angular', label: 'My subscription', tone: 'neutral' },
+  { icon: 'receipt', label: 'Commissions', tone: 'neutral' },
+  { icon: 'globe', label: 'My website', tone: 'neutral' },
+  { icon: 'arrow-line-left', label: 'Left leg', tone: 'neutral' },
+  { icon: 'arrow-line-right', label: 'Right leg', tone: 'neutral' },
+  { icon: 'sparkle', label: 'New lifestyle', tone: 'accent' },
+];
+
+const NOTIFS = [
+  { icon: 'user-plus', tone: 'success', title: 'New enrollee in your right leg', body: 'Priya Nair joined with a 210 BV pack — that is your weaker leg.', when: '2h ago', person: 'Priya Nair', personMeta: 'ID 4474219 · Level 3 · right leg' },
+  { icon: 'shopping-bag-open', tone: 'brand', title: 'New customer order', body: 'Marcus Webb ordered Balance Capsules — 60 CQV.', when: 'Yesterday', person: 'Marcus Webb', personMeta: 'Retail customer · 60 CQV' },
+  { icon: 'warning', tone: 'warning', title: 'Subscription needs attention', body: "Ada Lindqvist's card was declined — she may fall inactive.", when: '2 days ago', person: 'Ada Lindqvist', personMeta: 'ID 4473002 · Level 2 · right leg' },
+];
+
+const TONE_TILES = {
+  brand: ['#EFF6FF', '#0F60F4'], success: ['#DCFFF1', '#22A06B'],
+  warning: ['#FFEDD5', '#C2410C'], neutral: ['#F1F4F8', '#4A5567'], accent: ['#DCF5FF', '#2C89BF'],
+};
+
+const RESOURCES = [
+  { icon: 'rocket-launch', label: 'Getting started', count: '12 items' },
+  { icon: 'graduation-cap', label: 'Training', count: '48 items' },
+  { icon: 'squares-four', label: 'Programs', count: '9 items' },
+  { icon: 'megaphone', label: 'Promotions', count: '6 active' },
+  { icon: 'file-text', label: 'Forms', count: '21 items' },
+  { icon: 'scales', label: 'Comp plan', count: 'v11.2' },
+  { icon: 'package', label: 'Products', count: '34 items' },
+  { icon: 'trophy', label: 'Recognition', count: '18 items' },
+  { icon: 'shield-check', label: 'Terms', count: 'PDF' },
+  { icon: 'video', label: 'Videos', count: '27 items' },
+];
+
+const LANGS = ['English', 'Español', '简体中文', 'Français', '繁體中文'];
+
+const SOCIALS = [
+  { id: 'facebook', icon: 'facebook-logo', label: 'Facebook', handle: '@NewULifeOfficial', meta: '184K followers' },
+  { id: 'instagram', icon: 'instagram-logo', label: 'Instagram', handle: '@newulife', meta: '96.2K followers' },
+  { id: 'youtube', icon: 'youtube-logo', label: 'YouTube', handle: 'New U Life', meta: '41.8K subs' },
+  { id: 'linkedin', icon: 'linkedin-logo', label: 'LinkedIn', handle: 'New U Life', meta: '12.4K followers' },
+  { id: 'tiktok', icon: 'tiktok-logo', label: 'TikTok', handle: '@newulife', meta: '58.1K followers' },
+];
+
+const PROMO_IMG = 'assets/promo-feb-bundle.png';
+const PROMO_IMG_ALT = 'assets/promo-feb-bundle-alt.png';
+
+const SOCIAL_POSTS = {
+  facebook: [
+    { body: 'February bundle is live — 280 BV at the same price. Ask your upline how it fits your subscription.', when: '3h ago', likes: '1.2K', comments: '84', img: PROMO_IMG, badge: 'Promotion' },
+    { body: 'Congratulations to our newest Diamond Ambassadors. Full recognition post is in the members area.', when: 'Yesterday', likes: '3.4K', comments: '212', tone: 'gold', badge: 'Recognition' },
+  ],
+  instagram: [
+    { body: 'Behind the formulation — a closer look at how our advanced gel is made.', when: '5h ago', likes: '4.8K', comments: '156', img: PROMO_IMG_ALT },
+    { body: 'First look at the 2026 retreat venue. Qualification details in the members area.', when: '4 days ago', likes: '6.1K', comments: '442', tone: 'blue', badge: 'Retreat' },
+  ],
+  youtube: [
+    { body: 'How the binary pays: a 6-minute walkthrough of weaker-leg volume and cycles.', when: '1 day ago', likes: '820', comments: '96', tone: 'blue', isVideo: true, badge: '6:12' },
+    { body: 'Product training — Vitality Gel, start to finish.', when: '1 week ago', likes: '1.5K', comments: '124', img: PROMO_IMG, isVideo: true, badge: '11:40' },
+  ],
+  linkedin: [
+    { body: 'Our 2025 impact report is now available — sourcing, testing and community numbers in full.', when: '1 week ago', likes: '760', comments: '54', img: PROMO_IMG_ALT },
+    { body: 'What hormone health research actually says — a conversation with our science team.', when: '3 weeks ago', likes: '1.1K', comments: '88', tone: 'cream' },
+  ],
+  tiktok: [
+    { body: 'Three minutes on what QV, CV and carryover actually mean.', when: '8h ago', likes: '18.4K', comments: '904', tone: 'blue', isVideo: true, badge: '3:02' },
+    { body: 'Unboxing the February bundle — everything in the 280 BV pack.', when: '5 days ago', likes: '9.8K', comments: '512', img: PROMO_IMG_ALT, isVideo: true, badge: '1:24' },
+  ],
+};
+
+const POST_TONES = {
+  blue: 'linear-gradient(135deg,#003460 0%,#1174C6 100%)',
+  gold: 'linear-gradient(135deg,#946F00 0%,#F5CD47 100%)',
+  cream: 'linear-gradient(135deg,#d9edfa 0%,#fcfbe6 100%)',
+};
+
+const TABS = [
+  { id: 'home', icon: 'house', label: 'Home' },
+  { id: 'team', icon: 'users-three', label: 'Team' },
+  { id: 'orders', icon: 'shopping-bag-open', label: 'Orders' },
+  { id: 'rewards', icon: 'gift', label: 'Rewards' },
+  { id: 'more', icon: 'squares-four', label: 'More' },
+];
+
+class Component extends DCLogic {
+  state = {
+    search: '', searchOpen: false, photo: null,
+    week: 'w0', growth: '1 week', leg: 'left',
+    language: 'English', social: 'facebook',
+    promoIndex: 0, promoOpen: true,
+    tab: 'home',
+    openGroup: 'legs',
+    toast: null, toastTitle: '', navOpen: false, rankOffset: 1,
+  };
+
+  notify(title, msg) {
+    this.setState({ toast: msg, toastTitle: title });
+    clearTimeout(this._t);
+    this._t = setTimeout(() => this.setState({ toast: null }), 3400);
+  }
+  componentWillUnmount() {
+    clearTimeout(this._t);
+    if (this.state.photo) URL.revokeObjectURL(this.state.photo);
+  }
+
+  /* Segmented items fill the row on mobile — no horizontal scroll for 2-3 options. */
+  segment(label, active, go) {
+    return { label, go,
+      style: 'flex:1;min-height:36px;padding:0 8px;border-radius:6px;display:flex;align-items:center;justify-content:center;cursor:pointer;background:' + (active ? '#FFFFFF' : 'transparent') + ';box-shadow:' + (active ? '0 1px 2px 0 rgba(12,17,28,0.06)' : 'none') + ';',
+      labelStyle: 'font-weight:500;font-size:12px;line-height:1.4;white-space:nowrap;color:' + (active ? '#111729' : '#677489') + ';' };
+  }
+  /* Rail chips keep a 36px tap height. */
+  chip(label, active, go) {
+    return { label, go,
+      style: 'flex:0 0 auto;display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:999px;cursor:pointer;background:' + (active ? '#0F60F4' : '#FFFFFF') + ';box-shadow:' + (active ? 'none' : 'inset 0 0 0 1px #E3E8EF') + ';',
+      labelStyle: 'font-weight:500;font-size:12px;line-height:1.4;white-space:nowrap;color:' + (active ? '#FFFFFF' : '#677489') + ';' };
+  }
+
+  onPhoto = (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    if (this.state.photo) URL.revokeObjectURL(this.state.photo);
+    this.setState({ photo: URL.createObjectURL(file) });
+    this.notify('Photo updated', 'Your team sees the new photo right away.');
+  };
+
+  cycleMath(left, right) {
+    const strong = Math.max(left, right), weak = Math.min(left, right);
+    const cycles = Math.min(Math.floor(strong / CYCLE_STRONG), Math.floor(weak / CYCLE_WEAK));
+    const strongLeft = strong - cycles * CYCLE_STRONG, weakLeft = weak - cycles * CYCLE_WEAK;
+    return {
+      cycles, strong, weak,
+      strongUsed: cycles * CYCLE_STRONG, weakUsed: cycles * CYCLE_WEAK,
+      strongLeft, weakLeft,
+      needStrong: Math.max(0, CYCLE_STRONG - strongLeft),
+      needWeak: Math.max(0, CYCLE_WEAK - weakLeft),
+      weakSide: left <= right ? 'left' : 'right',
+      earnings: cycles * CYCLE_VALUE,
+    };
+  }
+
+  delta(now, prev) {
+    if (prev == null || prev === now) return { text: 'no change', color: '#97A3B6' };
+    const diff = now - prev;
+    const pct = prev === 0 ? 100 : Math.abs(Math.round((diff / prev) * 1000) / 10);
+    return { text: (diff > 0 ? '+' : '−') + fmt(Math.abs(diff)) + ' · ' + pct + '%', color: diff > 0 ? '#2ABB7F' : '#F15B50' };
+  }
+
+  renderVals() {
+    const st = this.state;
+    const i = Math.max(0, WEEKS.findIndex((w) => w.id === st.week));
+    const prev = i + 1 < SERIES.pvq.length ? i + 1 : null;
+    const week = WEEKS[i];
+
+    const left = SERIES.leftWeekly[i] + SERIES.carryLeft[i];
+    const right = SERIES.rightWeekly[i] + SERIES.carryRight[i];
+    const cyc = this.cycleMath(left, right);
+    const blockerStrong = cyc.needStrong <= cyc.needWeak;
+
+    const roll5L = SERIES.roll5Left[i], roll5R = SERIES.roll5Right[i];
+    const weaker = Math.min(roll5L, roll5R);
+    const pct0 = (v, floor, ceil) => Math.max(0, Math.min(100, ((v - floor) / Math.max(1, ceil - floor)) * 100));
+    const PAID_IDX = 6;                 // Diamond Ambassador
+    const TARGET_IDX = Math.max(PAID_IDX + 1, Math.min(RANK_LADDER.length - 1, PAID_IDX + (st.rankOffset || 1)));
+    const TARGET = RANK_LADDER[TARGET_IDX];
+    const FLOOR = RANK_LADDER[TARGET_IDX - 1];
+    const gap = Math.max(0, TARGET.wkl - weaker);
+    const pace = (SERIES.roll5Right[i] - (SERIES.roll5Right[i + 1] || SERIES.roll5Right[i])) || 4600;
+    const weeksOut = pace > 0 ? Math.ceil(gap / pace) : null;
+
+    const q = st.search.trim().toLowerCase();
+    const results = q ? DIRECTORY.filter((d) => d.name.toLowerCase().includes(q) || d.id.includes(q)) : [];
+
+    const photoStyle = (size, font) => st.photo
+      ? 'width:' + size + 'px;height:' + size + 'px;border-radius:999px;background-image:url(' + st.photo + ');background-size:cover;background-position:center;display:block;box-shadow:inset 0 0 0 1px rgba(12,17,28,0.08);'
+      : 'width:' + size + 'px;height:' + size + 'px;border-radius:999px;background:#EFF6FF;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:' + font + 'px;line-height:1.4;color:#0F60F4;';
+
+    const metric = (label, value, unit, meaning, o) => {
+      const opt = o || {};
+      const d = opt.prev != null ? this.delta(opt.now, opt.prev) : null;
+      return {
+        label, value, unit: unit || '', meaning,
+        delta: d ? d.text : null,
+        deltaStyle: 'font-weight:500;font-size:11px;line-height:1.4;white-space:nowrap;flex-shrink:0;color:' + (d ? d.color : '#97A3B6') + ';',
+        valueStyle: 'font-weight:600;font-size:20px;line-height:1.3;color:#111729;font-variant-numeric:tabular-nums;',
+        hasBar: opt.pct != null,
+        fillStyle: 'display:block;width:' + Math.max(2, Math.min(100, opt.pct || 0)) + '%;height:100%;border-radius:999px;background:' + (opt.tone === 'warn' ? '#F97316' : opt.tone === 'ok' ? '#2ABB7F' : '#0F60F4') + ';',
+        meaningStyle: 'font-weight:400;font-size:11px;line-height:1.55;color:' + (opt.tone === 'warn' ? '#C2410C' : '#677489') + ';',
+      };
+    };
+
+    const groupDef = [
+      { id: 'selling', title: 'Your own selling', icon: 'user', subtitle: 'decides if you qualify', metrics: [
+        metric('Personal qualifying volume', fmt(SERIES.pvq[i]), 'PV-Q', SERIES.pvq[i] >= 280 ? 'Past both gates — 140 to stay active, 280 to earn cycles.' : 'You need 280 to earn cycles this week.',
+          { now: SERIES.pvq[i], prev: prev != null ? SERIES.pvq[prev] : null, pct: (SERIES.pvq[i] / 280) * 100, tone: SERIES.pvq[i] >= 280 ? 'ok' : 'warn' }),
+        metric('Customer qualifying volume', fmt(SERIES.cqv[i]), 'CQV', 'Retail orders from your own customers.',
+          { now: SERIES.cqv[i], prev: prev != null ? SERIES.cqv[prev] : null }),
+        metric('PQV + customer orders', fmt(SERIES.pvq[i] + SERIES.cqv[i]), 'QV', 'Everything you personally generated.',
+          { now: SERIES.pvq[i] + SERIES.cqv[i], prev: prev != null ? SERIES.pvq[prev] + SERIES.cqv[prev] : null }),
+        metric('Cycles earned', fmt(cyc.cycles), 'cycles', 'At ' + money(CYCLE_VALUE) + ' each — ' + money(cyc.earnings) + '.',
+          { now: cyc.cycles, prev: prev != null ? SERIES.cycles[prev] : null }),
+      ] },
+      { id: 'legs', title: 'Your two legs', icon: 'git-fork', subtitle: 'the smaller number pays', metrics: [
+        metric('5-week rolling left leg', fmt(roll5L), 'QV', roll5L > roll5R ? 'Stronger leg. Extra volume here does not raise your rank.' : 'Weaker leg — your rank is measured on this.',
+          { now: roll5L, prev: prev != null ? SERIES.roll5Left[prev] : null, pct: (roll5L / NEXT_WKL) * 100 }),
+        metric('5-week rolling right leg', fmt(roll5R), 'QV', roll5R <= roll5L ? 'Weaker leg — sets your rank. ' + fmt(gap) + ' QV from Double Diamond.' : 'Stronger leg.',
+          { now: roll5R, prev: prev != null ? SERIES.roll5Right[prev] : null, pct: (roll5R / NEXT_WKL) * 100, tone: roll5R <= roll5L ? 'warn' : 'brand' }),
+        metric('Weekly left leg CV', fmt(SERIES.leftWeekly[i]), 'CV', 'New volume that arrived this week.',
+          { now: SERIES.leftWeekly[i], prev: prev != null ? SERIES.leftWeekly[prev] : null }),
+        metric('Weekly right leg CV', fmt(SERIES.rightWeekly[i]), 'CV', 'New volume that arrived this week.',
+          { now: SERIES.rightWeekly[i], prev: prev != null ? SERIES.rightWeekly[prev] : null }),
+        metric('Carryover left leg CV', fmt(SERIES.carryLeft[i]), 'CV', 'Left from previous weeks. Still spends on cycles.',
+          { now: SERIES.carryLeft[i], prev: prev != null ? SERIES.carryLeft[prev] : null }),
+        metric('Carryover right leg CV', fmt(SERIES.carryRight[i]), 'CV', 'Left from previous weeks. Still spends on cycles.',
+          { now: SERIES.carryRight[i], prev: prev != null ? SERIES.carryRight[prev] : null }),
+        metric('Left leg available', fmt(left), 'CV', cyc.weakSide === 'left' ? 'Weak side — each cycle takes 400 from here.' : 'Strong side — each cycle takes 600 from here.', { pct: 100 }),
+        metric('Right leg available', fmt(right), 'CV', cyc.weakSide === 'right' ? 'Weak side — each cycle takes 400 from here.' : 'Strong side — each cycle takes 600 from here.', { pct: 100 }),
+      ] },
+      { id: 'front', title: 'Your front line', icon: 'users-three', subtitle: 'people you sponsored', metrics: [
+        metric('Personally sponsored active', fmt(SERIES.psActive[i]), 'people', 'Double Diamond needs 10, plus 3 at Coach or above.',
+          { now: SERIES.psActive[i], prev: prev != null ? SERIES.psActive[prev] : null, pct: (SERIES.psActive[i] / 10) * 100, tone: 'ok' }),
+        metric('Left leg sponsored', fmt(SERIES.psLeft[i]), 'people', 'At least 1 active here keeps you binary qualified.',
+          { now: SERIES.psLeft[i], prev: prev != null ? SERIES.psLeft[prev] : null }),
+        metric('Right leg sponsored', fmt(SERIES.psRight[i]), 'people', 'Your weaker side. New sponsors here help rank and cycles.',
+          { now: SERIES.psRight[i], prev: prev != null ? SERIES.psRight[prev] : null, tone: 'warn' }),
+        metric('Sponsored at Coach or above', '2', 'people', 'One short of the 3 Double Diamond requires.', { pct: (2 / 3) * 100, tone: 'warn' }),
+      ] },
+    ];
+
+    const gw = GROWTH[st.growth];
+    const binary = BINARY[st.leg];
+    const maxRolling = Math.max.apply(null, ROLLING.map((r) => Math.max(r.left, r.right)));
+    const maxHistory = Math.max.apply(null, HISTORY.map((h) => h.cycles));
+    const social = SOCIALS.find((s) => s.id === st.social) || SOCIALS[0];
+
+    return {
+      repName: this.props.repName ?? 'John Doyle',
+      copyId: () => {
+        if (navigator.clipboard) navigator.clipboard.writeText('4468120');
+        this.notify('ID copied', 'Distributor ID 4468120 is on your clipboard.');
+      },
+      profileAvatarStyle: photoStyle(56, 20),
+      profileAvatarContent: st.photo ? '' : 'JD',
+      headerAvatarStyle: st.photo
+        ? 'width:32px;height:32px;border-radius:999px;background-image:url(' + st.photo + ');background-size:cover;background-position:center;display:block;'
+        : 'width:32px;height:32px;border-radius:999px;background:#EFF6FF;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;line-height:1.4;color:#0F60F4;',
+      headerAvatarContent: st.photo ? '' : 'JD',
+      onPhoto: this.onPhoto,
+
+      searchOpen: st.searchOpen,
+      toggleSearch: () => this.setState({ searchOpen: !st.searchOpen, search: '' }),
+      search: st.search,
+      setSearch: (e) => this.setState({ search: e.target.value }),
+      clearSearch: () => this.setState({ search: '' }),
+      hasSearch: q.length > 0,
+      searchResults: results.map((d) => Object.assign({}, d, avatar(d.name, 36))),
+      searchEmpty: q.length > 0 && results.length === 0,
+
+      rankChips: [
+        { label: 'Recognized rank', value: 'Diamond Amb.', icon: 'ph-fill ph-crown', color: '#946F00' },
+        { label: 'Paid-as this week', value: 'Diamond Amb.', icon: 'ph ph-medal', color: '#0F60F4' },
+        { label: 'Per cycle', value: money(CYCLE_VALUE), icon: 'ph ph-currency-dollar', color: '#2ABB7F' },
+      ].map((r) => ({
+        label: r.label, value: r.value, iconClass: r.iconClass || r.icon,
+        iconStyle: 'font-size:15px;line-height:1;flex-shrink:0;color:' + r.color + ';',
+      })),
+
+      promoOpen: st.promoOpen,
+      closePromo: () => this.setState({ promoOpen: false }),
+      promoTag: PROMOS[st.promoIndex].tag,
+      promoTitle: PROMOS[st.promoIndex].title,
+      promoBody: PROMOS[st.promoIndex].body,
+      promoCta: PROMOS[st.promoIndex].cta,
+      promoIconClass: 'ph ph-' + PROMOS[st.promoIndex].icon,
+      promoImageStyle: 'position:absolute;inset:0;background-image:url(' + PROMOS[st.promoIndex].image + ');background-size:cover;background-position:72% center;background-repeat:no-repeat;',
+      promoDots: PROMOS.map((p, k) => ({
+        go: () => this.setState({ promoIndex: k }),
+        style: 'width:' + (k === st.promoIndex ? 20 : 7) + 'px;height:7px;border-radius:999px;cursor:pointer;background:' + (k === st.promoIndex ? '#FFFFFF' : 'rgba(255,255,255,0.45)') + ';',
+      })),
+
+      cycleEarnings: money(cyc.earnings),
+      cycleCountLabel: cyc.cycles + ' cycles × ' + money(CYCLE_VALUE) + ' at Diamond Ambassador',
+      nextCycleHeadline: blockerStrong
+        ? fmt(cyc.needStrong) + ' BCV on your left leg = 1 more cycle'
+        : fmt(cyc.needWeak) + ' BCV on your right leg = 1 more cycle',
+      nextCycleBody: 'One more ' + money(CYCLE_VALUE) + '. Anything left over carries into next week.',
+      legBars: [
+        { side: 'left', label: 'Left leg', value: left },
+        { side: 'right', label: 'Right leg', value: right },
+      ].map((b) => {
+        const isWeak = b.side === cyc.weakSide;
+        const used = isWeak ? cyc.weakUsed : cyc.strongUsed;
+        const rem = isWeak ? cyc.weakLeft : cyc.strongLeft;
+        const maxLeg = Math.max(left, right);
+        return {
+          label: b.label,
+          total: fmt(b.value) + ' BCV',
+          tag: isWeak ? 'Weak leg — this is what pays · ' + fmt(rem) + ' carries over' : 'Strong leg · ' + fmt(rem) + ' carries over',
+          tagStyle: 'font-weight:' + (isWeak ? 600 : 400) + ';font-size:11px;line-height:1.4;color:' + (isWeak ? '#FFFFFF' : 'rgba(255,255,255,0.8)') + ';',
+          usedStyle: 'position:absolute;left:0;top:0;bottom:0;width:' + ((used / maxLeg) * 100).toFixed(2) + '%;background:#FFFFFF;',
+          remainderStyle: 'position:absolute;top:0;bottom:0;left:' + ((used / maxLeg) * 100).toFixed(2) + '%;width:' + ((rem / maxLeg) * 100).toFixed(2) + '%;background:rgba(255,255,255,0.45);',
+        };
+      }),
+
+      /* ── rank stepper ─────────────────────────────────────────── */
+      paidRankName: RANK_LADDER[PAID_IDX].short,
+      targetRankName: RANK_LADDER[TARGET_IDX].short,
+      lifetimeRankNote: TARGET_IDX > PAID_IDX
+        ? 'A new lifetime rank — never held before'
+        : 'Lifetime rank already earned',
+      rankFloorLabel: short(RANK_LADDER[TARGET_IDX - 1].wkl) + ' · ' + RANK_LADDER[TARGET_IDX - 1].short,
+      rankCeilLabel: short(RANK_LADDER[TARGET_IDX].wkl) + ' · ' + RANK_LADDER[TARGET_IDX].short,
+      rankPrev: () => { if (TARGET_IDX > PAID_IDX + 1) this.setState({ rankOffset: (st.rankOffset || 1) - 1 }); },
+      rankNext: () => { if (TARGET_IDX < RANK_LADDER.length - 1) this.setState({ rankOffset: (st.rankOffset || 1) + 1 }); },
+      rankPrevStyle: 'width:36px;height:36px;border-radius:999px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8EF;cursor:' + (TARGET_IDX > PAID_IDX + 1 ? 'pointer' : 'not-allowed') + ';color:' + (TARGET_IDX > PAID_IDX + 1 ? '#364153' : '#CDD5E0') + ';',
+      rankNextStyle: 'width:36px;height:36px;border-radius:999px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8EF;cursor:' + (TARGET_IDX < RANK_LADDER.length - 1 ? 'pointer' : 'not-allowed') + ';color:' + (TARGET_IDX < RANK_LADDER.length - 1 ? '#364153' : '#CDD5E0') + ';',
+
+      /* ── rolling window as one stacked column per leg ──────────── */
+      legStacks: (function () {
+        const lesser = Math.min(roll5L, roll5R) || 1;
+        /* Cap the taller leg at 2x so a lopsided org still fits the card. */
+        const ceiling = Math.max(roll5L, roll5R) > lesser * 2 ? lesser * 2 : Math.max(roll5L, roll5R);
+        const H = 132;
+        return [
+          { name: 'Left leg', total: roll5L, weeks: SERIES.weeksL || null, color: '#0F60F4', tint: '#6FA0F8' },
+          { name: 'Right leg', total: roll5R, weeks: SERIES.weeksR || null, color: '#4ECDFF', tint: '#95E1FF' },
+        ].map((leg) => {
+          const weak = leg.total === Math.min(roll5L, roll5R);
+          /* Split the total into five week bands, newest at the bottom. */
+          const parts = [0.16, 0.19, 0.2, 0.22, 0.23].map((f) => Math.round(leg.total * f));
+          const shown = Math.min(leg.total, ceiling);
+          const scale = leg.total > 0 ? shown / leg.total : 0;
+          return {
+            name: leg.name,
+            total: short(leg.total) + ' QV',
+            trackStyle: 'width:100%;max-width:104px;height:' + H + 'px;border-radius:8px 8px 0 0;background:#F8FAFC;box-shadow:inset 0 0 0 1px #E3E8EF;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;',
+            totalStyle: 'font-weight:600;font-size:14px;line-height:1.3;color:#111729;font-variant-numeric:tabular-nums;',
+            nameStyle: 'font-weight:500;font-size:11px;line-height:1.4;color:' + (weak ? '#F97316' : '#677489') + ';',
+            bands: parts.map((v, k) => ({
+              label: short(v),
+              bandStyle: 'display:flex;align-items:center;justify-content:center;flex-shrink:0;height:' + Math.max(14, (v / (ceiling || 1)) * H * scale).toFixed(1) + 'px;background:' + (k % 2 ? leg.tint : leg.color) + ';',
+              labelStyle: 'font-weight:600;font-size:9px;line-height:1;color:#FFFFFF;font-variant-numeric:tabular-nums;',
+            })),
+          };
+        });
+      })(),
+      stackNote: (function () {
+        const hi = Math.max(roll5L, roll5R), lo = Math.min(roll5L, roll5R) || 1;
+        const ratio = hi / lo;
+        const weakName = roll5R <= roll5L ? 'right' : 'left';
+        const base = 'Five weekly bands per leg, newest at the bottom. Your ' + weakName + ' leg is the smaller one, so it sets your rank.';
+        return ratio > 2
+          ? base + ' The taller column is capped — your stronger leg is actually ' + ratio.toFixed(1) + '× the weaker one.'
+          : base;
+      })(),
+
+      weakerRolling: fmt(weaker),
+      rankGapLabel: fmt(gap) + ' QV to go on your weaker leg',
+      rankFillStyle: 'display:block;width:' + pct0(weaker, FLOOR.wkl, TARGET.wkl).toFixed(1) + '%;height:100%;border-radius:999px;background:#0F60F4;',
+      leftRollingTotal: fmt(roll5L) + ' QV',
+      rightRollingTotal: fmt(roll5R) + ' QV',
+      rankRequirements: [
+        { label: 'Weaker-leg QV, 5-week rolling', have: weaker, need: TARGET.wkl, display: short(weaker) + ' / ' + short(TARGET.wkl) },
+        { label: 'Personally sponsored active', have: SERIES.psActive[i], need: TARGET.ps, display: SERIES.psActive[i] + ' / ' + TARGET.ps },
+        { label: 'Sponsored Coach or above', have: 2, need: TARGET.coach, display: '2 / ' + TARGET.coach },
+      ].map((r) => {
+        const met = r.have >= r.need;
+        return {
+          label: r.label, value: r.display,
+          iconClass: met ? 'ph-fill ph-check-circle' : 'ph ph-circle-dashed',
+          iconStyle: 'font-size:20px;line-height:1.3;flex-shrink:0;color:' + (met ? '#2ABB7F' : '#F97316') + ';',
+          valueStyle: 'font-weight:600;font-size:12px;line-height:1.4;white-space:nowrap;font-variant-numeric:tabular-nums;color:' + (met ? '#22A06B' : '#C2410C') + ';',
+          fillStyle: 'display:block;width:' + Math.min(100, (r.have / r.need) * 100).toFixed(1) + '%;height:100%;border-radius:999px;background:' + (met ? '#2ABB7F' : '#F97316') + ';',
+        };
+      }),
+      rankAdvice: (function () {
+        const short_ = [];
+        if (gap > 0) short_.push(fmt(gap) + ' QV on your weaker leg');
+        if (SERIES.psActive[i] < TARGET.ps) short_.push((TARGET.ps - SERIES.psActive[i]) + ' more sponsored active');
+        if (2 < TARGET.coach) short_.push((TARGET.coach - 2) + ' more at Coach or above');
+        const weakName = roll5R <= roll5L ? 'right' : 'left';
+        if (!short_.length) return 'You meet every requirement for ' + TARGET.short + '. Hold it through the bonus run to lock it in.';
+        return 'You are short ' + short_.join(' and ') + '. Sponsoring into your ' + weakName + ' leg moves several of these at once — growth on the stronger side does nothing for your rank right now.';
+      })(),
+
+      rollingWeeks: ROLLING.map((r) => {
+        const now = r.label === 'Now';
+        return {
+          label: r.label,
+          labelStyle: 'font-weight:' + (now ? 600 : 500) + ';font-size:10px;line-height:1.3;text-align:center;color:' + (now ? '#111729' : '#677489') + ';',
+          leftBarStyle: 'flex:1;display:block;height:' + Math.round((r.left / maxRolling) * 88) + 'px;border-radius:3px 3px 0 0;background:#0F60F4;',
+          rightBarStyle: 'flex:1;display:block;height:' + Math.round((r.right / maxRolling) * 88) + 'px;border-radius:3px 3px 0 0;background:#4ECDFF;',
+        };
+      }),
+
+      gates: [
+        { label: 'Active — 140 PV-Q', have: SERIES.pvq[i], need: 140 },
+        { label: 'Cycles — 280 PV-Q', have: SERIES.pvq[i], need: 280 },
+        { label: 'Binary qualified', have: 1, need: 1 },
+      ].map((g) => {
+        const met = g.have >= g.need;
+        return {
+          label: g.label,
+          value: g.need > 1 ? fmt(g.have) : 'Met',
+          iconClass: met ? 'ph-fill ph-check-circle' : 'ph ph-warning-circle',
+          iconStyle: 'font-size:16px;line-height:1;flex-shrink:0;color:' + (met ? '#2ABB7F' : '#F97316') + ';',
+          valueStyle: 'font-weight:600;font-size:12px;line-height:1.4;font-variant-numeric:tabular-nums;color:' + (met ? '#22A06B' : '#C2410C') + ';',
+          fillStyle: 'display:block;width:' + Math.min(100, (g.have / g.need) * 100).toFixed(0) + '%;height:100%;border-radius:999px;background:' + (met ? '#2ABB7F' : '#F97316') + ';',
+        };
+      }),
+
+      quickLinks: QUICK.map((k) => {
+        const t = TONE_TILES[k.tone];
+        return {
+          label: k.label, iconClass: 'ph ph-' + k.icon,
+          tileStyle: 'width:36px;height:36px;border-radius:10px;background:' + t[0] + ';display:flex;align-items:center;justify-content:center;flex-shrink:0;',
+          iconStyle: 'font-size:19px;line-height:1;color:' + t[1] + ';',
+          go: () => this.notify(k.label, 'This is where the ' + k.label.toLowerCase() + ' flow opens.'),
+        };
+      }),
+
+      weekChoices: WEEKS.map((w) => this.chip(w.label, w.id === st.week, () => this.setState({ week: w.id }))),
+      compareCaption: week.range + (week.open ? ' · in progress' : ' · closed') + (prev != null ? ' vs ' + WEEKS[prev].label : ''),
+      snapshotGroups: groupDef.map((g, k) => ({
+        title: g.title, subtitle: g.subtitle, metrics: g.metrics,
+        iconClass: 'ph ph-' + g.icon,
+        open: st.openGroup === g.id,
+        caretClass: st.openGroup === g.id ? 'ph ph-caret-up' : 'ph ph-caret-down',
+        toggle: () => this.setState({ openGroup: st.openGroup === g.id ? null : g.id }),
+        wrapStyle: 'border-top:1px solid #E3E8EF;' + (k === 0 ? '' : ''),
+      })),
+
+      growthWindows: ['3 days', '1 week', '30 days'].map((w) =>
+        this.segment(w, w === st.growth, () => this.setState({ growth: w }))),
+      growthCaption: gw.caption,
+      growthStats: gw.stats.map((s) => {
+        const now = parseInt(String(s.value).replace(/,/g, ''), 10);
+        const d = this.delta(now, s.prev);
+        const max = Math.max.apply(null, s.spark), min = Math.min.apply(null, s.spark);
+        const range = max - min || 1;
+        return {
+          label: s.label, value: s.value, delta: d.text,
+          deltaStyle: 'font-weight:500;font-size:11px;line-height:1.4;white-space:nowrap;color:' + d.color + ';',
+          spark: s.spark.map((v, k) => ({
+            style: 'flex:1;display:block;height:' + Math.max(3, Math.round(((v - min) / range) * 16) + 4) + 'px;border-radius:2px;background:' + (k === s.spark.length - 1 ? '#0F60F4' : '#CFDFFD') + ';',
+          })),
+        };
+      }),
+
+      notifications: NOTIFS.map((n) => {
+        const t = TONE_TILES[n.tone];
+        return Object.assign({}, n, avatar(n.person, 32), {
+          iconClass: 'ph ph-' + n.icon,
+          tileStyle: 'width:32px;height:32px;border-radius:8px;background:' + t[0] + ';display:flex;align-items:center;justify-content:center;flex-shrink:0;',
+          iconStyle: 'font-size:17px;line-height:1;color:' + t[1] + ';',
+          text: () => this.notify('Opening messages', 'Starting a text to ' + n.person + '.'),
+          email: () => this.notify('Opening email', 'Composing an email to ' + n.person + '.'),
+          call: () => this.notify('Calling', 'Dialing ' + n.person + '.'),
+        });
+      }),
+
+      projectedLegs: [
+        { label: 'Left leg', icon: 'arrow-line-left', total: '4,020 QV', note: '31 active subscriptions · 2 lapsing in week 3', weeks: [78, 92, 70, 100] },
+        { label: 'Right leg', icon: 'arrow-line-right', total: '3,180 QV', note: '24 active subscriptions · your weaker side', weeks: [64, 58, 74, 82] },
+      ].map((l) => Object.assign({}, l, {
+        iconClass: 'ph ph-' + l.icon,
+        weeks: l.weeks.map((h, k) => ({
+          label: 'W' + (k + 1),
+          barStyle: 'display:block;width:100%;height:' + Math.max(6, Math.round(h * 0.48)) + 'px;border-radius:3px 3px 0 0;background:' + (h >= 90 ? '#0F60F4' : '#CFDFFD') + ';',
+        })),
+      })),
+
+      legTabs: [
+        this.segment('Left leg', st.leg === 'left', () => this.setState({ leg: 'left' })),
+        this.segment('Right leg', st.leg === 'right', () => this.setState({ leg: 'right' })),
+      ],
+      binaryRows: binary.map((b) => {
+        const total = b.left + b.right;
+        const d = this.delta(total, b.prev);
+        return Object.assign({}, b, avatar(b.name, 40), {
+          left: fmt(b.left), right: fmt(b.right), total: fmt(total), lastRight: fmt(b.prevRight),
+          leftBarStyle: 'display:block;width:' + ((b.left / total) * 100).toFixed(1) + '%;background:#0F60F4;',
+          rightBarStyle: 'display:block;width:' + ((b.right / total) * 100).toFixed(1) + '%;background:#4ECDFF;',
+          delta: d.text,
+          deltaStyle: 'font-weight:500;font-size:11px;line-height:1.4;white-space:nowrap;color:' + d.color + ';',
+        });
+      }),
+      binaryCount: 'Showing 5 of ' + (st.leg === 'left' ? '682' : '602'),
+
+      historyWeeks: HISTORY.map((h) => ({
+        label: h.label,
+        barStyle: 'display:block;width:100%;height:' + Math.max(8, Math.round((h.cycles / maxHistory) * 72)) + 'px;border-radius:3px 3px 0 0;background:' + (h.projected ? 'repeating-linear-gradient(135deg,#CFDFFD 0 5px,#EFF6FF 5px 10px)' : h.cycles === maxHistory ? '#0F60F4' : '#9FBFFB') + ';',
+      })),
+      bestWeekLabel: 'Jan 10',
+      bestWeekAmount: money(12 * CYCLE_VALUE).replace('.00', ''),
+      avgWeek: money(Math.round(((11 + 12 + 10 + 9) / 4) * CYCLE_VALUE)).replace('.00', ''),
+
+      commissionRows: COMMISSION_ROWS.map((c) => ({
+        range: c.range, qualifying: c.qualifying, cycles: c.cycles,
+        commission: money(c.commission),
+        payout: c.payout == null ? 'Pending' : money(c.payout),
+        payoutStyle: c.payout == null
+          ? 'display:inline-flex;align-items:center;height:24px;padding:2px 8px;border-radius:999px;background:#FFEDD5;font-weight:500;font-size:12px;line-height:1.4;color:#C2410C;'
+          : 'font-weight:600;font-size:14px;line-height:1.4;font-variant-numeric:tabular-nums;color:' + (c.payout < c.commission ? '#F97316' : '#2ABB7F') + ';',
+      })),
+
+      tierMarks: [
+        { label: 'Bronze', months: '3mo', done: true, align: 'flex-start' },
+        { label: 'Silver', months: '9mo', done: true, align: 'center' },
+        { label: 'Gold', months: '18mo', done: true, align: 'center' },
+        { label: 'Platinum', months: '24mo', done: false, align: 'flex-end' },
+      ].map((t) => Object.assign({}, t, {
+        labelStyle: 'font-weight:600;font-size:10px;line-height:1.4;color:' + (t.done ? '#0F60F4' : '#97A3B6') + ';',
+      })),
+      currentPerks: ['15% product credit every order', 'Free shipping above 150 BV', 'Early access to bundles'],
+      nextPerks: ['25% product credit', 'Free Vitality Pack twice a year', 'Priority support line'],
+
+      languages: LANGS.map((l) => this.chip(l, l === st.language, () => this.setState({ language: l }))),
+      activeLanguage: st.language,
+      resources: RESOURCES.map((r) => Object.assign({}, r, { iconClass: 'ph ph-' + r.icon })),
+
+      socials: SOCIALS.map((s) => {
+        const active = s.id === st.social;
+        return {
+          label: s.label, iconClass: 'ph ph-' + s.icon,
+          go: () => this.setState({ social: s.id }),
+          style: 'flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:8px;cursor:pointer;background:' + (active ? '#0F60F4' : '#FFFFFF') + ';box-shadow:' + (active ? 'none' : 'inset 0 0 0 1px #E3E8EF') + ';',
+          iconStyle: 'font-size:17px;line-height:1;color:' + (active ? '#FFFFFF' : '#364153') + ';',
+          labelStyle: 'font-weight:500;font-size:12px;line-height:1.4;white-space:nowrap;color:' + (active ? '#FFFFFF' : '#364153') + ';',
+        };
+      }),
+      activeSocialIcon: 'ph ph-' + social.icon,
+      activeSocialHandle: social.handle,
+      socialPosts: (SOCIAL_POSTS[st.social] || []).map((p) => ({
+        body: p.body, when: p.when, likes: p.likes, comments: p.comments,
+        badge: p.badge || null, isVideo: !!p.isVideo,
+        mediaStyle: 'position:relative;display:flex;align-items:center;justify-content:center;height:196px;'
+          + (p.img ? 'background-image:url(' + p.img + ');background-size:cover;background-position:center;'
+                   : 'background:' + (POST_TONES[p.tone] || POST_TONES.blue) + ';'),
+      })),
+
+      tabs: TABS.map((t) => {
+        const active = t.id === st.tab && t.id !== 'more';
+        return {
+          label: t.label,
+          iconClass: (active ? 'ph-fill ph-' : 'ph ph-') + t.icon,
+          iconStyle: 'font-size:22px;line-height:1;color:' + (active ? '#0F60F4' : '#677489') + ';',
+          labelStyle: 'font-weight:' + (active ? 600 : 500) + ';font-size:10px;line-height:1.3;color:' + (active ? '#0F60F4' : '#677489') + ';',
+          go: () => (t.id === 'more' ? this.setState({ navOpen: true }) : this.setState({ tab: t.id })),
+        };
+      }),
+
+      /* ── nav sheet ─────────────────────────────────────────────── */
+      navOpen: st.navOpen,
+      openNav: () => this.setState({ navOpen: true }),
+      closeNav: () => this.setState({ navOpen: false }),
+      stopEvt: (e) => e.stopPropagation(),
+      navMeName: 'John Doyle',
+      navMeMeta: 'D100008 · Diamond Ambassador',
+      navGroups: [
+        { title: 'Your business', items: [
+          ['Home', 'ph-house', st.tab === 'home', ''], ['Funds', 'ph-money', false, ''],
+          ['Commissions', 'ph-chart-line-up', false, ''], ['Orders', 'ph-shopping-bag-open', st.tab === 'orders', ''],
+          ['AutoShip', 'ph-repeat', false, ''], ['Rewards', 'ph-gift', st.tab === 'rewards', '2'],
+        ] },
+        { title: 'Your organization', items: [
+          ['Downline', 'ph-git-fork', false, ''], ['Groups', 'ph-users-three', st.tab === 'team', '21'],
+          ['Growth', 'ph-trend-up', false, ''], ['Enroll', 'ph-user-plus', false, ''],
+          ['Binary stats', 'ph-chart-bar', false, ''], ['Training', 'ph-book-open', false, ''],
+        ] },
+      ].map((g) => ({
+        title: g.title,
+        items: g.items.map(([label, icon, on, badge]) => ({
+          label, badge, showBadge: !!badge,
+          iconClass: (on ? 'ph-fill ' : 'ph ') + icon,
+          go: () => { this.setState({ navOpen: false }); if (!on) this.notify(label, 'Opening ' + label + '.'); },
+          tileStyle: 'min-height:88px;border-radius:12px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;background:' + (on ? '#EFF6FF' : '#F8FAFC') + ';box-shadow:inset 0 0 0 1px ' + (on ? '#9FBFFB' : '#E3E8EF') + ';',
+          iconWrapStyle: 'position:relative;width:40px;height:40px;border-radius:999px;display:flex;align-items:center;justify-content:center;background:' + (on ? '#0F60F4' : '#FFFFFF') + ';box-shadow:' + (on ? 'none' : 'inset 0 0 0 1px #E3E8EF') + ';',
+          iconStyle: 'font-size:20px;line-height:1;color:' + (on ? '#FFFFFF' : '#364153') + ';',
+          badgeStyle: 'position:absolute;top:-3px;right:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#F15B50;box-shadow:0 0 0 2px ' + (on ? '#EFF6FF' : '#F8FAFC') + ';display:flex;align-items:center;justify-content:center;font-weight:700;font-size:10px;line-height:1;color:#FFFFFF;font-variant-numeric:tabular-nums;',
+          labelStyle: 'font-weight:600;font-size:12px;line-height:1.3;text-align:center;color:' + (on ? '#0F60F4' : '#364153') + ';',
+        })),
+      })),
+      navUtility: [
+        ['Settings', 'ph-gear-six'], ['Help & Support', 'ph-headset'], ['Sign out', 'ph-sign-out'],
+      ].map(([label, icon]) => ({
+        label, iconClass: 'ph ' + icon,
+        go: () => { this.setState({ navOpen: false }); this.notify(label, 'Opening ' + label + '.'); },
+        iconStyle: 'font-size:20px;line-height:1;flex-shrink:0;color:' + (label === 'Sign out' ? '#F15B50' : '#364153') + ';',
+        labelStyle: 'font-weight:600;font-size:14px;line-height:1.4;flex:1 1 auto;min-width:0;color:' + (label === 'Sign out' ? '#F15B50' : '#364153') + ';',
+      })),
+
+      toast: st.toast,
+      toastTitle: st.toastTitle,
+      hideToast: () => this.setState({ toast: null }),
+    };
+  }
+}
+</script>
+</body>
+</html>

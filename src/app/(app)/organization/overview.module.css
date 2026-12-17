@@ -1,0 +1,36 @@
+/* Organization overview — layout only; colours through tokens. */
+.filters { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.filters select { width: auto; }
+.seg { display: inline-flex; padding: 2px; gap: 2px; border-radius: 8px; background: var(--nf-bg-muted); }
+.segBtn { min-height: 32px; padding: 0 12px; border-radius: 6px; display: flex; align-items: center; border: 0; background: transparent; font-weight: 500; font-size: 12px; color: var(--nf-text-contrast); cursor: pointer; white-space: nowrap; }
+.segBtn.isOn { background: var(--nf-bg-canvas); color: var(--nf-text-primary); box-shadow: 0 1px 2px 0 rgba(12,17,28,0.06); }
+.label { font-size: 12px; font-weight: 500; color: var(--nf-text-subtle); display: inline-flex; align-items: center; gap: 8px; }
+
+.rankRow { display: grid; grid-template-columns: minmax(170px,auto) 56px minmax(0,1fr); align-items: center; gap: 12px; min-height: 40px; padding: 4px 8px; border-radius: 8px; border: 0; background: transparent; width: 100%; text-align: left; font: inherit; cursor: pointer; }
+.rankRow:hover { background: var(--nf-bg-subtle); }
+.rankRow.isOn { background: var(--nf-bg-info-surface); }
+.rankName { font-size: 12px; font-weight: 600; color: var(--nf-text-subtle); display: flex; align-items: center; gap: 8px; min-width: 0; }
+.rankCount { font-size: 12px; font-weight: 600; color: var(--nf-text-primary); text-align: right; font-variant-numeric: tabular-nums; }
+.rankBar { height: 10px; border-radius: 999px; background: var(--nf-chart-gridline); overflow: hidden; }
+.rankBar > span { display: block; height: 100%; border-radius: 999px; }
+
+.mixRow { display: grid; grid-template-columns: minmax(0,1fr) 64px 56px; align-items: center; gap: 12px; font-size: 12px; min-height: 36px; }
+.mixName { font-weight: 600; color: var(--nf-text-subtle); display: flex; align-items: center; gap: 8px; min-width: 0; }
+.mixName i { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+.mixNum { text-align: right; font-weight: 600; color: var(--nf-text-primary); font-variant-numeric: tabular-nums; }
+.mixPct { text-align: right; font-weight: 400; color: var(--nf-text-contrast); font-variant-numeric: tabular-nums; }
+
+.linkGrid { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 12px; }
+.linkCard { display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 12px; background: var(--nf-bg-canvas); box-shadow: var(--nf-e1-card); color: var(--nf-text-primary); text-decoration: none; min-width: 0; }
+.linkCard:hover { box-shadow: var(--nf-e1-card-selected); color: var(--nf-text-primary); text-decoration: none; }
+.linkTitle { font-weight: 600; font-size: 14px; }
+.linkBody { font-weight: 400; font-size: 12px; color: var(--nf-text-contrast); }
+
+.drawerList { display: flex; flex-direction: column; }
+.personRow { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 0; border-bottom: var(--nf-divider-solid); }
+.personRow:last-child { border-bottom: 0; }
+.personMeta { display: flex; flex-direction: column; gap: 1px; flex: 1 1 auto; min-width: 0; }
+.personNum { text-align: right; font-size: 12px; font-weight: 600; color: var(--nf-text-primary); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+@media (max-width: 1279px) { .linkGrid { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+@media (max-width: 959px) { .linkGrid { grid-template-columns: repeat(2, minmax(0,1fr)); } .rankRow { grid-template-columns: minmax(0,1fr) 56px minmax(0,1.2fr); } }

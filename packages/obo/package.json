@@ -1,0 +1,19 @@
+{
+  "name": "@kwikit/obo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Order on behalf of (OBO) for affiliate dashboards: downline authorization, recipient store links, order attribute parsing and validation, attribution on ingest and the two OBO listings.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./drizzle": "./src/drizzle/index.ts"
+  },
+  "dependencies": {
+    "@kwikit/bff-core": "*",
+    "@kwikit/bydesign-client": "*",
+    "@kwikit/rep-scope": "*"
+  },
+  "peerDependencies": {
+    "drizzle-orm": ">=0.45 <1"
+  }
+}

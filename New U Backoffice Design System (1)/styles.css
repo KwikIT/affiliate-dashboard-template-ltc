@@ -1,0 +1,12 @@
+/* New U Life Design System — global CSS entry point.
+   Consumers link this one file. Import order matters:
+   primitives, then the layers that reference them, then the reset. */
+
+@import './tokens/colors.css';
+@import './tokens/typography.css';
+@import './tokens/layout.css';
+@import './tokens/effects.css';
+@import './tokens/semantic.css';
+@import './tokens/fig-tokens.css';
+@import './tokens/fig-typography.css';
+@import './tokens/base.css';

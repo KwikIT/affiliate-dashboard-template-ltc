@@ -1,0 +1,16 @@
+node_modules
+packages/*/dist
+.next
+out
+.vercel
+.env*.local
+.DS_Store
+*.log
+tsconfig.tsbuildinfo
+next-env.d.ts
+.env*
+!.env.example
+bydesign-discovery.json
+
+# Temporary tarballs from cloud test copies
+.stage-*.tar

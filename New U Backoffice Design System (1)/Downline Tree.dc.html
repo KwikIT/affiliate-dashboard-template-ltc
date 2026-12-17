@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;800&display=swap" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/bold/style.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css" />
+<style>
+  body { margin:0; background:#FFFFFF; font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif; -webkit-font-smoothing:antialiased; }
+  * { box-sizing:border-box; }
+  a { color:#0F60F4; text-decoration:none; }
+  a:hover { color:#0B50DB; }
+  input, button { font-family:inherit; }
+  .nul-canvas { overflow:auto; background:#F8FAFC;
+    background-image:radial-gradient(#E3E8EF 1px, transparent 1px); background-size:20px 20px; }
+  .nul-rail { overflow-x:auto; scrollbar-width:none; }
+  .nul-rail::-webkit-scrollbar { display:none; }
+  @media (max-width: 1279px) {
+    .nul-shell { grid-template-columns: minmax(0,1fr) !important; }
+  }
+</style>
+</helmet>
+
+<div style="display:flex;align-items:stretch;width:100%;height:100vh;background:#FFFFFF;color:#111729;overflow:hidden;">
+
+  <aside style="flex:0 0 256px;width:256px;height:100vh;overflow-y:auto;background:#F8FAFC;border:1px solid #E3E8EF;display:flex;flex-direction:column;flex-shrink:0;">
+    <div style="height:60px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;">
+      <img src="assets/newulife-logo.svg" alt="New U Life" style="display:block;width:128px;height:auto;" />
+      <i class="ph ph-arrow-line-left" style="font-size:16px;color:#677489;line-height:1;cursor:pointer;"></i>
+    </div>
+    <div style="padding:4px 20px;flex-shrink:0;"><div style="height:0;border-top:1px dashed #E3E8EF;"></div></div>
+    <nav style="padding:16px 20px 20px;display:flex;flex-direction:column;gap:4px;flex:1 1 auto;">
+      <div style="height:36px;border-radius:4px;padding:8px;display:flex;align-items:center;gap:8px;cursor:pointer;"><i class="ph ph-share-network" style="font-size:18px;color:#0F60F4;line-height:1;"></i><span style="font-weight:600;font-size:14px;line-height:1.4;color:#0F60F4;">Organization</span><i class="ph ph-caret-up" style="margin-left:auto;font-size:14px;color:#0F60F4;line-height:1;"></i></div>
+      <div style="display:flex;flex-direction:column;gap:2px;padding-left:26px;">
+        <div style="min-height:32px;border-radius:4px;padding:6px 8px;display:flex;align-items:center;cursor:pointer;" style-hover="background:#F1F4F8;"><span style="font-weight:500;font-size:13px;line-height:1.4;color:#677489;">Enroll Distributor</span></div>
+        <div style="min-height:32px;border-radius:4px;padding:6px 8px;display:flex;align-items:center;cursor:pointer;" style-hover="background:#F1F4F8;"><span style="font-weight:500;font-size:13px;line-height:1.4;color:#677489;">Groups</span></div>
+        <div style="min-height:32px;border-radius:4px;background:#F1F4F8;padding:6px 8px;display:flex;align-items:center;cursor:pointer;"><span style="font-weight:600;font-size:13px;line-height:1.4;color:#0F60F4;">Graphical Genealogy</span></div>
+        <div style="min-height:32px;border-radius:4px;padding:6px 8px;display:flex;align-items:center;cursor:pointer;" style-hover="background:#F1F4F8;"><span style="font-weight:500;font-size:13px;line-height:1.4;color:#677489;">Tree View Genealogy</span></div>
+        <div style="min-height:32px;border-radius:4px;padding:6px 8px;display:flex;align-items:center;cursor:pointer;" style-hover="background:#F1F4F8;"><span style="font-weight:500;font-size:13px;line-height:1.4;color:#677489;">Advanced Genealogy Report</span></div>
+        <div style="min-height:32px;border-radius:4px;padding:6px 8px;display:flex;align-items:center;cursor:pointer;" style-hover="background:#F1F4F8;"><span style="font-weight:500;font-size:13px;line-height:1.4;color:#677489;">Recognition Report</span></div>
+        <div style="min-height:32px;border-radius:4px;padding:6px 8px;display:flex;align-items:center;cursor:pointer;" style-hover="background:#F1F4F8;"><span style="font-weight:500;font-size:13px;line-height:1.4;color:#677489;">Holding Tank</span></div>
+      </div>
+      <div style="height:36px;border-radius:4px;padding:8px;display:flex;align-items:center;gap:8px;cursor:pointer;margin-top:4px;" style-hover="background:#F1F4F8;"><i class="ph ph-shopping-cart" style="font-size:18px;color:#364153;line-height:1;"></i><span style="font-weight:600;font-size:14px;line-height:1.4;color:#364153;">Orders</span><i class="ph ph-caret-down" style="margin-left:auto;font-size:14px;color:#97A3B6;line-height:1;"></i></div>
+      <div style="height:36px;border-radius:4px;padding:8px;display:flex;align-items:center;gap:8px;cursor:pointer;" style-hover="background:#F1F4F8;"><i class="ph ph-money" style="font-size:18px;color:#364153;line-height:1;"></i><span style="font-weight:600;font-size:14px;line-height:1.4;color:#364153;">Commissions</span><i class="ph ph-caret-down" style="margin-left:auto;font-size:14px;color:#97A3B6;line-height:1;"></i></div>
+      <div style="height:36px;border-radius:4px;padding:8px;display:flex;align-items:center;gap:8px;cursor:pointer;" style-hover="background:#F1F4F8;"><i class="ph ph-book-open" style="font-size:18px;color:#364153;line-height:1;"></i><span style="font-weight:600;font-size:14px;line-height:1.4;color:#364153;">Reports</span><i class="ph ph-caret-down" style="margin-left:auto;font-size:14px;color:#97A3B6;line-height:1;"></i></div>
+    </nav>
+  </aside>
+
+  <div style="flex:1 1 auto;min-width:0;display:flex;flex-direction:column;height:100vh;">
+
+    <header style="height:64px;border:1px solid #E3E8EF;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-shrink:0;background:#FFFFFF;">
+      <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+        <span style="font-weight:500;font-size:12px;line-height:1.4;color:#677489;cursor:pointer;flex-shrink:0;">Organization</span>
+        <i class="ph ph-caret-right" style="font-size:12px;color:#CDD5E0;line-height:1;flex-shrink:0;"></i>
+        <span style="font-weight:600;font-size:12px;line-height:1.4;color:#111729;flex-shrink:0;">Graphical Genealogy</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+        <span style="display:inline-flex;align-items:center;gap:8px;height:36px;padding:8px 12px;border-radius:4px;background:#F8FAFC;font-weight:600;font-size:12px;line-height:1.4;color:#364153;white-space:nowrap;"><i class="ph-fill ph-crown" style="font-size:16px;color:#946F00;line-height:1;"></i>Diamond Ambassador</span>
+        <div style="width:36px;height:36px;border-radius:6px;background:#F1F4F8;padding:2px;display:flex;align-items:center;cursor:pointer;"><span style="width:32px;height:32px;border-radius:4px;background:#FFFFFF;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;line-height:1.4;color:#0F60F4;">MH</span></div>
+      </div>
+    </header>
+
+    <div style="padding:14px 24px;border-bottom:1px solid #E3E8EF;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;flex-shrink:0;background:#FFFFFF;">
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0;">
+        <sc-for list="{{ crumbs }}" as="cb" hint-placeholder-count="1">
+          <span onClick="{{ cb.go }}" style="{{ cb.style }}">{{ cb.label }}</span>
+          <sc-if value="{{ cb.sep }}" hint-placeholder-val="{{ false }}"><i class="ph ph-caret-right" style="font-size:12px;color:#CDD5E0;line-height:1;"></i></sc-if>
+        </sc-for>
+        <sc-if value="{{ notAtRoot }}" hint-placeholder-val="{{ false }}">
+          <span onClick="{{ goRoot }}" style="display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:0 8px;margin-left:6px;border-radius:8px;box-shadow:inset 0 0 0 1px #E3E8EF;font-weight:500;font-size:12px;line-height:1.4;color:#0F60F4;cursor:pointer;background:#FFFFFF;"><i class="ph ph-house" style="font-size:14px;line-height:1;"></i>Back to top</span>
+        </sc-if>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <div style="height:36px;border-radius:4px;background:#F8FAFC;box-shadow:inset 0 0 0 1px #E3E8EF;padding:8px 12px;display:flex;align-items:center;gap:10px;width:240px;">
+          <i class="ph ph-magnifying-glass" style="font-size:18px;color:#677489;line-height:1;flex-shrink:0;"></i>
+          <input value="{{ query }}" onChange="{{ setQuery }}" placeholder="Name or ID" style="flex:1 1 auto;min-width:0;border:none;outline:none;background:transparent;font-weight:600;font-size:13px;line-height:1.4;color:#111729;" />
+        </div>
+        <div style="display:flex;padding:2px;gap:2px;border-radius:8px;background:#F1F4F8;">
+          <sc-for list="{{ treeModes }}" as="tm" hint-placeholder-count="2">
+            <div onClick="{{ tm.go }}" style="{{ tm.style }}"><span style="{{ tm.labelStyle }}">{{ tm.label }}</span></div>
+          </sc-for>
+        </div>
+        <div style="display:flex;padding:2px;gap:2px;border-radius:8px;background:#F1F4F8;">
+          <sc-for list="{{ levelOptions }}" as="lv" hint-placeholder-count="3">
+            <div onClick="{{ lv.go }}" style="{{ lv.style }}"><span style="{{ lv.labelStyle }}">{{ lv.label }}</span></div>
+          </sc-for>
+        </div>
+        <div style="display:flex;align-items:center;gap:2px;padding:2px;border-radius:8px;box-shadow:inset 0 0 0 1px #E3E8EF;background:#FFFFFF;">
+          <span onClick="{{ zoomOut }}" title="Zoom out" style="width:32px;height:32px;border-radius:6px;display:flex;align-items:center;justify-content:center;cursor:pointer;" style-hover="background:#F1F4F8;"><i class="ph ph-minus" style="font-size:16px;color:#364153;line-height:1;"></i></span>
+          <span onClick="{{ zoomReset }}" style="min-width:52px;text-align:center;font-weight:600;font-size:12px;line-height:1.4;color:#364153;cursor:pointer;font-variant-numeric:tabular-nums;">{{ zoomLabel }}</span>
+          <span onClick="{{ zoomIn }}" title="Zoom in" style="width:32px;height:32px;border-radius:6px;display:flex;align-items:center;justify-content:center;cursor:pointer;" style-hover="background:#F1F4F8;"><i class="ph ph-plus" style="font-size:16px;color:#364153;line-height:1;"></i></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="nul-shell" style="flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);">
+
+      <div style="position:relative;min-width:0;display:flex;flex-direction:column;">
+
+        <div style="position:absolute;top:16px;left:16px;z-index:20;display:flex;flex-direction:column;gap:10px;width:220px;">
+          <div style="border-radius:12px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8EF, 0 4px 16px 0 rgba(0,0,0,0.04);padding:14px;display:flex;flex-direction:column;gap:12px;">
+            <span style="font-weight:600;font-size:12px;line-height:1.4;color:#111729;">Leg balance from here</span>
+            <sc-for list="{{ legSummary }}" as="ls" hint-placeholder-count="2">
+              <div style="display:flex;flex-direction:column;gap:5px;">
+                <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;">
+                  <span style="display:flex;align-items:center;gap:5px;"><span style="{{ ls.dotStyle }}"></span><span style="font-weight:600;font-size:11px;line-height:1.4;color:#364153;">{{ ls.label }}</span></span>
+                  <span style="font-weight:600;font-size:11px;line-height:1.4;color:#111729;font-variant-numeric:tabular-nums;">{{ ls.count }}</span>
+                </div>
+                <span style="height:6px;border-radius:999px;background:#F1F4F8;overflow:hidden;"><span style="{{ ls.fillStyle }}"></span></span>
+                <span style="font-weight:400;font-size:10px;line-height:1.4;color:#677489;">{{ ls.volume }}</span>
+              </div>
+            </sc-for>
+            <div style="height:0;border-top:1px dashed #E3E8EF;"></div>
+            <span style="font-weight:400;font-size:11px;line-height:1.5;color:#677489;text-wrap:pretty;">{{ weakerNote }}</span>
+          </div>
+
+          <div style="border-radius:12px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8EF, 0 4px 16px 0 rgba(0,0,0,0.04);padding:14px;display:flex;flex-direction:column;gap:10px;">
+            <span style="font-weight:600;font-size:12px;line-height:1.4;color:#111729;">Legend</span>
+            <sc-for list="{{ legend }}" as="lg" hint-placeholder-count="6">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span style="{{ lg.markStyle }}"><i class="{{ lg.iconClass }}" style="{{ lg.iconStyle }}"></i></span>
+                <span style="font-weight:500;font-size:11px;line-height:1.4;color:#364153;">{{ lg.label }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+
+        <div class="nul-canvas" style="flex:1 1 auto;min-height:0;position:relative;">
+          <div style="{{ stageStyle }}">
+            <div style="{{ innerStyle }}">
+              {{ connectors }}
+              <sc-for list="{{ nodes }}" as="n" hint-placeholder-count="7">
+                <div style="{{ n.wrapStyle }}">
+                  <sc-if value="{{ n.isSlot }}" hint-placeholder-val="{{ false }}">
+                    <div onClick="{{ n.place }}" style="{{ n.slotStyle }}">
+                      <i class="ph ph-plus-circle" style="font-size:22px;color:#97A3B6;line-height:1;"></i>
+                      <span style="font-weight:600;font-size:11px;line-height:1.4;color:#677489;">Open position</span>
+                      <span style="font-weight:500;font-size:10px;line-height:1.4;color:#0F60F4;">Place someone here</span>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{ n.isPerson }}" hint-placeholder-val="{{ true }}">
+                    <div onClick="{{ n.select }}" style="{{ n.cardStyle }}">
+                      <div style="display:flex;align-items:center;gap:8px;">
+                        <span style="{{ n.avatarStyle }}">{{ n.initials }}</span>
+                        <span style="display:flex;flex-direction:column;gap:1px;flex:1 1 auto;min-width:0;">
+                          <span style="font-weight:600;font-size:12px;line-height:1.35;color:#111729;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ n.name }}</span>
+                          <span style="font-weight:400;font-size:10px;line-height:1.35;color:#677489;font-variant-numeric:tabular-nums;">{{ n.idLabel }}</span>
+                        </span>
+                        <span style="{{ n.sideStyle }}">{{ n.side }}</span>
+                      </div>
+                      <div style="display:flex;align-items:center;gap:6px;">
+                        <span style="{{ n.rankStyle }}">{{ n.rank }}</span>
+                        <span style="font-weight:600;font-size:10px;line-height:1.4;color:#364153;font-variant-numeric:tabular-nums;margin-left:auto;">{{ n.pv }}</span>
+                      </div>
+                      <div style="display:flex;align-items:center;gap:4px;">
+                        <sc-for list="{{ n.flags }}" as="fl" hint-placeholder-count="2">
+                          <span title="{{ fl.title }}" style="{{ fl.style }}"><i class="{{ fl.iconClass }}" style="{{ fl.iconStyle }}"></i></span>
+                        </sc-for>
+                        <span style="margin-left:auto;font-weight:500;font-size:10px;line-height:1.4;color:#677489;font-variant-numeric:tabular-nums;">{{ n.teamLabel }}</span>
+                      </div>
+                    </div>
+                    <sc-if value="{{ n.hasChildren }}" hint-placeholder-val="{{ false }}">
+                      <span onClick="{{ n.toggle }}" title="{{ n.toggleTitle }}" style="{{ n.toggleStyle }}"><i class="{{ n.toggleIcon }}" style="font-size:14px;color:#FFFFFF;line-height:1;"></i></span>
+                    </sc-if>
+                  </sc-if>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+
+          <sc-if value="{{ hasMatches }}" hint-placeholder-val="{{ false }}">
+            <div style="position:absolute;bottom:16px;left:16px;z-index:20;border-radius:12px;background:#111729;padding:12px 14px;display:flex;align-items:center;gap:12px;box-shadow:0 12px 32px -4px rgba(12,17,28,0.32);">
+              <i class="ph ph-crosshair" style="font-size:18px;color:#7EE2B8;line-height:1;"></i>
+              <span style="display:flex;flex-direction:column;gap:1px;">
+                <span style="font-weight:600;font-size:12px;line-height:1.4;color:#F8FAFC;">{{ matchLabel }}</span>
+                <span style="font-weight:400;font-size:11px;line-height:1.4;color:#CDD5E0;">Highlighted in the tree below</span>
+              </span>
+              <span onClick="{{ clearQuery }}" style="font-weight:500;font-size:11px;line-height:1.4;color:#7EE2B8;cursor:pointer;padding:0 4px;">Clear</span>
+            </div>
+          </sc-if>
+        </div>
+
+        <div style="flex-shrink:0;padding:10px 16px;border-top:1px solid #E3E8EF;background:#FFFFFF;display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+          <span style="font-weight:400;font-size:11px;line-height:1.4;color:#677489;">Drag the canvas to pan · {{ visibleNote }}</span>
+          <span style="margin-left:auto;display:flex;align-items:center;gap:12px;">
+            <sc-for list="{{ canvasStats }}" as="cs" hint-placeholder-count="3">
+              <span style="display:flex;align-items:baseline;gap:5px;"><span style="font-weight:600;font-size:12px;line-height:1.4;color:#111729;font-variant-numeric:tabular-nums;">{{ cs.value }}</span><span style="font-weight:400;font-size:11px;line-height:1.4;color:#677489;">{{ cs.label }}</span></span>
+            </sc-for>
+          </span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <sc-if value="{{ hasSelection }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeProfile }}" style="position:fixed;inset:0;z-index:60;background:rgba(0,0,0,0.2);display:flex;justify-content:flex-end;">
+      <div onClick="{{ stop }}" style="width:680px;max-width:100%;height:100%;background:#FFFFFF;border-radius:16px 0 0 16px;box-shadow:0 12px 32px -4px rgba(12,17,28,0.16);display:flex;flex-direction:column;">
+
+        <div style="padding:20px 24px 0;flex-shrink:0;">
+          <div style="display:flex;align-items:flex-start;gap:14px;">
+            <span style="{{ selAvatarStyle }}">{{ selInitials }}</span>
+            <div style="display:flex;flex-direction:column;gap:6px;flex:1 1 auto;min-width:0;">
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                <span style="font-weight:600;font-size:20px;line-height:1.3;color:#111729;text-wrap:pretty;">{{ selName }}</span>
+                <span style="font-weight:400;font-size:13px;line-height:1.4;color:#677489;font-variant-numeric:tabular-nums;">#{{ selId }}</span>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <span style="{{ selRankStyle }}">{{ selRank }}</span>
+                <span style="{{ selStatusStyle }}">{{ selStatus }}</span>
+                <sc-if value="{{ selAutoship }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;gap:4px;height:24px;padding:2px 10px;border-radius:999px;background:#EFF6FF;font-weight:500;font-size:11px;line-height:1.4;color:#0F60F4;"><i class="ph ph-repeat" style="font-size:12px;line-height:1;"></i>AutoShip</span></sc-if>
+                <span style="display:inline-flex;align-items:center;height:24px;padding:2px 10px;border-radius:999px;background:#F1F4F8;font-weight:500;font-size:11px;line-height:1.4;color:#677489;">{{ selPositionLabel }}</span>
+              </div>
+            </div>
+            <span onClick="{{ closeProfile }}" style="width:40px;height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;" style-hover="background:#F1F4F8;"><i class="ph ph-x" style="font-size:20px;color:#677489;line-height:1;"></i></span>
+          </div>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;padding:16px 0 0;">
+            <div onClick="{{ viewFromHere }}" style="display:inline-flex;height:36px;align-items:center;gap:5px;padding:0 12px;border-radius:8px;background:#0F60F4;box-shadow:inset 0 0 0 1px #0B50DB, inset 0 1.6px 3.2px 0 rgba(255,255,255,0.3), inset 0 -6.4px 12.8px 0 rgba(255,255,255,0.5);cursor:pointer;" style-hover="background:#6FA0F8;"><i class="ph ph-arrow-square-out" style="font-size:16px;color:#FFFFFF;line-height:1;"></i><span style="font-weight:500;font-size:13px;line-height:1.4;color:#FFFFFF;">View tree from here</span></div>
+            <div onClick="{{ selChat }}" style="display:inline-flex;height:36px;align-items:center;gap:5px;padding:0 12px;border-radius:8px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8EF;cursor:pointer;" style-hover="background:#F8FAFC;"><i class="ph ph-chat-circle-text" style="font-size:16px;color:#364153;line-height:1;"></i><span style="font-weight:500;font-size:13px;line-height:1.4;color:#364153;">Message</span></div>
+            <div onClick="{{ selCall }}" style="display:inline-flex;height:36px;align-items:center;gap:5px;padding:0 12px;border-radius:8px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8EF;cursor:pointer;" style-hover="background:#F8FAFC;"><i class="ph ph-phone" style="font-size:16px;color:#364153;line-height:1;"></i><span style="font-weight:500;font-size:13px;line-height:1.4;color:#364153;">Call</span></div>
+            <div onClick="{{ selOrder }}" style="display:inline-flex;height:36px;align-items:center;gap:5px;padding:0 12px;border-radius:8px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E8EF;cursor:pointer;" style-hover="background:#F8FAFC;"><i class="ph ph-shopping-cart" style="font-size:16px;color:#364153;line-height:1;"></i><span style="font-weight:500;font-size:13px;line-height:1.4;color:#364153;">Place order</span></div>
+          </div>
+
+          <div class="nul-rail" style="display:flex;gap:16px;padding-top:16px;border-bottom:1px solid #E3E8EF;">
+            <sc-for list="{{ profileTabs }}" as="pt" hint-placeholder-count="6">
+              <div onClick="{{ pt.go }}" style="{{ pt.style }}"><span style="{{ pt.labelStyle }}">{{ pt.label }}</span></div>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="flex:1 1 auto;overflow-y:auto;padding:20px 24px 32px;display:flex;flex-direction:column;gap:20px;">
+
+          <sc-if value="{{ tabSnapshot }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex;flex-direction:column;gap:16px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 14px;border-radius:8px;background:#F8FAFC;box-shadow:inset 0 0 0 1px #E3E8EF;">
+                <span style="display:flex;align-items:center;gap:8px;"><i class="ph ph-calendar-blank" style="font-size:16px;color:#677489;line-height:1;"></i><span style="font-weight:600;font-size:12px;line-height:1.4;color:#111729;">Period</span></span>
+                <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                  <sc-for list="{{ periods }}" as="pd" hint-placeholder-count="3">
+                    <div onClick="{{ pd.go }}" style="{{ pd.style }}"><span style="{{ pd.labelStyle }}">{{ pd.label }}</span></div>
+                  </sc-for>
+                </div>
+              </div>
+
+              <sc-for list="{{ metricGroups }}" as="mg" hint-placeholder-count="4">
+                <div style="display:flex;flex-direction:column;gap:10px;">
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <i class="{{ mg.iconClass }}" style="font-size:16px;color:#0F60F4;line-height:1;"></i>
+                    <span style="font-weight:600;font-size:13px;line-height:1.4;color:#111729;">{{ mg.title }}</span>
+                    <span style="font-weight:400;font-size:11px;line-height:1.4;color:#677489;">{{ mg.note }}</span>
+                  </div>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                    <sc-for list="{{ mg.items }}" as="mi" hint-placeholder-count="4">
+                      <div style="{{ mi.cardStyle }}">
+                        <span style="font-weight:400;font-size:11px;line-height:1.45;color:#677489;text-wrap:pretty;">{{ mi.label }}</span>
+                        <span style="{{ mi.valueStyle }}">{{ mi.value }}</span>
+                        <sc-if value="{{ mi.hint }}" hint-placeholder-val="{{ false }}"><span style="{{ mi.hintStyle }}">{{ mi.hint }}</span></sc-if>
+                      </div>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ tabQuals }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:20px;">
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <span style="font-weight:600;font-size:13px;line-height:1.4;color:#111729;">General qualifications</span>
+                <div style="border-radius:8px;box-shadow:inset 0 0 0 1px #E3E8EF;overflow:hidden;">
+                  <sc-for list="{{ qualRows }}" as="qr" hint-placeholder-count="9">
+                    <div style="{{ qr.rowStyle }}">
+                      <span style="font-weight:400;font-size:12px;line-height:1.4;color:#677489;">{{ qr.label }}</span>
+                      <span style="{{ qr.valueStyle }}">{{ qr.value }}</span>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <span style="font-weight:600;font-size:13px;line-height:1.4;color:#111729;">Additional information</span>
+                <div style="border-radius:8px;box-shadow:inset 0 0 0 1px #E3E8EF;overflow:hidden;">
+                  <sc-for list="{{ addlRows }}" as="ar" hint-placeholder-count="3">
+                    <div style="{{ ar.rowStyle }}">
+                      <span style="font-weight:400;font-size:12px;line-height:1.4;color:#677489;">{{ ar.label }}</span>
+                      <span style="{{ ar.valueStyle }}">{{ ar.value }}</span>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ tabRanks }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:16px;">
+              <div style="border-radius:8px;background:#F8FAFC;box-shadow:inset 0 0 0 1px #E3E8EF;padding:14px;display:flex;flex-direction:column;gap:4px;">
+                <span style="font-weight:400;font-size:11px;line-height:1.4;color:#677489;">Bonus run</span>
+                <span style="font-weight:600;font-size:13px;line-height:1.4;color:#111729;">{{ bonusRunDesc }}</span>
+                <span style="font-weight:400;font-size:11px;line-height:1.4;color:#677489;">Committed {{ bonusRunDate }}</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <span style="font-weight:600;font-size:13px;line-height:1.4;color:#111729;">Rank ladder — where they actually are</span>
+                <sc-for list="{{ rankLadder }}" as="rl" hint-placeholder-count="8">
+                  <div style="{{ rl.rowStyle }}">
+                    <i class="{{ rl.iconClass }}" style="{{ rl.iconStyle }}"></i>
+                    <span style="display:flex;flex-direction:column;gap:1px;flex:1 1 auto;min-width:0;">
+                      <span style="{{ rl.nameStyle }}">{{ rl.name }}</span>
+                      <span style="font-weight:400;font-size:10px;line-height:1.4;color:#97A3B6;">{{ rl.req }}</span>
+                    </span>
+                    <span style="{{ rl.badgeStyle }}">{{ rl.badge }}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ tabBinary }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:16px;">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <sc-for list="{{ binaryStats }}" as="bs" hint-placeholder-count="6">
+                  <div style="border-radius:8px;background:#F8FAFC;box-shadow:inset 0 0 0 1px #E3E8EF;padding:12px;display:flex;flex-direction:column;gap:3px;">
+                    <span style="font-weight:400;font-size:11px;line-height:1.45;color:#677489;">{{ bs.label }}</span>
+                    <span style="display:flex;align-items:baseline;gap:6px;"><span style="font-weight:600;font-size:18px;line-height:1.3;color:#111729;font-variant-numeric:tabular-nums;">{{ bs.value }}</span><span style="{{ bs.deltaStyle }}">{{ bs.delta }}</span></span>
+                  </div>
+                </sc-for>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <span style="font-weight:600;font-size:13px;line-height:1.4;color:#111729;">Their leg balance</span>
+                <sc-for list="{{ selLegs }}" as="sl" hint-placeholder-count="2">
+                  <div style="display:flex;flex-direction:column;gap:5px;">
+                    <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;">
+                      <span style="font-weight:500;font-size:12px;line-height:1.4;color:#364153;">{{ sl.label }}</span>
+                      <span style="font-weight:600;font-size:12px;line-height:1.4;color:#111729;font-variant-numeric:tabular-nums;">{{ sl.value }}</span>
+                    </div>
+                    <span style="height:6px;border-radius:999px;background:#F1F4F8;overflow:hidden;"><span style="{{ sl.fillStyle }}"></span></span>
+                  </div>
+                </sc-for>
+              </div>
+              <div style="border-radius:8px;background:#F8FAFC;box-shadow:inset 0 0 0 1px #E3E8EF;padding:12px;display:flex;flex-direction:column;gap:6px;">
+                <span style="font-weight:600;font-size:12px;line-height:1.4;color:#111729;">Upline path</span>
+                <sc-for list="{{ selPath }}" as="sp" hint-placeholder-count="2">
+                  <span onClick="{{ sp.go }}" style="display:flex;align-items:center;gap:6px;cursor:pointer;"><i class="ph ph-arrow-elbow-down-right" style="font-size:12px;color:#CDD5E0;line-height:1;flex-shrink:0;"></i><span style="font-weight:500;font-size:11px;line-height:1.4;color:#0F60F4;">{{ sp.label }}</span></span>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ tabTeam }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:16px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+                <span style="font-weight:600;font-size:13px;line-height:1.4;color:#111729;">Personally sponsored</span>
+                <span style="font-weight:400;font-size:11px;line-height:1.4;color:#677489;">{{ sponsoredCount }}</span>
+              </div>
+              <sc-if value="{{ hasSponsored }}" hint-placeholder-val="{{ true }}">
+                <div style="border-radius:8px;box-shadow:inset 0 0 0 1px #E3E8EF;overflow:hidden;">
+                  <div style="display:grid;grid-template-columns:minmax(0,1fr) 92px 88px 88px;background:#F8FAFC;border-bottom:1px solid #E3E8EF;">
+                    <span style="padding:10px 12px;font-weight:500;font-size:11px;line-height:1.4;color:#677489;">Name</span>
+                    <span style="padding:10px 12px;font-weight:500;font-size:11px;line-height:1.4;color:#677489;">Rank</span>
+                    <span style="padding:10px 12px;font-weight:500;font-size:11px;line-height:1.4;color:#677489;text-align:right;">PQV</span>
+                    <span style="padding:10px 12px;font-weight:500;font-size:11px;line-height:1.4;color:#677489;text-align:right;">CQV</span>
+                  </div>
+                  <sc-for list="{{ sponsored }}" as="sr" hint-placeholder-count="4">
+                    <div style="display:grid;grid-template-columns:minmax(0,1fr) 92px 88px 88px;border-bottom:1px solid #F1F4F8;align-items:center;">
+                      <span style="padding:10px 12px;display:flex;align-items:center;gap:8px;min-width:0;"><span style="{{ sr.avatarStyle }}">{{ sr.initials }}</span><span style="display:flex;flex-direction:column;min-width:0;"><span style="font-weight:600;font-size:12px;line-height:1.4;color:#364153;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ sr.name }}</span><span style="font-weight:400;font-size:10px;line-height:1.4;color:#97A3B6;">{{ sr.id }}</span></span></span>
+                      <span style="padding:10px 12px;font-weight:400;font-size:11px;line-height:1.4;color:#677489;">{{ sr.rank }}</span>
+                      <span style="padding:10px 12px;font-weight:600;font-size:11px;line-height:1.4;color:#364153;text-align:right;font-variant-numeric:tabular-nums;">{{ sr.pqv }}</span>
+                      <span style="padding:10px 12px;font-weight:400;font-size:11px;line-height:1.4;color:#677489;text-align:right;font-variant-numeric:tabular-nums;">{{ sr.cqv }}</span>
+                    </div>
+                  </sc-for>
+                </div>
+              </sc-if>
+              <sc-if value="{{ noSponsored }}" hint-placeholder-val="{{ false }}">
+                <div style="border-radius:8px;background:#F8FAFC;box-shadow:inset 0 0 0 1px #E3E8EF;padding:20px;display:flex;flex-direction:column;align-items:center;gap:4px;">
+                  <span style="font-weight:600;font-size:12px;line-height:1.4;color:#111729;">They have not sponsored anyone yet</span>
+                  <span style="font-weight:400;font-size:11px;line-height:1.5;color:#677489;text-align:center;">One active person on each leg makes them Promoter.</span>
+                </div>
+              </sc-if>
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <span style="font-weight:600;font-size:13px;line-height:1.4;color:#111729;">Subscription (AutoShip) profiles</span>
+                <sc-if value="{{ selAutoship }}" hint-placeholder-val="{{ true }}">
+                  <div style="border-radius:8px;box-shadow:inset 0 0 0 1px #E3E8EF;overflow:hidden;">
+                    <div style="display:grid;grid-template-columns:minmax(0,1fr) 110px 96px;background:#F8FAFC;border-bottom:1px solid #E3E8EF;">
+                      <span style="padding:10px 12px;font-weight:500;font-size:11px;line-height:1.4;color:#677489;">Status</span>
+                      <span style="padding:10px 12px;font-weight:500;font-size:11px;line-height:1.4;color:#677489;">Next run</span>
+                      <span style="padding:10px 12px;font-weight:500;font-size:11px;line-height:1.4;color:#677489;text-align:right;">Volume</span>
+                    </div>
+                    <div style="display:grid;grid-template-columns:minmax(0,1fr) 110px 96px;align-items:center;">
+                      <span style="padding:10px 12px;"><span style="display:inline-flex;align-items:center;gap:4px;height:22px;padding:2px 8px;border-radius:999px;background:#DCFFF1;font-weight:500;font-size:11px;line-height:1.4;color:#22A06B;"><span style="width:5px;height:5px;border-radius:999px;background:#2ABB7F;"></span>Active</span></span>
+                      <span style="padding:10px 12px;font-weight:500;font-size:11px;line-height:1.4;color:#364153;font-variant-numeric:tabular-nums;">{{ autoshipNext }}</span>
+                      <span style="padding:10px 12px;font-weight:600;font-size:11px;line-height:1.4;color:#364153;text-align:right;font-variant-numeric:tabular-nums;">{{ autoshipVolume }}</span>
+                    </div>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ noAutoship }}" hint-placeholder-val="{{ false }}">
+                  <div style="border-radius:8px;background:#FFF7ED;box-shadow:inset 0 0 0 1px #FED7AA;padding:12px;display:flex;gap:10px;align-items:flex-start;">
+                    <i class="ph ph-warning" style="font-size:16px;color:#F97316;line-height:1.4;flex-shrink:0;"></i>
+                    <span style="font-weight:400;font-size:11px;line-height:1.6;color:#364153;">No AutoShip profile. Without one they have to remember to order every month to stay active.</span>
+                  </div>
+                </sc-if>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ tabActivity }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:20px;">
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+                  <span style="font-weight:600;font-size:13px;line-height:1.4;color:#111729;">Activity timeline</span>
+                  <span onClick="{{ moreOrders }}" style="font-weight:500;font-size:12px;line-height:1.4;color:#0F60F4;cursor:pointer;">View more orders</span>
+                </div>
+                <sc-if value="{{ hasActivity }}" hint-placeholder-val="{{ true }}">
+                  <div style="display:flex;flex-direction:column;gap:2px;">
+                    <sc-for list="{{ activity }}" as="ac" hint-placeholder-count="4">
+                      <div style="display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #F1F4F8;">
+                        <span style="{{ ac.tileStyle }}"><i class="{{ ac.iconClass }}" style="{{ ac.iconStyle }}"></i></span>
+                        <span style="display:flex;flex-direction:column;gap:2px;flex:1 1 auto;min-width:0;">
+                          <span style="font-weight:600;font-size:12px;line-height:1.4;color:#111729;">{{ ac.title }}</span>
+                          <span style="font-weight:400;font-size:11px;line-height:1.5;color:#677489;text-wrap:pretty;">{{ ac.body }}</span>
+                        </span>
+                        <span style="font-weight:400;font-size:10px;line-height:1.4;color:#97A3B6;flex-shrink:0;white-space:nowrap;font-variant-numeric:tabular-nums;">{{ ac.date }}</span>
+                      </div>
+                    </sc-for>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ noActivity }}" hint-placeholder-val="{{ false }}">
+                  <div style="border-radius:8px;background:#F8FAFC;box-shadow:inset 0 0 0 1px #E3E8EF;padding:20px;display:flex;flex-direction:column;align-items:center;gap:4px;">
+                    <span style="font-weight:600;font-size:12px;line-height:1.4;color:#111729;">No activity in this period</span>
+                    <span style="font-weight:400;font-size:11px;line-height:1.5;color:#677489;text-align:center;">No orders, no volume, no rank movement.</span>
+                  </div>
+                </sc-if>
+              </div>
+
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+                  <span style="font-weight:600;font-size:13px;line-height:1.4;color:#111729;">Communication history</span>
+                  <span onClick="{{ selChat }}" style="display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:0 10px;border-radius:8px;background:#0F60F4;cursor:pointer;"><i class="ph ph-paper-plane-tilt" style="font-size:14px;color:#FFFFFF;line-height:1;"></i><span style="font-weight:500;font-size:12px;line-height:1.4;color:#FFFFFF;">Send message</span></span>
+                </div>
+                <sc-if value="{{ hasComms }}" hint-placeholder-val="{{ true }}">
+                  <div style="display:flex;flex-direction:column;gap:2px;">
+                    <sc-for list="{{ comms }}" as="cm" hint-placeholder-count="3">
+                      <div style="display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #F1F4F8;">
+                        <span style="{{ cm.tileStyle }}"><i class="{{ cm.iconClass }}" style="{{ cm.iconStyle }}"></i></span>
+                        <span style="display:flex;flex-direction:column;gap:2px;flex:1 1 auto;min-width:0;">
+                          <span style="font-weight:600;font-size:12px;line-height:1.4;color:#111729;">{{ cm.title }}</span>
+                          <span style="font-weight:400;font-size:11px;line-height:1.5;color:#677489;text-wrap:pretty;">{{ cm.body }}</span>
+                        </span>
+                        <span style="font-weight:400;font-size:10px;line-height:1.4;color:#97A3B6;flex-shrink:0;white-space:nowrap;font-variant-numeric:tabular-nums;">{{ cm.date }}</span>
+                      </div>
+                    </sc-for>
+                  </div>
+                </sc-if>
+                <sc-if value="{{ noComms }}" hint-placeholder-val="{{ false }}">
+                  <div style="border-radius:8px;background:#F8FAFC;box-shadow:inset 0 0 0 1px #E3E8EF;padding:20px;display:flex;flex-direction:column;align-items:center;gap:4px;">
+                    <span style="font-weight:600;font-size:12px;line-height:1.4;color:#111729;">You have never messaged them</span>
+                    <span style="font-weight:400;font-size:11px;line-height:1.5;color:#677489;text-align:center;">Worth a first note if they are in your weaker leg.</span>
+                  </div>
+                </sc-if>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;right:24px;bottom:24px;z-index:80;width:360px;border-radius:12px;background:#FFFFFF;padding:16px;display:flex;gap:12px;align-items:flex-start;box-shadow:0 12px 32px -4px rgba(12,17,28,0.12), 0 4px 8px -2px rgba(12,17,28,0.06);">
+      <i class="ph ph-check-circle" style="font-size:20px;color:#2ABB7F;line-height:1.4;flex-shrink:0;"></i>
+      <span style="display:flex;flex-direction:column;gap:2px;flex:1 1 auto;min-width:0;"><span style="font-weight:600;font-size:14px;line-height:1.4;color:#111729;">{{ toastTitle }}</span><span style="font-weight:400;font-size:12px;line-height:1.5;color:#677489;text-wrap:pretty;">{{ toast }}</span></span>
+      <i class="ph ph-x" style="font-size:16px;color:#677489;line-height:1.4;flex-shrink:0;cursor:pointer;" onClick="{{ hideToast }}"></i>
+    </div>
+  </sc-if>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:900}}">
+/* ─────────────────────────────────────────────────────────────
+   Binary genealogy. The layout is computed here, so the SVG
+   connector paths are written from the same coordinates the node
+   cards are absolutely positioned at — they can never drift.
+   ───────────────────────────────────────────────────────────── */
+
+const NODE_W = 182, NODE_H = 96;
+const LEAF_PITCH = 210, LEVEL_GAP = 152;
+const PAD_X = 260, PAD_Y = 40;
+
+const RANKS = [
+  { abbr: 'ASSC', name: 'Associate' }, { abbr: 'PROM', name: 'Promoter' },
+  { abbr: 'EPRO', name: 'Executive Promoter' }, { abbr: 'COOR', name: 'Coordinator' },
+  { abbr: 'COACH', name: 'Coach' }, { abbr: 'LCOACH', name: 'Life Coach' },
+  { abbr: 'AMB', name: 'Ambassador' }, { abbr: 'DAMB', name: 'Diamond Ambassador' },
+];
+
+const NAMES = ['vicki lynn','约翰 史密斯','New U Life','Left Sider','VerbMalaysia DistTest','Maya Okafor','Tomás Rivas','Ruth Mensah','Ada Lindqvist','Sam Ortiz','Priya Nair','Daniel Cho','Elena Vargas','Nathan Idris','Grace Whitfield','Owen Baptiste','Lina Farouk','Marcus Webb','Joy Adeyemi','Ivan Petrov','Hana Sato','Diego Herrera','Nora Kelly','Felix Braun','Amara Diallo','Cole Fisher','Ines Moreau','Rafa Costa','Talia Haddad','Bea Nilsson','Kofi Mensah'];
+
+function seeded(n) { let x = Math.sin(n * 12.9898) * 43758.5453; return x - Math.floor(x); }
+
+/* Build a binary tree keyed by slot path: '' = root, '0' = left, '01' = left-then-right… */
+const TREE = (function build() {
+  const map = {};
+  function make(path, depth) {
+    const seed = path.length * 97 + path.split('').reduce((a, c, i) => a + (+c + 1) * (i + 3), 0) + 11;
+    const r1 = seeded(seed), r2 = seeded(seed + 40), r3 = seeded(seed + 90), r4 = seeded(seed + 150);
+    /* Open positions appear deeper in the tree, as they really do. */
+    if (depth > 0 && r1 < (depth >= 3 ? 0.3 : depth === 2 ? 0.14 : 0)) return;
+
+    const rankIdx = depth === 0 ? 7 : r2 < 0.66 ? 0 : r2 < 0.8 ? 1 : r2 < 0.88 ? 2 : r2 < 0.94 ? 3 : r2 < 0.98 ? 4 : 5;
+    const cancelled = depth > 1 && r4 > 0.955;
+    const pv = cancelled ? 0 : r3 < 0.4 ? Math.floor(r3 * 139) : 140 + Math.floor(r3 * 420);
+
+    map[path] = {
+      path,
+      name: depth === 0 ? 'Matt Hutka' : NAMES[(path.length * 5 + Math.floor(r1 * 29)) % NAMES.length],
+      id: depth === 0 ? 'D100' : (r2 > 0.85 ? 'CN' : 'D0') + String(200000 + Math.floor(r1 * 799999)),
+      side: path.length === 0 ? '' : path[path.length - 1] === '0' ? 'L' : 'R',
+      rankIdx,
+      rank: RANKS[rankIdx].abbr,
+      rankName: RANKS[rankIdx].name,
+      pv,
+      cancelled,
+      active: !cancelled && pv >= 140,
+      autoship: !cancelled && r4 > 0.45,
+      newEnroll: r3 > 0.9,
+      personallyEnrolled: depth <= 1 || r4 < 0.2,
+      depth,
+    };
+    if (depth < 5) { make(path + '0', depth + 1); make(path + '1', depth + 1); }
+  }
+  make('', 0);
+  return map;
+})();
+
+/* Whole-subtree rollups, computed once. */
+const ROLLUP = (function () {
+  const memo = {};
+  function walk(path) {
+    if (memo[path]) return memo[path];
+    const node = TREE[path];
+    if (!node) return { count: 0, volume: 0, active: 0 };
+    const l = walk(path + '0'), r = walk(path + '1');
+    const out = {
+      count: 1 + l.count + r.count,
+      volume: node.pv + l.volume + r.volume,
+      active: (node.active ? 1 : 0) + l.active + r.active,
+      left: l, right: r,
+    };
+    memo[path] = out;
+    return out;
+  }
+  walk('');
+  return memo;
+})();
+
+/* ── SPONSORSHIP TREE — a different shape entirely ────────────
+   Placement is binary; sponsorship is not. Here a person has as many
+   children as they personally enrolled (0-4), there are no L/R sides and
+   no open positions to fill. Matching Bonus pays down THIS tree by level,
+   which is why it needs its own layout rather than a relabelled binary. */
+const SP_LEAF_PITCH = 202;
+
+const SPONSOR = (function build() {
+  const map = {};
+  function kidCount(path, depth) {
+    if (depth >= 4) return 0;
+    const r = seeded(path.length * 53 + path.replace(/\./g, '').split('').reduce((a, c) => a + (+c + 2), 0) + 7);
+    if (depth === 0) return 5;
+    if (depth === 1) return r < 0.2 ? 0 : r < 0.5 ? 1 : r < 0.8 ? 2 : 3;
+    if (depth === 2) return r < 0.45 ? 0 : r < 0.8 ? 1 : 2;
+    return r < 0.7 ? 0 : 1;
+  }
+  function make(path, depth) {
+    const key = path.replace(/\./g, '') || 'r';
+    const seed = key.split('').reduce((a, c, i) => a + (+c + 1) * (i + 5), 0) + depth * 31 + 3;
+    const r1 = seeded(seed), r2 = seeded(seed + 60), r3 = seeded(seed + 120), r4 = seeded(seed + 200);
+    const rankIdx = depth === 0 ? 7 : r2 < 0.58 ? 0 : r2 < 0.74 ? 1 : r2 < 0.84 ? 2 : r2 < 0.91 ? 3 : r2 < 0.97 ? 4 : 5;
+    const cancelled = depth > 1 && r4 > 0.96;
+    const pv = cancelled ? 0 : r3 < 0.38 ? Math.floor(r3 * 139) : 140 + Math.floor(r3 * 420);
+    const n = kidCount(path, depth);
+    map[path] = {
+      path,
+      name: depth === 0 ? 'Matt Hutka' : NAMES[(key.length * 7 + Math.floor(r1 * 31)) % NAMES.length],
+      id: depth === 0 ? 'D100' : (r2 > 0.85 ? 'CN' : 'D0') + String(200000 + Math.floor(r1 * 799999)),
+      side: '',
+      rankIdx, rank: RANKS[rankIdx].abbr, rankName: RANKS[rankIdx].name,
+      pv, cancelled,
+      active: !cancelled && pv >= 140,
+      autoship: !cancelled && r4 > 0.42,
+      newEnroll: r3 > 0.88,
+      personallyEnrolled: depth === 1,
+      depth,
+      kids: n,
+      enrolledOn: ['Jan 4', 'Nov 18', 'Sep 2', 'Jun 27', 'Mar 11', 'Feb 9'][Math.floor(r1 * 6)],
+    };
+    for (let i = 0; i < n; i++) make(path === '' ? String(i) : path + '.' + i, depth + 1);
+  }
+  make('', 0);
+  return map;
+})();
+
+const SP_KIDS = (path) => {
+  const out = [];
+  const n = SPONSOR[path] ? SPONSOR[path].kids : 0;
+  for (let i = 0; i < n; i++) {
+    const k = path === '' ? String(i) : path + '.' + i;
+    if (SPONSOR[k]) out.push(k);
+  }
+  return out;
+};
+
+const SP_ROLLUP = (function () {
+  const memo = {};
+  function walk(path) {
+    if (memo[path]) return memo[path];
+    const node = SPONSOR[path];
+    if (!node) return { count: 0, volume: 0, active: 0, byLevel: {} };
+    const acc = { count: 1, volume: node.pv, active: node.active ? 1 : 0, byLevel: {} };
+    SP_KIDS(path).forEach((k) => {
+      const c = walk(k);
+      acc.count += c.count; acc.volume += c.volume; acc.active += c.active;
+      const rel = SPONSOR[k].depth - node.depth;
+      acc.byLevel[rel] = (acc.byLevel[rel] || 0) + 1;
+      Object.keys(c.byLevel).forEach((lv) => {
+        const at = rel + (+lv);
+        acc.byLevel[at] = (acc.byLevel[at] || 0) + c.byLevel[lv];
+      });
+    });
+    memo[path] = acc;
+    return acc;
+  }
+  walk('');
+  return memo;
+})();
+
+/* Matching Bonus levels by paid-as rank, from Comp Plan v11.2. */
+const MATCH_RATES = [null, null, null, ['10%'], ['10%'], ['10%', '5%'], ['10%', '7%', '5%'], ['10%', '7%', '5%', '5%']];
+
+const fmt = (n) => n.toLocaleString('en-US');
+
+function avatar(name, size) {
+  const s = size || 30;
+  let h = 0;
+  for (let i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) % 997;
+  const tints = [['#EFF6FF','#0F60F4'],['#DCFFF1','#22A06B'],['#FFEDD5','#C2410C'],['#F3E8FF','#7E22CE'],['#F1F4F8','#4A5567']];
+  const t = tints[h % tints.length];
+  const words = name.trim().split(/\s+/);
+  let initials = words.slice(0, 2).map((w) => w[0]).join('');
+  if (!/[A-Za-z]/.test(initials)) initials = name.trim().slice(0, 2);
+  return {
+    initials: initials.toUpperCase(),
+    avatarStyle: 'width:' + s + 'px;height:' + s + 'px;border-radius:999px;background:' + t[0] + ';display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:600;font-size:11px;line-height:1;color:' + t[1] + ';',
+  };
+}
+
+const PERIODS = [
+  { label: 'Current week', range: '08/15/2026 – 08/21/2026', commit: '8/15/2026', factor: 1 },
+  { label: 'Last week', range: '08/08/2026 – 08/14/2026', commit: '8/8/2026', factor: 0.86 },
+  { label: '4 weeks ago', range: '07/18/2026 – 07/24/2026', commit: '7/18/2026', factor: 0.71 },
+];
+
+const RANK_REQ = [
+  'No requirement — everyone starts here',
+  'Active + binary qualified',
+  '2,500 weaker-leg QV',
+  '5,000 WKL-Q + 2 active each leg',
+  '7,500 WKL-Q + 2 active each leg',
+  '10,000 WKL-Q + 3 active each leg',
+  '20,000 WKL-Q',
+  '50,000 WKL-Q + 8 personally sponsored',
+];
+
+class Component extends DCLogic {
+  /* Every figure below derives from the node and the selected period factor,
+     so the panel is internally consistent across period switches. */
+  per(v) { return Math.round(v * PERIODS[this.state.period].factor); }
+
+  metricGroups(sel, path) {
+    const sp = this.isSponsor();
+    const R = sp ? SP_ROLLUP : ROLLUP;
+    const roll = R[path] || { count: 1, volume: sel.pv, active: 0 };
+    const l = sp ? { count: 0, volume: 0, active: 0 } : (ROLLUP[path + '0'] || { count: 0, volume: 0, active: 0 });
+    const r = sp ? { count: 0, volume: 0, active: 0 } : (ROLLUP[path + '1'] || { count: 0, volume: 0, active: 0 });
+    const pqv = this.per(sel.pv);
+    const cqv = this.per(Math.round(sel.pv * 0.42));
+    const num = (v, unit) => (unit ? fmt(v) + ' ' + unit : fmt(v));
+    const deepest = (roll_) => (roll_.count === 0 ? 0 : Math.max(1, Math.round(Math.log2(roll_.count + 1))));
+
+    const card = (label, value, opts) => {
+      const o = opts || {};
+      return {
+        label, value,
+        hint: o.hint || null,
+        cardStyle: 'border-radius:8px;background:' + (o.flag ? '#FFF7ED' : '#F8FAFC') + ';box-shadow:inset 0 0 0 1px ' + (o.flag ? '#FED7AA' : '#E3E8EF') + ';padding:12px;display:flex;flex-direction:column;gap:3px;',
+        valueStyle: 'font-weight:600;font-size:' + (o.big ? 20 : 18) + 'px;line-height:1.3;font-variant-numeric:tabular-nums;color:' + (o.flag ? '#C2410C' : o.good ? '#22A06B' : '#111729') + ';',
+        hintStyle: 'font-weight:400;font-size:10px;line-height:1.5;color:' + (o.flag ? '#C2410C' : '#677489') + ';',
+      };
+    };
+
+    return [
+      { title: 'Their own selling', icon: 'user', note: 'decides whether they qualify at all', items: [
+        card('Active for Commissions', sel.cancelled ? 'Cancelled' : pqv >= 140 ? 'Yes' : 'No',
+          { good: pqv >= 140 && !sel.cancelled, flag: pqv < 140 || sel.cancelled, hint: pqv >= 140 ? 'Past the 140 PV-Q gate' : 'Needs ' + fmt(140 - pqv) + ' more PV-Q', big: true }),
+        card('Personal Qualifying Volume (QV)', num(pqv), { flag: pqv < 140, hint: pqv < 140 ? 'Below the 140 threshold' : null, big: true }),
+        card('Customer Qualifying Volume', num(cqv)),
+        card('Personal QV + Customer Orders', num(pqv + cqv), { hint: 'What counts toward their own activity' }),
+      ] },
+      { title: 'Rolling five-week legs', icon: 'git-fork', note: 'sets their rank — the smaller number counts', items: [
+        card('5 Week Rolling Left Leg (QV)', num(this.per(l.volume * 5))),
+        card('5 Week Rolling Right Leg (QV)', num(this.per(r.volume * 5))),
+      ] },
+      { title: 'This week and carryover', icon: 'repeat', note: 'each cycle takes 600 strong / 400 weak', items: [
+        card('Weekly Left Leg (CV)', num(this.per(l.volume))),
+        card('Weekly Right Leg (CV)', num(this.per(r.volume))),
+        card('Carryover Left Leg (CV)', num(this.per(Math.round(l.volume * 0.22)))),
+        card('Carryover Right Leg (CV)', num(this.per(Math.round(r.volume * 0.31)))),
+        card('Weekly + Carryover Left Leg (CV)', num(this.per(Math.round(l.volume * 1.22))), { hint: 'What the binary pays from', big: true }),
+        card('Weekly + Carryover Right Leg (CV)', num(this.per(Math.round(r.volume * 1.31))), { hint: 'What the binary pays from', big: true }),
+      ] },
+      { title: 'Their front line and depth', icon: 'users-three', note: 'people they personally sponsored', items: [
+        card('Personally Sponsored Active in Left Leg', num(Math.round(l.active * 0.3))),
+        card('Personally Sponsored Active in Right Leg', num(Math.round(r.active * 0.3))),
+        card('Left Leg Deepest Level', num(deepest(l))),
+        card('Right Leg Deepest Level', num(deepest(r))),
+        card('Total Personally Sponsored Active', num(Math.round((l.active + r.active) * 0.3)), { big: true }),
+      ] },
+    ];
+  }
+
+  qualRows(sel, path, sp) {
+    const R = sp ? SP_ROLLUP : ROLLUP;
+    const l = sp ? { volume: 0, active: 0 } : (ROLLUP[path + '0'] || { volume: 0, active: 0 });
+    const r = sp ? { volume: 0, active: 0 } : (ROLLUP[path + '1'] || { volume: 0, active: 0 });
+    const pqv = this.per(sel.pv);
+    const psActive = Math.round((l.active + r.active) * 0.3);
+    const binaryQ = l.active > 0 && r.active > 0;
+    const rows = [
+      ['Name', sel.name, 'link'],
+      ['Sponsor', this.sponsorNameOf(path, sp), 'link'],
+      ['Lifetime Rank', sel.rank, 'link'],
+      ['Paid-as Rank', RANKS[sel.rankIdx].abbr, 'plain'],
+      ['PV-Q', fmt(pqv), pqv >= 140 ? 'good' : 'warn'],
+      ['PS Active', fmt(psActive), 'plain'],
+      ['Binary Qualified', binaryQ ? 'Yes' : 'No', binaryQ ? 'good' : 'warn'],
+      ['Lv-Q', fmt(this.per(l.volume * 5)), 'link'],
+      ['RV-Q', fmt(this.per(r.volume * 5)), 'link'],
+    ];
+    return rows.map(([label, value, kind], i) => ({
+      label, value,
+      rowStyle: 'display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;background:' + (i % 2 ? '#F8FAFC' : '#FFFFFF') + ';',
+      valueStyle: 'font-weight:600;font-size:12px;line-height:1.4;font-variant-numeric:tabular-nums;text-align:right;color:' +
+        (kind === 'good' ? '#22A06B' : kind === 'warn' ? '#C2410C' : kind === 'link' ? '#0F60F4' : '#111729') + ';',
+    }));
+  }
+
+  sponsorNameOf(path, sp) {
+    if (sp) {
+      if (path === '') return 'New U Life Corporate';
+      const parts = path.split('.');
+      const up = parts.slice(0, -1).join('.');
+      return (SPONSOR[up] || { name: 'New U Life Corporate' }).name;
+    }
+    if (path === '') return 'New U Life Corporate';
+    return (TREE[path.slice(0, -1)] || { name: 'New U Life Corporate' }).name;
+  }
+
+  addlRows(sel, path, sp, T) {
+    const placement = path === '' ? '—' : (sp ? this.sponsorNameOf(path, sp) : (TREE[path.slice(0, -1)] || { name: '—', id: '' }).name + ' (' + (TREE[path.slice(0, -1)] || { id: '' }).id + (sel.side ? '-' + sel.side : '') + ')');
+    return [
+      ['Placement', placement, 'link'],
+      ['Sponsor', this.sponsorNameOf(path, sp), 'link'],
+      ['Join Date', sel.enrolledOn ? sel.enrolledOn + ', 2025' : '8/28/2019', 'plain'],
+      ['Distributor ID', sel.id, 'plain'],
+      ['Position', sp ? 'Sponsorship level ' + sel.depth : (sel.side ? sel.side + ' leg' : 'Top of tree'), 'plain'],
+    ].map(([label, value, kind], i) => ({
+      label, value,
+      rowStyle: 'display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;background:' + (i % 2 ? '#F8FAFC' : '#FFFFFF') + ';',
+      valueStyle: 'font-weight:600;font-size:12px;line-height:1.4;text-align:right;color:' + (kind === 'link' ? '#0F60F4' : '#111729') + ';',
+    }));
+  }
+
+  binaryStats(path, sel) {
+    const l = ROLLUP[path + '0'] || { count: 0 };
+    const r = ROLLUP[path + '1'] || { count: 0 };
+    const f = PERIODS[this.state.period].factor;
+    const lastL = Math.round(l.count * (f === 1 ? 0.94 : 1));
+    const lastR = Math.round(r.count * (f === 1 ? 0.91 : 1));
+    const d = (now, was) => {
+      const diff = now - was;
+      return { text: diff === 0 ? 'no change' : (diff > 0 ? '+' : '−') + fmt(Math.abs(diff)), color: diff > 0 ? '#2ABB7F' : diff < 0 ? '#F15B50' : '#97A3B6' };
+    };
+    const dl = d(l.count, lastL), dr = d(r.count, lastR);
+    return [
+      { label: 'Left Leg Downline', value: fmt(l.count), delta: dl.text, color: dl.color },
+      { label: 'Right Leg Downline', value: fmt(r.count), delta: dr.text, color: dr.color },
+      { label: 'Left Leg Downline — Last Period', value: fmt(lastL), delta: '', color: '#97A3B6' },
+      { label: 'Right Leg Downline — Last Period', value: fmt(lastR), delta: '', color: '#97A3B6' },
+      { label: 'Total below them', value: fmt(l.count + r.count), delta: '', color: '#97A3B6' },
+      { label: 'Open positions', value: fmt((TREE[path + '0'] ? 0 : 1) + (TREE[path + '1'] ? 0 : 1)), delta: '', color: '#97A3B6' },
+    ].map((b) => Object.assign({}, b, {
+      deltaStyle: 'font-weight:500;font-size:11px;line-height:1.4;white-space:nowrap;color:' + b.color + ';',
+    }));
+  }
+
+  sponsoredRows(path, sp) {
+    const kids = sp ? SP_KIDS(path) : [path + '0', path + '1'].filter((p) => TREE[p]);
+    const T = sp ? SPONSOR : TREE;
+    return kids.map((k) => {
+      const n = T[k];
+      return Object.assign({}, avatar(n.name, 26), {
+        name: n.name, id: n.id, rank: RANKS[n.rankIdx].abbr,
+        pqv: fmt(this.per(n.pv)),
+        cqv: fmt(this.per(Math.round(n.pv * 0.42))),
+      });
+    });
+  }
+
+  activityRows(sel) {
+    if (sel.pv === 0) return [];
+    const tile = (bg, fg, icon) => ({
+      iconClass: 'ph-fill ph-' + icon,
+      tileStyle: 'width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:' + bg + ';',
+      iconStyle: 'font-size:13px;line-height:1;color:' + fg + ';',
+    });
+    const rows = [
+      Object.assign({ date: 'Aug 18', title: 'AutoShip order shipped', body: 'Vitality Pack · ' + fmt(this.per(sel.pv)) + ' BV · counted this period' }, tile('#DCFFF1', '#22A06B', 'package')),
+      Object.assign({ date: 'Aug 14', title: 'Rank held at ' + RANKS[sel.rankIdx].name, body: 'No change from the previous bonus run' }, tile('#EFF6FF', '#0F60F4', 'medal')),
+      Object.assign({ date: 'Aug 09', title: 'Customer order', body: 'Balance Capsules · ' + fmt(Math.round(sel.pv * 0.42)) + ' CQV' }, tile('#F3E8FF', '#7E22CE', 'shopping-bag')),
+    ];
+    if (sel.newEnroll) rows.push(Object.assign({ date: 'Aug 02', title: 'Enrolled', body: 'Joined with a starter pack and set up AutoShip' }, tile('#FFF7D6', '#946F00', 'sparkle')));
+    return rows;
+  }
+
+  commsRows(sel) {
+    if (!sel.autoship) return [];
+    const tile = (bg, fg, icon) => ({
+      iconClass: 'ph ph-' + icon,
+      tileStyle: 'width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:' + bg + ';',
+      iconStyle: 'font-size:14px;line-height:1;color:' + fg + ';',
+    });
+    return [
+      Object.assign({ date: 'Aug 16', title: 'You sent an in-app message', body: '"Great to see your order clear this week — nice work."' }, tile('#EFF6FF', '#0F60F4', 'paper-plane-tilt')),
+      Object.assign({ date: 'Aug 11', title: 'They replied', body: '"Thanks! Trying to get one more person on my right side."' }, tile('#DCFFF1', '#22A06B', 'chat-circle-text')),
+      Object.assign({ date: 'Jul 28', title: 'Automated: entered New in last 30 days', body: 'Onboarding message sent automatically' }, tile('#F1F4F8', '#4A5567', 'lightning')),
+    ];
+  }
+
+  state = {
+    root: '',
+    levels: 3,
+    mode: 'Binary',
+    zoom: 1,
+    collapsed: {},
+    selected: '',
+    query: '',
+    profileTab: 'snapshot',
+    period: 0,
+    toast: null, toastTitle: '',
+  };
+
+  notify(title, msg) {
+    this.setState({ toast: msg, toastTitle: title });
+    clearTimeout(this._t);
+    this._t = setTimeout(() => this.setState({ toast: null }), 3600);
+  }
+  componentWillUnmount() { clearTimeout(this._t); }
+
+  isSponsor() { return this.state.mode === 'Sponsorship'; }
+  abs(rel) { return this.state.root + rel; }
+
+  /* Tidy layout — subtree width drives x, so variable child counts pack correctly. */
+  spWidth(path, d) {
+    if (d >= this.state.levels) return SP_LEAF_PITCH;
+    const kids = SP_KIDS(path);
+    if (kids.length === 0) return SP_LEAF_PITCH;
+    return kids.reduce((a, k) => a + this.spWidth(k, d + 1), 0);
+  }
+
+  layoutSponsor() {
+    const st = this.state;
+    const placed = [];
+    const links = [];
+    const rootPath = st.root;
+    const total = this.spWidth(rootPath, 0);
+
+    const visit = (path, d, x0) => {
+      const w = this.spWidth(path, d);
+      const cx = x0 + w / 2;
+      const cy = d * LEVEL_GAP + NODE_H / 2;
+      placed.push({ rel: path, abs: path, node: SPONSOR[path], cx, cy, d });
+      if (d >= st.levels || st.collapsed[path]) return;
+      let cursor = x0;
+      SP_KIDS(path).forEach((k) => {
+        const kw = this.spWidth(k, d + 1);
+        const kx = cursor + kw / 2;
+        const ky = (d + 1) * LEVEL_GAP + NODE_H / 2;
+        links.push({
+          x1: cx, y1: cy + NODE_H / 2, x2: kx, y2: ky - NODE_H / 2,
+          midY: cy + NODE_H / 2 + (LEVEL_GAP - NODE_H) / 2,
+          side: '', count: (SP_ROLLUP[k] || { count: 0 }).count,
+        });
+        visit(k, d + 1, cursor);
+        cursor += kw;
+      });
+    };
+    visit(rootPath, 0, 0);
+    return { placed, links, width: total, height: st.levels * LEVEL_GAP + NODE_H };
+  }
+
+  /* Lay out the visible window: relative paths from the current root. */
+  layout() {
+    const st = this.state;
+    const depth = st.levels;
+    const leaves = Math.pow(2, depth);
+    const width = leaves * LEAF_PITCH;
+    const placed = [];
+    const links = [];
+
+    const visit = (rel, d, slot) => {
+      const node = TREE[this.abs(rel)];
+      const pitch = width / Math.pow(2, d);
+      const cx = slot * pitch + pitch / 2;
+      const cy = d * LEVEL_GAP + NODE_H / 2;
+      placed.push({ rel, abs: this.abs(rel), node: node || null, cx, cy, d });
+      if (!node || d >= depth) return;
+      if (st.collapsed[rel]) return;
+      const kids = [[rel + '0', slot * 2], [rel + '1', slot * 2 + 1]];
+      kids.forEach(([krel, kslot]) => {
+        const kpitch = width / Math.pow(2, d + 1);
+        const kx = kslot * kpitch + kpitch / 2;
+        const ky = (d + 1) * LEVEL_GAP + NODE_H / 2;
+        const side = krel[krel.length - 1] === '0' ? 'L' : 'R';
+        const roll = ROLLUP[this.abs(krel)];
+        links.push({
+          x1: cx, y1: cy + NODE_H / 2, x2: kx, y2: ky - NODE_H / 2,
+          midY: cy + NODE_H / 2 + (LEVEL_GAP - NODE_H) / 2,
+          side, count: roll ? roll.count : 0,
+        });
+        visit(krel, d + 1, kslot);
+      });
+    };
+    visit('', 0, 0);
+    return { placed, links, width, height: depth * LEVEL_GAP + NODE_H };
+  }
+
+  buildConnectors(links, height, width) {
+    const E = React.createElement;
+    const paths = links.map((l, i) => {
+      const d = 'M ' + l.x1.toFixed(1) + ' ' + l.y1.toFixed(1) +
+                ' V ' + l.midY.toFixed(1) +
+                ' H ' + l.x2.toFixed(1) +
+                ' V ' + l.y2.toFixed(1);
+      const strong = l.count > 0;
+      return E('path', {
+        key: 'p' + i, d, fill: 'none',
+        stroke: l.side === 'L' ? '#9FBFFB' : l.side === 'R' ? '#95E1FF' : '#CDD5E0',
+        strokeWidth: strong ? 2 : 1.5,
+        strokeLinecap: 'round', strokeLinejoin: 'round',
+      });
+    });
+    /* Count badge sits on the horizontal run of each link. */
+    const badges = links.filter((l) => l.count > 1).map((l, i) => {
+      const bx = (l.x1 + l.x2) / 2, by = l.midY;
+      const label = fmt(l.count);
+      const w = 14 + label.length * 7;
+      return E('g', { key: 'b' + i }, [
+        E('rect', { key: 'r', x: bx - w / 2, y: by - 9, width: w, height: 18, rx: 9,
+          fill: '#FFFFFF', stroke: l.side === 'L' ? '#9FBFFB' : l.side === 'R' ? '#95E1FF' : '#CDD5E0', strokeWidth: 1 }),
+        E('text', { key: 't', x: bx, y: by + 4, textAnchor: 'middle',
+          style: { fontFamily: 'Manrope, sans-serif', fontSize: '10px', fontWeight: 600, fill: '#364153' } }, label),
+      ]);
+    });
+    return E('svg', {
+      width, height,
+      style: { position: 'absolute', left: 0, top: 0, width: width + 'px', height: height + 'px', pointerEvents: 'none', overflow: 'visible' },
+    }, paths.concat(badges));
+  }
+
+  segment(label, active, go) {
+    return { label, go,
+      style: 'min-height:32px;padding:0 12px;border-radius:6px;display:flex;align-items:center;cursor:pointer;background:' + (active ? '#FFFFFF' : 'transparent') + ';box-shadow:' + (active ? '0 1px 2px 0 rgba(12,17,28,0.06)' : 'none') + ';',
+      labelStyle: 'font-weight:500;font-size:12px;line-height:1.4;white-space:nowrap;color:' + (active ? '#111729' : '#677489') + ';' };
+  }
+
+  renderVals() {
+    const st = this.state;
+    const sp = this.isSponsor();
+    const T = sp ? SPONSOR : TREE;
+    const R = sp ? SP_ROLLUP : ROLLUP;
+    const { placed, links, width, height } = sp ? this.layoutSponsor() : this.layout();
+    const q = st.query.trim().toLowerCase();
+    const rootRoll = R[st.root] || { count: 0, volume: 0, active: 0, byLevel: {} };
+    const lRoll = ROLLUP[st.root + '0'] || { count: 0, volume: 0, active: 0 };
+    const rRoll = ROLLUP[st.root + '1'] || { count: 0, volume: 0, active: 0 };
+    const maxLeg = Math.max(lRoll.count, rRoll.count) || 1;
+
+    const matches = q ? Object.keys(T).filter((p) => {
+      const n = T[p];
+      return n.name.toLowerCase().includes(q) || n.id.toLowerCase().includes(q);
+    }) : [];
+    const matchSet = {};
+    matches.forEach((p) => { matchSet[p] = true; });
+
+    const nodes = placed.map((slot) => {
+      const abs = slot.abs;
+      const n = slot.node;
+      const left = slot.cx - NODE_W / 2;
+      const top = slot.cy - NODE_H / 2;
+      const wrapStyle = 'position:absolute;left:' + left.toFixed(1) + 'px;top:' + top.toFixed(1) + 'px;width:' + NODE_W + 'px;height:' + NODE_H + 'px;';
+
+      if (!n) {
+        return {
+          isSlot: true, isPerson: false, wrapStyle,
+          slotStyle: 'width:100%;height:100%;border-radius:8px;background:rgba(255,255,255,0.6);box-shadow:inset 0 0 0 1.5px #CDD5E0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;',
+          place: () => this.notify('Open position', 'This is where the enrollment flow opens, pre-set to the ' + (slot.rel[slot.rel.length - 1] === '0' ? 'left' : 'right') + ' leg.'),
+        };
+      }
+
+      const roll = R[abs] || { count: 1, volume: n.pv, active: 0 };
+      const isSel = abs === st.selected;
+      const isMatch = matchSet[abs];
+      const hasKids = (sp ? SP_KIDS(abs).length > 0 : !!(TREE[abs + '0'] || TREE[abs + '1'])) && slot.d < st.levels;
+      const collapsed = !!st.collapsed[slot.rel];
+
+      const ring = n.cancelled ? '#F15B50' : isSel ? '#0F60F4' : isMatch ? '#CF9F02' : n.active ? '#BAF3DB' : '#E3E8EF';
+      const ringW = isSel || isMatch || n.cancelled ? 2 : 1;
+
+      const flags = [];
+      if (n.active) flags.push({ title: 'Active for commissions', icon: 'check-circle', bg: '#DCFFF1', fg: '#22A06B' });
+      if (n.cancelled) flags.push({ title: 'Cancelled', icon: 'prohibit', bg: '#FFECEB', fg: '#C9372C' });
+      if (n.autoship) flags.push({ title: 'Subscription (AutoShip)', icon: 'repeat', bg: '#EFF6FF', fg: '#0F60F4' });
+      if (n.newEnroll) flags.push({ title: 'New enrollment', icon: 'sparkle', bg: '#FFF7D6', fg: '#946F00' });
+      if (n.personallyEnrolled) flags.push({ title: 'Personally enrolled', icon: 'user-plus', bg: '#F3E8FF', fg: '#7E22CE' });
+
+      return Object.assign({ isSlot: false, isPerson: true, wrapStyle }, avatar(n.name, 30), {
+        name: n.name,
+        idLabel: sp ? n.id + (n.depth > 0 ? ' · joined ' + n.enrolledOn : '') : n.id + (n.side ? '-' + n.side : ''),
+        side: sp ? (n.depth === 0 ? 'YOU' : 'L' + n.depth) : (n.side || 'YOU'),
+        sideStyle: 'display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 4px;border-radius:5px;flex-shrink:0;font-weight:600;font-size:9px;line-height:1;color:' + (sp ? (n.depth === 0 ? '#946F00' : '#4A5567') : n.side === 'L' ? '#0F60F4' : n.side === 'R' ? '#2C89BF' : '#946F00') + ';background:' + (sp ? (n.depth === 0 ? '#FFF7D6' : '#F1F4F8') : n.side === 'L' ? '#EFF6FF' : n.side === 'R' ? '#DCF5FF' : '#FFF7D6') + ';',
+        rank: n.rank,
+        rankStyle: 'display:inline-flex;align-items:center;height:18px;padding:2px 6px;border-radius:999px;font-weight:600;font-size:9px;line-height:1;letter-spacing:0.02em;background:' + (n.rankIdx >= 4 ? '#FFF7D6' : n.rankIdx >= 1 ? '#EFF6FF' : '#F1F4F8') + ';color:' + (n.rankIdx >= 4 ? '#946F00' : n.rankIdx >= 1 ? '#0F60F4' : '#677489') + ';',
+        pv: n.pv > 0 ? fmt(n.pv) + ' PV' : '—',
+        teamLabel: sp
+          ? (SP_KIDS(abs).length > 0 ? SP_KIDS(abs).length + ' enrolled · ' + fmt(roll.count - 1) + ' below' : 'enrolled nobody')
+          : (roll.count > 1 ? fmt(roll.count - 1) + ' below' : 'no downline'),
+        flags: flags.slice(0, 4).map((f) => ({
+          title: f.title,
+          iconClass: 'ph-fill ph-' + f.icon,
+          style: 'width:16px;height:16px;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:' + f.bg + ';',
+          iconStyle: 'font-size:9px;line-height:1;color:' + f.fg + ';',
+        })),
+        cardStyle: 'width:100%;height:100%;border-radius:8px;background:#FFFFFF;padding:8px 10px;display:flex;flex-direction:column;justify-content:space-between;gap:4px;cursor:pointer;box-shadow:inset 0 0 0 ' + ringW + 'px ' + ring + ', 0 1px 3px 0 rgba(12,17,28,0.06)' + (isSel ? ', 0 0 0 3px rgba(15,96,244,0.18)' : '') + ';',
+        select: () => this.setState({ selected: abs }),
+        hasChildren: hasKids,
+        toggleIcon: collapsed ? 'ph-bold ph-plus' : 'ph-bold ph-minus',
+        toggleTitle: collapsed ? 'Expand ' + fmt(roll.count - 1) + ' below' : 'Collapse this branch',
+        toggleStyle: 'position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);width:22px;height:22px;border-radius:999px;background:' + (collapsed ? '#0F60F4' : '#97A3B6') + ';box-shadow:0 0 0 2px #F8FAFC;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:5;',
+        toggle: (e) => {
+          e.stopPropagation();
+          const next = Object.assign({}, st.collapsed);
+          if (next[slot.rel]) delete next[slot.rel]; else next[slot.rel] = true;
+          this.setState({ collapsed: next });
+        },
+      });
+    });
+
+    /* breadcrumb of the current root's upline */
+    const crumbPaths = sp
+      ? (function () {
+          const parts = st.root === '' ? [] : st.root.split('.');
+          const acc = [''];
+          parts.forEach((_, i) => acc.push(parts.slice(0, i + 1).join('.')));
+          return acc;
+        })()
+      : (function () { const acc = []; for (let i = 0; i <= st.root.length; i++) acc.push(st.root.slice(0, i)); return acc; })();
+
+    const crumbs = [];
+    crumbPaths.forEach((p, idx) => {
+      const n = T[p];
+      if (!n) return;
+      const isLast = idx === crumbPaths.length - 1;
+      crumbs.push({
+        label: n.name + (n.side ? ' · ' + n.side : ''),
+        sep: !isLast,
+        go: () => this.setState({ root: p, selected: p, collapsed: {} }),
+        style: 'font-weight:' + (isLast ? 600 : 500) + ';font-size:12px;line-height:1.4;color:' + (isLast ? '#111729' : '#0F60F4') + ';cursor:pointer;white-space:nowrap;',
+      });
+    });
+
+    const sel = T[st.selected];
+    const selRoll = sel ? (R[st.selected] || { count: 1, volume: sel.pv, active: 0, byLevel: {} }) : null;
+    const selL = sel && !sp ? (ROLLUP[st.selected + '0'] || { count: 0, volume: 0 }) : null;
+    const selR = sel && !sp ? (ROLLUP[st.selected + '1'] || { count: 0, volume: 0 }) : null;
+    const selMax = selL ? (Math.max(selL.count, selR.count) || 1) : 1;
+
+    const selPath = [];
+    if (sel) {
+      const parts = sp
+        ? (st.selected === '' ? [] : st.selected.split('.').map((_, i, a) => a.slice(0, i).join('.')))
+        : null;
+      const ups = sp
+        ? (st.selected === '' ? [] : st.selected.split('.').map((_, i, a) => a.slice(0, i).join('.')))
+        : (function () { const acc = []; for (let i = 0; i < st.selected.length; i++) acc.push(st.selected.slice(0, i)); return acc; })();
+      ups.forEach((p) => {
+        const n = T[p];
+        if (n) selPath.push({ label: n.name, go: () => this.setState({ root: p, selected: p, collapsed: {} }) });
+      });
+    }
+
+    /* Matching Bonus reaches N levels down the sponsorship tree at your paid-as rank. */
+    const myRank = TREE[''].rankIdx;
+    const rates = MATCH_RATES[myRank] || [];
+    const levelRows = sp ? rates.map((rate, i) => {
+      const lv = i + 1;
+      const n = (rootRoll.byLevel || {})[lv] || 0;
+      const maxLv = Math.max.apply(null, [1].concat(rates.map((_, k) => (rootRoll.byLevel || {})[k + 1] || 0)));
+      return {
+        label: 'Level ' + lv,
+        rate: rate + ' match',
+        value: fmt(n) + (n === 1 ? ' person' : ' people'),
+        fillStyle: 'display:block;width:' + Math.max(3, (n / maxLv) * 100).toFixed(1) + '%;height:100%;border-radius:999px;background:' + (lv === 1 ? '#0F60F4' : lv === 2 ? '#4190D1' : '#95E1FF') + ';',
+      };
+    }) : [];
+
+    return {
+      crumbs,
+      notAtRoot: st.root.length > 0,
+      goRoot: () => this.setState({ root: '', selected: '', collapsed: {} }),
+
+      query: st.query,
+      setQuery: (e) => this.setState({ query: e.target.value }),
+      clearQuery: () => this.setState({ query: '' }),
+      hasMatches: q.length > 0 && matches.length > 0,
+      matchLabel: matches.length + (matches.length === 1 ? ' person matches' : ' people match') + ' "' + st.query.trim() + '"',
+
+      treeModes: ['Binary', 'Sponsorship'].map((m) =>
+        this.segment(m, m === st.mode, () => {
+          this.setState({ mode: m });
+          if (m === 'Sponsorship') this.notify('Sponsorship tree', 'Shows who enrolled whom, ignoring placement. Matching Bonus pays on this tree.');
+        })),
+      levelOptions: [2, 3, 4, 5].map((l) =>
+        this.segment(l + ' levels', l === st.levels, () => this.setState({ levels: l }))),
+
+      zoomLabel: Math.round(st.zoom * 100) + '%',
+      zoomIn: () => this.setState({ zoom: Math.min(1.4, Math.round((st.zoom + 0.1) * 10) / 10 ) }),
+      zoomOut: () => this.setState({ zoom: Math.max(0.5, Math.round((st.zoom - 0.1) * 10) / 10) }),
+      zoomReset: () => this.setState({ zoom: 1 }),
+
+      stageStyle: 'width:' + (width * st.zoom + PAD_X * 2) + 'px;height:' + (height * st.zoom + PAD_Y * 2) + 'px;padding:' + PAD_Y + 'px ' + PAD_X + 'px;',
+      innerStyle: 'position:relative;width:' + width + 'px;height:' + height + 'px;transform:scale(' + st.zoom + ');transform-origin:0 0;',
+      connectors: this.buildConnectors(links, height, width),
+      nodes,
+
+      legSummary: [
+        { label: 'Left leg', roll: lRoll, color: '#0F60F4' },
+        { label: 'Right leg', roll: rRoll, color: '#4ECDFF' },
+      ].map((l) => ({
+        label: l.label,
+        count: fmt(l.roll.count) + ' people',
+        volume: fmt(l.roll.volume) + ' PV · ' + fmt(l.roll.active) + ' active',
+        dotStyle: 'width:8px;height:8px;border-radius:999px;flex-shrink:0;background:' + l.color + ';',
+        fillStyle: 'display:block;width:' + Math.max(3, (l.roll.count / maxLeg) * 100).toFixed(1) + '%;height:100%;border-radius:999px;background:' + l.color + ';',
+      })),
+      weakerNote: lRoll.count === rRoll.count
+        ? 'Both legs are even from this position.'
+        : 'Your weaker leg is the ' + (lRoll.count < rRoll.count ? 'left' : 'right') + ' — ' + fmt(Math.abs(lRoll.count - rRoll.count)) + ' fewer people. Place new enrollments there.',
+
+      legend: [
+        { label: 'Active for commissions', icon: 'check-circle', bg: '#DCFFF1', fg: '#22A06B' },
+        { label: 'Subscription (AutoShip)', icon: 'repeat', bg: '#EFF6FF', fg: '#0F60F4' },
+        { label: 'New enrollment', icon: 'sparkle', bg: '#FFF7D6', fg: '#946F00' },
+        { label: 'Personally enrolled', icon: 'user-plus', bg: '#F3E8FF', fg: '#7E22CE' },
+        { label: 'Cancelled', icon: 'prohibit', bg: '#FFECEB', fg: '#C9372C' },
+        { label: 'Open position', icon: 'plus-circle', bg: '#F1F4F8', fg: '#677489' },
+      ].map((l) => ({
+        label: l.label,
+        iconClass: 'ph-fill ph-' + l.icon,
+        markStyle: 'width:18px;height:18px;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:' + l.bg + ';',
+        iconStyle: 'font-size:11px;line-height:1;color:' + l.fg + ';',
+      })),
+
+      visibleNote: 'showing ' + placed.filter((p) => p.node).length + ' of ' + fmt(rootRoll.count) + ' in this branch',
+      canvasStats: [
+        { value: fmt(rootRoll.count), label: 'in branch' },
+        { value: fmt(rootRoll.active), label: 'active' },
+        { value: fmt(rootRoll.volume), label: 'PV' },
+      ],
+
+      hasSelection: !!sel,
+      noSelection: !sel,
+      closeProfile: () => this.setState({ selected: '' }),
+      stop: (e) => e.stopPropagation(),
+      selId: sel ? sel.id : '',
+      selPositionLabel: sel ? (sp ? (sel.depth === 0 ? 'Your position' : 'Sponsorship level ' + sel.depth) : (sel.side ? sel.side + ' leg · level ' + sel.depth : 'Your position')) : '',
+      selOrder: () => this.notify('Place an order', 'Opening the order form on behalf of ' + (sel ? sel.name : '') + '.'),
+      moreOrders: () => this.notify('Order history', 'Opening every order ' + (sel ? sel.name : '') + ' has placed.'),
+
+      profileTabs: [
+        ['snapshot', 'Snapshot'], ['quals', 'Qualifications'], ['ranks', 'Rank status'],
+        ['binary', 'Binary'], ['team', 'Team & AutoShip'], ['activity', 'Activity'],
+      ].map(([id, label]) => {
+        const on = st.profileTab === id;
+        return {
+          label, go: () => this.setState({ profileTab: id }),
+          style: 'min-height:44px;padding:0 2px;display:flex;align-items:center;cursor:pointer;flex-shrink:0;border-bottom:' + (on ? '2px solid #0F60F4' : '2px solid transparent') + ';margin-bottom:-1px;',
+          labelStyle: 'font-weight:' + (on ? 600 : 500) + ';font-size:13px;line-height:1.4;white-space:nowrap;color:' + (on ? '#0F60F4' : '#677489') + ';',
+        };
+      }),
+      tabSnapshot: st.profileTab === 'snapshot',
+      tabQuals: st.profileTab === 'quals',
+      tabRanks: st.profileTab === 'ranks',
+      tabBinary: st.profileTab === 'binary',
+      tabTeam: st.profileTab === 'team',
+      tabActivity: st.profileTab === 'activity',
+
+      periods: PERIODS.map((p, i) => {
+        const on = i === st.period;
+        return {
+          label: p.label, go: () => this.setState({ period: i }),
+          style: 'display:inline-flex;align-items:center;min-height:28px;padding:0 10px;border-radius:999px;cursor:pointer;background:' + (on ? '#0F60F4' : '#FFFFFF') + ';box-shadow:' + (on ? 'none' : 'inset 0 0 0 1px #E3E8EF') + ';',
+          labelStyle: 'font-weight:500;font-size:11px;line-height:1.4;white-space:nowrap;color:' + (on ? '#FFFFFF' : '#677489') + ';',
+        };
+      }),
+      metricGroups: sel ? this.metricGroups(sel, st.selected) : [],
+      qualRows: sel ? this.qualRows(sel, st.selected, sp) : [],
+      addlRows: sel ? this.addlRows(sel, st.selected, sp, T) : [],
+      bonusRunDesc: PERIODS[st.period].range,
+      bonusRunDate: PERIODS[st.period].commit,
+      rankLadder: sel ? RANKS.map((r, i) => {
+        const held = sel.rankIdx >= i;
+        return {
+          name: r.name,
+          req: RANK_REQ[i],
+          badge: held ? 'Yes' : 'No',
+          iconClass: held ? 'ph-fill ph-check-circle' : 'ph ph-circle',
+          iconStyle: 'font-size:18px;line-height:1;flex-shrink:0;color:' + (held ? '#2ABB7F' : '#CDD5E0') + ';',
+          nameStyle: 'font-weight:' + (sel.rankIdx === i ? 600 : 500) + ';font-size:12px;line-height:1.4;color:' + (held ? '#111729' : '#97A3B6') + ';',
+          badgeStyle: 'display:inline-flex;align-items:center;height:22px;padding:2px 8px;border-radius:999px;flex-shrink:0;font-weight:600;font-size:10px;line-height:1.4;background:' + (sel.rankIdx === i ? '#EFF6FF' : held ? '#DCFFF1' : '#F1F4F8') + ';color:' + (sel.rankIdx === i ? '#0F60F4' : held ? '#22A06B' : '#97A3B6') + ';',
+          rowStyle: 'display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;background:' + (sel.rankIdx === i ? '#EFF6FF' : '#FFFFFF') + ';box-shadow:inset 0 0 0 1px ' + (sel.rankIdx === i ? '#9FBFFB' : '#E3E8EF') + ';',
+        };
+      }) : [],
+      binaryStats: sel ? this.binaryStats(st.selected, sel) : [],
+      sponsored: sel ? this.sponsoredRows(st.selected, sp) : [],
+      sponsoredCount: sel ? (this.sponsoredRows(st.selected, sp).length || 0) + ' on their front line' : '',
+      hasSponsored: sel ? this.sponsoredRows(st.selected, sp).length > 0 : false,
+      noSponsored: sel ? this.sponsoredRows(st.selected, sp).length === 0 : false,
+      autoshipNext: 'Feb 3, 2026',
+      autoshipVolume: sel ? fmt(140 + (sel.pv % 180)) + ' BV' : '',
+      noAutoship: !!(sel && !sel.autoship),
+      activity: sel ? this.activityRows(sel) : [],
+      hasActivity: !!(sel && sel.pv > 0),
+      noActivity: !!(sel && sel.pv === 0),
+      comms: sel ? this.commsRows(sel) : [],
+      hasComms: !!(sel && sel.autoship),
+      noComms: !!(sel && !sel.autoship),
+      selName: sel ? sel.name : '',
+      selIdLabel: sel ? sel.id + (sel.side ? ' · ' + sel.side + ' leg' : ' · your position') : '',
+      selInitials: sel ? avatar(sel.name, 44).initials : '',
+      selAvatarStyle: sel ? avatar(sel.name, 44).avatarStyle : '',
+      selRank: sel ? sel.rankName : '',
+      selRankStyle: 'display:inline-flex;align-items:center;height:24px;padding:2px 10px;border-radius:999px;font-weight:500;font-size:11px;line-height:1.4;white-space:nowrap;background:' + (sel && sel.rankIdx >= 4 ? '#FFF7D6' : '#EFF6FF') + ';color:' + (sel && sel.rankIdx >= 4 ? '#946F00' : '#0F60F4') + ';',
+      selStatus: sel ? (sel.cancelled ? 'Cancelled' : sel.active ? 'Active for commissions' : 'Below 140 PV') : '',
+      selStatusStyle: 'display:inline-flex;align-items:center;height:24px;padding:2px 10px;border-radius:999px;font-weight:500;font-size:11px;line-height:1.4;white-space:nowrap;background:' + (sel && sel.cancelled ? '#FFECEB' : sel && sel.active ? '#DCFFF1' : '#FFEDD5') + ';color:' + (sel && sel.cancelled ? '#C9372C' : sel && sel.active ? '#22A06B' : '#C2410C') + ';',
+      selAutoship: !!(sel && sel.autoship),
+      selStats: sel ? [
+        { label: 'This week PV', value: fmt(sel.pv), warn: sel.pv < 140 },
+        { label: 'Level from you', value: sel.depth === 0 ? 'You' : 'Level ' + sel.depth },
+        { label: 'Total downline', value: fmt(selRoll.count - 1) },
+        { label: 'Active below', value: fmt(selRoll.active - (sel.active ? 1 : 0)) },
+        { label: 'Branch volume', value: fmt(selRoll.volume) + ' PV' },
+        { label: 'Open positions', value: fmt((TREE[st.selected + '0'] ? 0 : 1) + (TREE[st.selected + '1'] ? 0 : 1)) },
+      ].map((s) => Object.assign({}, s, {
+        valueStyle: 'font-weight:600;font-size:14px;line-height:1.4;font-variant-numeric:tabular-nums;color:' + (s.warn ? '#F15B50' : '#111729') + ';',
+      })) : [],
+      selLegs: sel ? [
+        { label: 'Their left leg', roll: selL, color: '#0F60F4' },
+        { label: 'Their right leg', roll: selR, color: '#4ECDFF' },
+      ].map((l) => ({
+        label: l.label,
+        value: fmt(l.roll.count) + ' · ' + fmt(l.roll.volume) + ' PV',
+        fillStyle: 'display:block;width:' + Math.max(3, (l.roll.count / selMax) * 100).toFixed(1) + '%;height:100%;border-radius:999px;background:' + l.color + ';',
+      })) : [],
+      selPath,
+      viewFromHere: () => {
+        this.setState({ root: st.selected, collapsed: {} });
+        this.notify('Viewing from ' + (sel ? sel.name : 'here'), 'The tree is now rooted at this position. Use Back to top to return.');
+      },
+      selChat: () => this.notify('Opening chat', 'Starting a conversation with ' + (sel ? sel.name : '') + '.'),
+      selEmail: () => this.notify('Opening email', 'Composing an email to ' + (sel ? sel.name : '') + '.'),
+      selCall: () => this.notify('Calling', 'Dialing ' + (sel ? sel.name : '') + '.'),
+
+      toast: st.toast,
+      toastTitle: st.toastTitle,
+      hideToast: () => this.setState({ toast: null }),
+    };
+  }
+}
+</script>
+</body>
+</html>

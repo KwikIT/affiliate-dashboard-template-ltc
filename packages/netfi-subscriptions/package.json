@@ -1,0 +1,17 @@
+{
+  "name": "@kwikit/netfi-subscriptions",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Subscriptions (autoship) for affiliate dashboards: one normalised subscription shape, a pluggable read-only source (NetFi once its API exists, a mock until then), tolerant normalisers and rep-scoped reads (own and downline) through @kwikit/rep-scope.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@kwikit/bff-core": "*",
+    "@kwikit/rep-scope": "*"
+  },
+  "devDependencies": {
+    "@kwikit/bydesign-client": "*"
+  }
+}

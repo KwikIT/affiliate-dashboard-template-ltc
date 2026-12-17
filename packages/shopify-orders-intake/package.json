@@ -1,0 +1,51 @@
+{
+  "name": "@kwikit/shopify-orders-intake",
+  "version": "0.1.0",
+  "description": "Shopify orders intake for affiliate dashboards: verified webhooks (HMAC per store), paged re-sync with retried failures, refunds and cancellations, configurable rep attribution, volume only from ByDesign, encrypted per-store credentials, Drizzle/Postgres storage.",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KwikIT/affiliate-dashboard-template.git",
+    "directory": "packages/shopify-orders-intake"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "SKILL.md"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "@kwikit/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./drizzle": {
+      "@kwikit/source": "./src/drizzle/index.ts",
+      "types": "./dist/drizzle.d.ts",
+      "import": "./dist/drizzle.js",
+      "default": "./dist/drizzle.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsup",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@kwikit/bff-core": "^0.1.0",
+    "@kwikit/bydesign-client": "*",
+    "@kwikit/shopify-admin-client": "^0.1.0"
+  },
+  "peerDependencies": {
+    "drizzle-orm": ">=0.45 <1"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}

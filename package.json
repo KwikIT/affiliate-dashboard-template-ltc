@@ -1,0 +1,53 @@
+{
+  "name": "newulife-backoffice",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": "22.x"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build:packages": "npm run build -w @kwikit/bff-core -w @kwikit/shopify-admin-client -w @kwikit/shopify-orders-intake",
+    "check:package-scope": "! grep -rniE 'api/Personal|netfi' packages/bydesign-client/src packages/bydesign-client/scripts && ! grep -rniE 'clerk|wallet|manual:|(^|[^a-z])ords([^a-z]|$)' packages/oidc-session/src && ! grep -rniE 'api/Personal|clerk|uwallet|(^|[^a-z])ords([^a-z]|$)|chinaAddress' packages/obo/src && ! grep -rniE 'api/Personal|clerk|uwallet|(^|[^a-z])ords([^a-z]|$)|newu|newulife|createRep|AgreeToTerms|GetTermsForEnrollment' packages/ebo/src && ! grep -rniE 'api/Personal|clerk|(^|[^a-z])ords([^a-z]|$)|shopify' packages/netfi-wallet/src && ! grep -rniE 'newu|newulife|morehealth|api/Personal|bydesign|netfi|uwallet|clerk|(^|[^a-z])ords([^a-z]|$)' packages/shopify-admin-client/src && ! grep -rniE 'newu|newulife|morehealth|apex|api/Personal|clerk|uwallet|(^|[^a-z])ords([^a-z]|$)|placeholder' packages/shopify-orders-intake/src && ! grep -rniE 'api/Personal|newu|newulife|morehealth|clerk|uwallet|netfi|(^|[^a-z])ords([^a-z]|$)' packages/sync-core/src packages/shared-state/src && ! grep -rniE 'api/Personal|newu|newulife|morehealth|clerk|shopify|bydesign|(^|[^a-z])ords([^a-z]|$)' packages/wallet/src && ! grep -rniE 'api/Personal|newu|newulife|morehealth|clerk|uwallet|(^|[^a-z])ords([^a-z]|$)' packages/netfi-subscriptions/src && ! grep -rniE 'newu|newulife|MH-|api/Personal|clerk' packages/rep-scope/src",
+    "bydesign:discover": "tsx --conditions=@kwikit/source --env-file-if-exists=.env.local packages/bydesign-client/scripts/discover.ts",
+    "bydesign:try": "tsx --conditions=@kwikit/source --env-file-if-exists=.env.local packages/bydesign-client/scripts/try.ts",
+    "bydesign:downline": "tsx --conditions=@kwikit/source --env-file-if-exists=.env.local scripts/bydesign-downline.mts",
+    "bydesign:smoke": "bash scripts/bydesign-smoke.sh",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "tsx --env-file-if-exists=.env.local node_modules/drizzle-kit/bin.cjs migrate",
+    "shopify:sync": "tsx --conditions=@kwikit/source --env-file-if-exists=.env.local scripts/shopify-orders-sync.mts"
+  },
+  "dependencies": {
+    "@kwikit/bff-core": "*",
+    "@kwikit/bydesign-client": "*",
+    "@phosphor-icons/react": "^2.1.10",
+    "drizzle-orm": "0.45.3",
+    "ioredis": "^5.11.1",
+    "next": "^15.5.0",
+    "pg": "8.23.1",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.5.15",
+    "@types/node": "^22.0.0",
+    "@types/pg": "8.23.1",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@types/three": "^0.180.0",
+    "drizzle-kit": "0.31.11",
+    "tsup": "^8.5.1",
+    "tsx": "^4.23.15",
+    "typescript": "^5.6.0",
+    "vitest": "^4.0.18"
+  }
+}

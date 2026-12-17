@@ -1,0 +1,14 @@
+{
+  "name": "@kwikit/wallet",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Wallet entry point for affiliate dashboards: wallet SSO through a pluggable gateway (NetFi issuer API or an OAuth HTTP gateway), response normalisers, status check, a balance interface and rep ↔ wallet linkage hooks.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@kwikit/bff-core": "*",
+    "@kwikit/netfi-wallet": "*"
+  }
+}

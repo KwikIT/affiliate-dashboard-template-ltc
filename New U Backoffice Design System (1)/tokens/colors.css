@@ -1,0 +1,131 @@
+/* New U Life — color primitives.
+   Ten families x ten steps, verbatim from the Figma file.
+   PRIMITIVES ARE RAW MATERIAL: never reference one directly in product code.
+   Always go through a semantic token in semantic.css so both themes stay correct. */
+
+:root {
+  /* brand */
+  --nf-brand-50: #EFF6FF;
+  --nf-brand-100: #CFDFFD;
+  --nf-brand-200: #9FBFFB;
+  --nf-brand-300: #6FA0F8;
+  --nf-brand-400: #3F80F6;
+  --nf-brand-500: #0F60F4;
+  --nf-brand-600: #0B50DB;
+  --nf-brand-700: #073CB8;
+  --nf-brand-800: #062E94;
+  --nf-brand-900: #031E6E;
+
+  /* secondary */
+  --nf-secondary-50: #E7F1F9;
+  --nf-secondary-100: #CFE3F4;
+  --nf-secondary-200: #A0C7E8;
+  --nf-secondary-300: #70ACDD;
+  --nf-secondary-400: #4190D1;
+  --nf-secondary-500: #1174C6;
+  --nf-secondary-600: #0E63B3;
+  --nf-secondary-700: #0A4D94;
+  --nf-secondary-800: #063778;
+  --nf-secondary-900: #042659;
+
+  /* tertiary */
+  --nf-tertiary-50: #F7FEFF;
+  --nf-tertiary-100: #DCF5FF;
+  --nf-tertiary-200: #B8EBFF;
+  --nf-tertiary-300: #95E1FF;
+  --nf-tertiary-400: #71D7FF;
+  --nf-tertiary-500: #4ECDFF;
+  --nf-tertiary-600: #40B1E6;
+  --nf-tertiary-700: #2C89BF;
+  --nf-tertiary-800: #1D6399;
+  --nf-tertiary-900: #104373;
+
+  /* neutral */
+  --nf-neutral-50: #F8FAFC;
+  --nf-neutral-100: #F1F4F8;
+  --nf-neutral-200: #E3E8EF;
+  --nf-neutral-300: #CDD5E0;
+  --nf-neutral-400: #97A3B6;
+  --nf-neutral-500: #677489;
+  --nf-neutral-600: #4A5567;
+  --nf-neutral-700: #364153;
+  --nf-neutral-800: #20293A;
+  --nf-neutral-900: #111729;
+
+  /* green */
+  --nf-green-50: #F0FDF4;
+  --nf-green-100: #DCFFF1;
+  --nf-green-200: #BAF3DB;
+  --nf-green-300: #7EE2B8;
+  --nf-green-400: #4BCE97;
+  --nf-green-500: #2ABB7F;
+  --nf-green-600: #22A06B;
+  --nf-green-700: #1F845A;
+  --nf-green-800: #216E4E;
+  --nf-green-900: #164B35;
+
+  /* red */
+  --nf-red-50: #FEF2F2;
+  --nf-red-100: #FFECEB;
+  --nf-red-200: #FFD5D2;
+  --nf-red-300: #FD9891;
+  --nf-red-400: #F87168;
+  --nf-red-500: #F15B50;
+  --nf-red-600: #E2483D;
+  --nf-red-700: #C9372C;
+  --nf-red-800: #AE2E24;
+  --nf-red-900: #5D1F1A;
+
+  /* orange */
+  --nf-orange-50: #FFF7ED;
+  --nf-orange-100: #FFEDD5;
+  --nf-orange-200: #FED7AA;
+  --nf-orange-300: #FDBA74;
+  --nf-orange-400: #FB923C;
+  --nf-orange-500: #F97316;
+  --nf-orange-600: #EA580C;
+  --nf-orange-700: #C2410C;
+  --nf-orange-800: #9A3412;
+  --nf-orange-900: #7C2D12;
+
+  /* yellow */
+  --nf-yellow-50: #FEFCE8;
+  --nf-yellow-100: #FFF7D6;
+  --nf-yellow-200: #F8E6A0;
+  --nf-yellow-300: #F5CD47;
+  --nf-yellow-400: #E2B203;
+  --nf-yellow-500: #CF9F02;
+  --nf-yellow-600: #B38600;
+  --nf-yellow-700: #946F00;
+  --nf-yellow-800: #7F5F01;
+  --nf-yellow-900: #533F04;
+
+  /* purple */
+  --nf-purple-50: #FAF5FF;
+  --nf-purple-100: #F3E8FF;
+  --nf-purple-200: #E9D5FF;
+  --nf-purple-300: #D8B4FE;
+  --nf-purple-400: #C084FC;
+  --nf-purple-500: #A855F7;
+  --nf-purple-600: #9333EA;
+  --nf-purple-700: #7E22CE;
+  --nf-purple-800: #6B21A8;
+  --nf-purple-900: #581C87;
+
+  /* pink */
+  --nf-pink-50: #FDF2F8;
+  --nf-pink-100: #FCE7F3;
+  --nf-pink-200: #FBCFE8;
+  --nf-pink-300: #F9A8D4;
+  --nf-pink-400: #F472B6;
+  --nf-pink-500: #EC4899;
+  --nf-pink-600: #DB2777;
+  --nf-pink-700: #BE185D;
+  --nf-pink-800: #9D174D;
+  --nf-pink-900: #831843;
+
+  /* absolutes */
+  --nf-white: #FFFFFF;
+  --nf-black: #000000;
+  --nf-scrim: rgba(0,0,0,0.2);
+}

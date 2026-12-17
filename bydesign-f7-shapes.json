@@ -1,0 +1,56 @@
+{
+  "probedAt": "2026-12-14T13:08:25.798Z",
+  "host": "webapi.bydesign.com",
+  "tenantPath": "/NewULifeSandbox",
+  "market": "default",
+  "rep": "1939099",
+  "results": [
+    {
+      "path": "api/Personal/Organization/SubscriptionOrders?repDID={repDID}&startDate={startDate}&endDate={endDate}",
+      "status": "ok",
+      "ms": 830,
+      "shape": {
+        "RepDID": "string",
+        "RepName": "string",
+        "Orders": {
+          "array": 0,
+          "items": "unknown"
+        }
+      }
+    },
+    {
+      "path": "api/Personal/Organization/ActiveSubscriptions?repDID={repDID}&startDate={startDate}&endDate={endDate}",
+      "status": "ok",
+      "ms": 579,
+      "shape": {
+        "TotalActiveSubscriptions": "number",
+        "TotalUniqueActiveMembers": "number",
+        "TotalQV": "number",
+        "TotalCV": "number",
+        "StartDate": "string",
+        "EndDate": "string",
+        "TreeType": "string",
+        "Representatives": {
+          "array": 2,
+          "items": {
+            "RepDID": "string",
+            "RepName": "string",
+            "LastOrderDate": "string",
+            "ActiveSubscriptionCount": "number",
+            "TotalQV": "number",
+            "TotalCV": "number",
+            "BillCountry": "string",
+            "BinaryLeg": "string"
+          }
+        }
+      }
+    },
+    {
+      "path": "api/Personal/Organization/ActiveSubscriptions?repDID={repDID}&startDate={startDate}&endDate={endDate}&treeType=Sponsorship",
+      "status": "error",
+      "ms": 402,
+      "code": "UPSTREAM_ERROR",
+      "detail": "HTTP 400: [INTERNAL_ERROR, An error occurred while retrieving active subscriptions: Invalid column name 'BinaryLeg'.\r\nInvalid column name 'BinaryLeg'.]"
+    }
+  ]
+}

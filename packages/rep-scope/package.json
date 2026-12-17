@@ -1,0 +1,19 @@
+{
+  "name": "@kwikit/rep-scope",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Central rep scope for affiliate dashboards: the one RepDID resolver, a per-request scope (self, ByDesign downline, admin), query predicates for rep-keyed tables and the in-scope check for live upstream calls.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./drizzle": "./src/drizzle/index.ts"
+  },
+  "dependencies": {
+    "@kwikit/bff-core": "*",
+    "@kwikit/bydesign-client": "*",
+    "@kwikit/oidc-session": "*"
+  },
+  "peerDependencies": {
+    "drizzle-orm": ">=0.45 <1"
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "probedAt": "2026-12-07T12:26:22.499Z",
+  "host": "webapi.bydesign.com",
+  "tenantPath": "/NewULifeSandbox",
+  "market": "default",
+  "rep": "1939099",
+  "results": [
+    {
+      "path": "api/Personal/Rep/GetBusinessSnapshotReport?repDID={repDID}",
+      "status": "ok",
+      "ms": 2823,
+      "shape": {
+        "IsSuccessful": "boolean",
+        "ValidationErrors": {},
+        "Value": {
+          "ReportData": {
+            "array": 2,
+            "items": {
+              "Period": "string",
+              "Columns": {
+                "array": 16,
+                "items": {
+                  "ColumnName": "string",
+                  "Value": "string",
+                  "DetailsLink": "string"
+                }
+              }
+            }
+          },
+          "Metadata": {
+            "array": 18,
+            "items": {
+              "ID": "string",
+              "OverrideColumnName": "string",
+              "CompDataTypeID": "number",
+              "PageCollectionID": "number",
+              "URL": "string",
+              "Parameters": "string",
+              "HiddenColumn": "number",
+              "HiddenText": "string",
+              "RevolutionColumnWidth": "number",
+              "ShowRevColumnFooter": "boolean"
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": "api/Commissions/GetBonusRuns?startDate={startDate}&endDate={endDate}&periodCalendar=Weekly",
+      "status": "error",
+      "ms": 10003,
+      "code": "UPSTREAM_TIMEOUT",
+      "detail": "TimeoutError"
+    },
+    {
+      "path": "api/Commissions/GetBonusRuns?startDate={startDate}&endDate={endDate}&periodCalendar=Monthly",
+      "status": "error",
+      "ms": 10002,
+      "code": "UPSTREAM_TIMEOUT",
+      "detail": "TimeoutError"
+    },
+    {
+      "path": "api/Commissions/GetEarningsByCommissionPeriod?repDID={repDID}&period=Current",
+      "status": "error",
+      "ms": 740,
+      "code": "UPSTREAM_DENIED",
+      "detail": "HTTP 401: Security access rights have been denied."
+    },
+    {
+      "path": "api/Personal/Rep/BonusVolumeResearch?repDID={repDID}",
+      "status": "error",
+      "ms": 720,
+      "code": "NOT_FOUND",
+      "detail": "HTTP 404: No HTTP resource was found that matches the request URI 'http://webapi.bydesign.com/NewULifeSandbox/api/Personal/Rep/BonusVolumeResearch?repDID=1939099'."
+    }
+  ]
+}

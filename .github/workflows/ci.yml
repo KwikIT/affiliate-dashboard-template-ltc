@@ -1,0 +1,36 @@
+# Checks every push and pull request. Vercel builds and deploys on its own (see docs/DEPLOYMENT.md);
+# this workflow is what blocks a broken branch from being merged.
+
+name: CI
+
+on:
+  push:
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: package.json
+          cache: npm
+
+      - run: npm ci
+      - run: npm run typecheck
+      # The ByDesign package calls standard Freedom endpoints only (no tenant api/Personal/* paths, no NetFi);
+      # oidc-session has no Clerk, ORDS, wallet or manual: code.
+      - run: npm run check:package-scope
+      - run: npm test
+      # The published packages (bff-core, shopify-admin-client, shopify-orders-intake) must build, so a broken build fails here
+      # instead of in the publish workflow. The app itself never needs their dist/.
+      - run: npm run build:packages
+      # No upstream env vars: pages fall back to the mock dataset, so the build must pass without them.
+      - run: npm run build
